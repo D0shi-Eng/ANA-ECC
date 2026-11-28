@@ -159,8 +159,11 @@ paper/build/          figure, chart and number-verification scripts
 
 ## License · الترخيص
 
-- Papers and figures: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Code: [MIT](LICENSE)
+Copyright © 2026 Abdulrahman AL-Doshi.
+
+Everything in this repository (papers, figures, code and data) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+
+جميع محتويات المستودع (الورقتان والرسومات والكود والبيانات) مرخّصة بترخيص المشاع الإبداعي، نَسب المصنَّف 4.0 دولي (CC BY 4.0).
 
 ## Citation · الاستشهاد
 
