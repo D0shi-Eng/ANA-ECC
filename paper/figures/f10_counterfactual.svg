@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 360" width="1040" height="360"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<text x="260" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1b2430" text-anchor="middle" font-weight="bold">Training episode (probability ρ)</text>
+<rect x="20" y="50" width="160" height="70" rx="6" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="100.0" y="68" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#7d8794" text-anchor="middle" font-weight="bold">query</text>
+<text x="100.0" y="85.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">(entity e, relation r)</text>
+<rect x="20" y="150" width="160" height="90" rx="6" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="100.0" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">true atom</text>
+<text x="100.0" y="185.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">a = (e, r, v)</text>
+<text x="100.0" y="198.65" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">v = 17</text>
+<rect x="220" y="150" width="140" height="90" rx="8" fill="#fdf7dc" stroke="#c9a000" stroke-width="1.4"/>
+<text x="290" y="175.0" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">swap content</text>
+<text x="290" y="189.3" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">v ← ṽ ~ U(V)</text>
+<text x="290" y="203.6" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">ṽ = 5</text>
+<line x1="180" y1="195" x2="218" y2="195" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="400" y="90" width="130" height="110" rx="6" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="465.0" y="108" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#8a4b9e" text-anchor="middle" font-weight="bold">reasoner θ</text>
+<text x="465.0" y="125.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">emb(e) can</text>
+<text x="465.0" y="138.65" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">memorize</text>
+<text x="465.0" y="152.3" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">slot(ṽ) can</text>
+<text x="465.0" y="165.95" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">be read</text>
+<line x1="360" y1="195" x2="398" y2="170" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="180" y1="85" x2="398" y2="120" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="400" y="240" width="130" height="60" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="465.0" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">target</text>
+<text x="465.0" y="275.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">y = ans(ṽ) = 5</text>
+<line x1="465" y1="238" x2="465" y2="202" stroke="#2e7d32" stroke-width="1.4" marker-end="url(#ah_ok)"/>
+<text x="270" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a4b9e" text-anchor="middle" font-weight="bold">memorizing v = 17 is never rewarded ⇒ the optimal policy reads the store</text>
+<line x1="560" y1="20" x2="560" y2="340" stroke="#8a94a3" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="800" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1b2430" text-anchor="middle" font-weight="bold">Probe after deployment (θ frozen)</text>
+<rect x="600" y="60" width="180" height="70" rx="6" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="690.0" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">edit store only</text>
+<text x="690.0" y="95.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">v: 17 → 9</text>
+<text x="690.0" y="108.65" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">Δθ = 0</text>
+<rect x="830" y="60" width="180" height="70" rx="6" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="920.0" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#7d8794" text-anchor="middle" font-weight="bold">ask same query</text>
+<text x="920.0" y="95.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">prediction ŷ</text>
+<line x1="780" y1="95" x2="828" y2="95" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="600" y="170" width="180" height="90" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="690.0" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">KEI</text>
+<text x="690.0" y="205.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">ŷ = ans(new)</text>
+<text x="690.0" y="218.65" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">= 9  ✓ follows store</text>
+<rect x="830" y="170" width="180" height="90" rx="6" fill="#fbe9e7" stroke="#c0392b" stroke-width="1.4"/>
+<text x="920.0" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c0392b" text-anchor="middle" font-weight="bold">Leak</text>
+<text x="920.0" y="205.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">ŷ = ans(old)</text>
+<text x="920.0" y="218.65" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">= 17  ✗ answers</text>
+<text x="920.0" y="232.3" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">from weights</text>
+<line x1="900" y1="130" x2="700" y2="168" stroke="#2e7d32" stroke-width="1.4" marker-end="url(#ah_ok)"/>
+<line x1="920" y1="130" x2="920" y2="168" stroke="#c0392b" stroke-width="1.4" marker-end="url(#ah_bad)"/>
+<text x="800" y="300" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">multi-hop probe: edit the bridge atom e →r₁ e′;</text>
+<text x="800" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">retriever fetches a new evidence atom; ŷ must change</text></svg>

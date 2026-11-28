@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 700" width="1040" height="700"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<rect x="14" y="14" width="1012" height="672" rx="18" fill="none" stroke="#b5651d" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="246.8" y="22" width="546.4" height="16.0" rx="3" fill="#ffffff" stroke="#b5651d" stroke-width="1"/>
+<text x="520" y="35.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#b5651d" text-anchor="middle" font-weight="bold">SUPERVISORY RINGS  R = {atomic, core/block, filament, reasoning, execution, repair, learning}</text>
+<rect x="34" y="80" width="150" height="56" rx="6" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="109.0" y="98" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#7d8794" text-anchor="middle" font-weight="bold">Task X</text>
+<text x="109.0" y="115.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">natural-language / formal</text>
+<rect x="34" y="170" width="150" height="66" rx="6" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="109.0" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#7d8794" text-anchor="middle" font-weight="bold">Encoder</text>
+<text x="109.0" y="205.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">z = Encθ(X)</text>
+<text x="109.0" y="218.65" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">frozen or trainable</text>
+<rect x="34" y="270" width="150" height="82" rx="6" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.4"/>
+<text x="109.0" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">Router ψ</text>
+<text x="109.0" y="305.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">p = softmax(Rψ(z))</text>
+<text x="109.0" y="318.65" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">B* = TopK(p, k)</text>
+<text x="109.0" y="332.3" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">validity = hard filter</text>
+<line x1="109" y1="136" x2="109" y2="168" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<line x1="109" y1="236" x2="109" y2="268" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="240" y="70" width="400" height="420" rx="14" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="2"/>
+<text x="440" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8a4b9e" text-anchor="middle" font-weight="bold">EMPTY COGNITIVE CORE  (parameters θ, workspace Sₜ)</text>
+<rect x="262" y="110" width="356" height="64" rx="8" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="440" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="bold">Workspace Sₜ  —  starts as S₀ = {X}  (no retrieved knowledge)</text>
+<text x="440" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5b6676" text-anchor="middle" font-weight="normal">items: task · atom packets (id, version) · intermediate results · tool outputs</text>
+<text x="440" y="166" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">Sₜ₊₁ = Fθ(Sₜ, Kₜ, Tₜ, Vₜ)      aₜ ~ πθ(a | Sₜ)</text>
+<rect x="262" y="188" width="84" height="116" rx="6" fill="#ffffff" stroke="#8a4b9e" stroke-width="1"/>
+<text x="304" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8a4b9e" text-anchor="middle" font-weight="bold">UNDERSTAND</text>
+<text x="304" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">1 intent</text>
+<text x="304" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">3 planning</text>
+<text x="304" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">5 decision</text>
+<rect x="352" y="188" width="84" height="116" rx="6" fill="#ffffff" stroke="#8a4b9e" stroke-width="1"/>
+<text x="394" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8a4b9e" text-anchor="middle" font-weight="bold">KNOW</text>
+<text x="394" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">4 retrieval</text>
+<text x="394" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">11 working memory</text>
+<text x="394" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">12 continual learning</text>
+<rect x="442" y="188" width="84" height="116" rx="6" fill="#ffffff" stroke="#8a4b9e" stroke-width="1"/>
+<text x="484" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8a4b9e" text-anchor="middle" font-weight="bold">ACT</text>
+<text x="484" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">6 tool call</text>
+<text x="484" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">7 skill call</text>
+<text x="484" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">9 simulation</text>
+<rect x="532" y="188" width="84" height="116" rx="6" fill="#ffffff" stroke="#8a4b9e" stroke-width="1"/>
+<text x="574" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8a4b9e" text-anchor="middle" font-weight="bold">CHECK</text>
+<text x="574" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">2 inference</text>
+<text x="574" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">8 verification</text>
+<text x="574" y="276" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">10 correction</text>
+<text x="440" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal" font-style="italic">12 functional engines — shared modules, symbolic routines or trainable heads</text>
+<rect x="262" y="334" width="356" height="74" rx="8" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="440" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a4b9e" text-anchor="middle" font-weight="bold">Action set A</text>
+<rect x="280" y="359" width="80" height="19" rx="9" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="0.8"/>
+<text x="320" y="373" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">retrieve</text>
+<rect x="366" y="359" width="80" height="19" rx="9" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="0.8"/>
+<text x="406" y="373" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">infer</text>
+<rect x="452" y="359" width="80" height="19" rx="9" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="0.8"/>
+<text x="492" y="373" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">call tool</text>
+<rect x="538" y="359" width="80" height="19" rx="9" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="0.8"/>
+<text x="578" y="373" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">verify</text>
+<rect x="280" y="383" width="80" height="19" rx="9" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="0.8"/>
+<text x="320" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">revise plan</text>
+<rect x="366" y="383" width="80" height="19" rx="9" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="0.8"/>
+<text x="406" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">ask</text>
+<rect x="452" y="383" width="80" height="19" rx="9" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="0.8"/>
+<text x="492" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">abstain</text>
+<rect x="538" y="383" width="80" height="19" rx="9" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="0.8"/>
+<text x="578" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#1b2430" text-anchor="middle" font-weight="normal">stop</text>
+<rect x="262" y="418" width="170" height="58" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<text x="347" y="436.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">Verification gate</text>
+<text x="347" y="449.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">min{vᵢ : i∈M} = 1 ∧ Σ wᵢvᵢ ≥ κ</text>
+<rect x="448" y="418" width="170" height="58" rx="8" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="533" y="436.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">Sub-cores ECC₁ … ECCₘ</text>
+<text x="533" y="449.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">shared θ, separate Sₜ</text>
+<line x1="184" y1="311" x2="238" y2="311" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="211" y="302" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#2c8a6a" text-anchor="middle" font-weight="bold">B*</text>
+<rect x="730" y="70" width="280" height="420" rx="14" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="2"/>
+<text x="870" y="94" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">ATOM STORE K  (data, not parameters)</text>
+<rect x="746" y="110" width="248" height="82" rx="8" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="760" y="127" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f6f9f" text-anchor="start" font-weight="bold">B₁ Physics</text>
+<circle cx="790" cy="160" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="781" cy="154" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="796" cy="151" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="799" cy="166" r="3.2" fill="#c0392b" stroke="#c0392b" stroke-width="0.5"/>
+<circle cx="785" cy="169" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="790" cy="160" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="790" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">mechanics</text>
+<circle cx="868" cy="160" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="859" cy="154" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="874" cy="151" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="877" cy="166" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="863" cy="169" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="868" cy="160" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="868" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">thermo</text>
+<circle cx="946" cy="160" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="937" cy="154" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="952" cy="151" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="955" cy="166" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="941" cy="169" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="946" cy="160" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="946" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">EM</text>
+<rect x="746" y="202" width="248" height="82" rx="8" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="760" y="219" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f6f9f" text-anchor="start" font-weight="bold">B₂ Mathematics</text>
+<circle cx="790" cy="252" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="781" cy="246" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="796" cy="243" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="799" cy="258" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="785" cy="261" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="790" cy="252" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="790" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">algebra</text>
+<circle cx="868" cy="252" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="859" cy="246" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="874" cy="243" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="877" cy="258" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="863" cy="261" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="868" cy="252" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="868" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">calculus</text>
+<circle cx="946" cy="252" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="937" cy="246" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="952" cy="243" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="955" cy="258" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="941" cy="261" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="946" cy="252" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="946" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">stats</text>
+<rect x="746" y="294" width="248" height="82" rx="8" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="760" y="311" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f6f9f" text-anchor="start" font-weight="bold">B₃ Programming</text>
+<circle cx="790" cy="344" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="781" cy="338" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="796" cy="335" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="799" cy="350" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="785" cy="353" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="790" cy="344" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="790" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">algorithms</text>
+<circle cx="868" cy="344" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="859" cy="338" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="874" cy="335" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="877" cy="350" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="863" cy="353" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="868" cy="344" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="868" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">languages</text>
+<circle cx="946" cy="344" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="937" cy="338" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="952" cy="335" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="955" cy="350" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="941" cy="353" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="946" cy="344" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="946" y="374" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">testing</text>
+<rect x="746" y="386" width="248" height="82" rx="8" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="760" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f6f9f" text-anchor="start" font-weight="bold">B₄ Logic</text>
+<circle cx="790" cy="436" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="781" cy="430" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="796" cy="427" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="799" cy="442" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="785" cy="445" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="790" cy="436" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="790" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">propositional</text>
+<circle cx="868" cy="436" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="859" cy="430" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="874" cy="427" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="877" cy="442" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="863" cy="445" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="868" cy="436" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="868" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">predicate</text>
+<circle cx="946" cy="436" r="24" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1"/>
+<circle cx="937" cy="430" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="952" cy="427" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="955" cy="442" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="941" cy="445" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<circle cx="946" cy="436" r="3.2" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<text x="946" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="8.6" fill="#5b6676" text-anchor="middle" font-weight="normal">fallacies</text>
+<text x="870" y="482" font-family="Consolas, 'Courier New', monospace" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">block → cores → atoms   a=(id,k,v,e,D,q,p,h)</text>
+<line x1="642" y1="140" x2="728" y2="140" stroke="#2c8a6a" stroke-width="1.6" marker-end="url(#ah_fil)" marker-start="url(#ah_fil)"/>
+<text x="685" y="134" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#2c8a6a" text-anchor="middle" font-weight="bold">knowledge</text>
+<line x1="642" y1="202" x2="728" y2="202" stroke="#2c8a6a" stroke-width="1.6" marker-end="url(#ah_fil)" marker-start="url(#ah_fil)"/>
+<text x="685" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#2c8a6a" text-anchor="middle" font-weight="bold">result</text>
+<line x1="642" y1="264" x2="728" y2="264" stroke="#b5651d" stroke-width="1.6" marker-end="url(#ah_ring)" marker-start="url(#ah_ring)"/>
+<text x="685" y="258" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#b5651d" text-anchor="middle" font-weight="bold">verify</text>
+<line x1="642" y1="326" x2="728" y2="326" stroke="#c0392b" stroke-width="1.6" marker-end="url(#ah_bad)" marker-start="url(#ah_bad)"/>
+<text x="685" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#c0392b" text-anchor="middle" font-weight="bold">repair</text>
+<line x1="642" y1="388" x2="728" y2="388" stroke="#7d8794" stroke-width="1.6" marker-end="url(#ah_grey)" marker-start="url(#ah_grey)"/>
+<text x="685" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#7d8794" text-anchor="middle" font-weight="bold">control</text>
+<rect x="646" y="455" width="80" height="30" rx="5" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1"/>
+<text x="686" y="467" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">filaments</text>
+<text x="686" y="478" font-family="Segoe UI, Arial, sans-serif" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">carry packets</text>
+<rect x="240" y="512" width="400" height="64" rx="6" fill="#eff3e2" stroke="#5a6b2a" stroke-width="1.4"/>
+<text x="440.0" y="530" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#5a6b2a" text-anchor="middle" font-weight="bold">TOOLS T and SKILLS S</text>
+<text x="440.0" y="547.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">CAS (SymPy) · compiler / sandbox · simulators · search · DB</text>
+<text x="440.0" y="560.65" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">T* = argmax U(T | Sₜ, X)   under permissions + isolation</text>
+<line x1="440" y1="490" x2="440" y2="510" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)" marker-start="url(#ah)"/>
+<rect x="34" y="400" width="170" height="76" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="119.0" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">Answer Y + trace τ</text>
+<text x="119.0" y="435.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">τ(Y) ⊆ K: atom ids</text>
+<text x="119.0" y="448.65" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">+ versions + tools</text>
+<text x="119.0" y="462.3" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">or ABSTAIN</text>
+<line x1="240" y1="447" x2="206" y2="447" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="34" y="512" width="170" height="64" rx="6" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="119.0" y="530" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#7d8794" text-anchor="middle" font-weight="bold">Trace log</text>
+<text x="119.0" y="547.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">TraceID → packets</text>
+<text x="119.0" y="560.65" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">append-only</text>
+<line x1="119" y1="476" x2="119" y2="510" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="730" y="512" width="280" height="64" rx="6" fill="#fbe9e7" stroke="#c0392b" stroke-width="1.4"/>
+<text x="870.0" y="530" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#c0392b" text-anchor="middle" font-weight="bold">REPAIR TRANSACTION</text>
+<text x="870.0" y="547.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">syndrome decode → propose → test</text>
+<text x="870.0" y="560.65" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">commit (version+1) or rollback   Δθ = 0</text>
+<path d="M204,560 C420,640 640,640 860,578" stroke="#c0392b" stroke-width="1.4" fill="none" marker-end="url(#ah_bad)" stroke-dasharray="5 4"/>
+<line x1="870" y1="512" x2="870" y2="492" stroke="#c0392b" stroke-width="1.4" marker-end="url(#ah_bad)"/>
+<text x="520" y="650" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#c0392b" text-anchor="middle" font-weight="normal">error evidence (failed checks, user reports) flows to the repair path</text>
+<text x="520" y="672" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">legend:  purple = reasoning (trainable θ)   blue = knowledge data   green = filaments/routing   orange = supervision   red = repair</text></svg>

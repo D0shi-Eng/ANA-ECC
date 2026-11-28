@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+experiments/results/log_*.txt
+paper/zenodo_metadata.md
+ana-ecc-position.pdf

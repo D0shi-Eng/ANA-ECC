@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" width="1040" height="400"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<text x="520" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#1b2430" text-anchor="middle" font-weight="bold">ANA-ECC Prototype 0.3 — what was built and what each experiment measures</text>
+<rect x="20" y="50" width="105" height="92" rx="8" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="72" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">atoms.py</text>
+<text x="72" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">versioned atom store,</text>
+<text x="72" y="106.22" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">replace / rollback</text>
+<rect x="133" y="50" width="105" height="92" rx="8" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="185" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">relations.py</text>
+<text x="185" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">6 equation atoms,</text>
+<text x="185" y="106.22" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">solver, signatures</text>
+<rect x="246" y="50" width="105" height="92" rx="8" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="298" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#7d8794" text-anchor="middle" font-weight="bold">world.py</text>
+<text x="298" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">2,000 entities × 8 facts,</text>
+<text x="298" y="106.22" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">fault injection</text>
+<rect x="359" y="50" width="105" height="92" rx="8" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="411" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#8a4b9e" text-anchor="middle" font-weight="bold">engine.py</text>
+<text x="411" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">core executor +</text>
+<text x="411" y="106.22" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">reasoning ring</text>
+<rect x="472" y="50" width="105" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<text x="524" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#b5651d" text-anchor="middle" font-weight="bold">diagnosis.py</text>
+<text x="524" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">syndrome decoding,</text>
+<text x="524" y="106.22" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">blame baseline</text>
+<rect x="585" y="50" width="105" height="92" rx="8" fill="#fbe9e7" stroke="#c0392b" stroke-width="1.4"/>
+<text x="637" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">repair.py</text>
+<text x="637" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">repair transactions</text>
+<rect x="698" y="50" width="105" height="92" rx="8" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="750" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#8a4b9e" text-anchor="middle" font-weight="bold">reasoner.py</text>
+<text x="750" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">numpy MLP reasoner,</text>
+<text x="750" y="106.22" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">KEI / Leak probes</text>
+<rect x="811" y="50" width="105" height="92" rx="8" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.4"/>
+<text x="863" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">router.py</text>
+<text x="863" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">hashed n-gram router,</text>
+<text x="863" y="106.22" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">held-out templates</text>
+<rect x="924" y="50" width="105" height="92" rx="8" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="976" y="70" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#7d8794" text-anchor="middle" font-weight="bold">parametric.py</text>
+<text x="976" y="94.0" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">linear memory,</text>
+<text x="976" y="106.22" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#1b2430" text-anchor="middle" font-weight="normal">rank-one / null-space edit</text>
+<rect x="20" y="180" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="42" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E1</text>
+<text x="64" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">routing to blocks</text>
+<text x="116" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: router</text>
+<rect x="223" y="180" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="245" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E2</text>
+<text x="267" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">emptiness KEI / Leak</text>
+<text x="319" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: reasoner</text>
+<rect x="426" y="180" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="448" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E3</text>
+<text x="470" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">1,000 injected faults</text>
+<text x="522" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: diagnosis + repair</text>
+<rect x="629" y="180" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="651" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E3b</text>
+<text x="673" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">fault density sweep</text>
+<text x="725" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: diagnosis</text>
+<rect x="832" y="180" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="854" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E5</text>
+<text x="876" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">shared-atom faults</text>
+<text x="928" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: diagnosis</text>
+<rect x="20" y="270" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="42" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E6</text>
+<text x="64" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">ring ablation</text>
+<text x="116" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: engine</text>
+<rect x="223" y="270" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="245" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E7</text>
+<text x="267" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">poisoning gate</text>
+<text x="319" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: learning ring</text>
+<rect x="426" y="270" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="448" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E8</text>
+<text x="470" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">parametric edit collateral</text>
+<text x="522" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: parametric</text>
+<rect x="629" y="270" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="651" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E9</text>
+<text x="673" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">10 continual rounds</text>
+<text x="725" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: all</text>
+<rect x="832" y="270" width="193" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="854" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#2e7d32" text-anchor="middle" font-weight="bold">E10</text>
+<text x="876" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="bold">scaling to 400k atoms</text>
+<text x="928" y="322" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">uses: diagnosis</text>
+<text x="520" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5b6676" text-anchor="middle" font-weight="normal">pure Python 3.13 + NumPy 2.5, CPU only, 5 seeds per configuration, ≈ 6 min total</text></svg>

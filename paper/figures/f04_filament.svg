@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" width="1040" height="470"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<rect x="20" y="20" width="180" height="40" rx="8" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="110" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#8a4b9e" text-anchor="middle" font-weight="bold">Empty Cognitive Core</text>
+<line x1="110" y1="60" x2="110" y2="440" stroke="#8a94a3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="310" y="20" width="180" height="40" rx="8" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.4"/>
+<text x="400" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#2c8a6a" text-anchor="middle" font-weight="bold">Filament (channel)</text>
+<line x1="400" y1="60" x2="400" y2="440" stroke="#8a94a3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="600" y="20" width="180" height="40" rx="8" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="690" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#2f6f9f" text-anchor="middle" font-weight="bold">Knowledge Core C₁₁</text>
+<line x1="690" y1="60" x2="690" y2="440" stroke="#8a94a3" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="840" y="20" width="180" height="40" rx="8" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="930" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#7d8794" text-anchor="middle" font-weight="bold">Trace log</text>
+<line x1="930" y1="60" x2="930" y2="440" stroke="#8a94a3" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="110" y1="95" x2="400" y2="95" stroke="#8a4b9e" stroke-width="1.5" marker-end="url(#ah_core)"/>
+<text x="255.0" y="89" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#8a4b9e" text-anchor="middle" font-weight="bold">1  REQUEST(task, key, validity ctx)</text>
+<line x1="400" y1="125" x2="690" y2="125" stroke="#2c8a6a" stroke-width="1.5" marker-end="url(#ah_fil)"/>
+<text x="545.0" y="119" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#2c8a6a" text-anchor="middle" font-weight="bold">2  route by key / similarity</text>
+<line x1="690" y1="160" x2="400" y2="160" stroke="#2f6f9f" stroke-width="1.5" marker-end="url(#ah_store)"/>
+<text x="545.0" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#2f6f9f" text-anchor="middle" font-weight="bold">3  PACKET M (see below)</text>
+<line x1="400" y1="190" x2="930" y2="190" stroke="#7d8794" stroke-width="1.5" marker-end="url(#ah_grey)"/>
+<text x="665.0" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#7d8794" text-anchor="middle" font-weight="bold">4  append(TraceID, AtomID, ver)</text>
+<line x1="400" y1="222" x2="110" y2="222" stroke="#2c8a6a" stroke-width="1.5" marker-end="url(#ah_fil)"/>
+<text x="255.0" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#2c8a6a" text-anchor="middle" font-weight="bold">5  deliver M  (checksum ok)</text>
+<line x1="110" y1="258" x2="400" y2="258" stroke="#8a4b9e" stroke-width="1.5" marker-end="url(#ah_core)"/>
+<text x="255.0" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="10.4" fill="#8a4b9e" text-anchor="middle" font-weight="bold">6  RESULT / VERIFY / REPAIR packets</text>
+<rect x="130" y="290" width="780" height="82" rx="8" fill="#ffffff" stroke="#2c8a6a" stroke-width="1.4"/>
+<rect x="146" y="304" width="80" height="54" rx="4" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1"/>
+<text x="186.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">TaskID</text>
+<text x="186.0" y="345" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">t-91c2</text>
+<rect x="232" y="304" width="90" height="54" rx="4" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1"/>
+<text x="277.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">SourceID</text>
+<text x="277.0" y="345" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">PHY-MEC</text>
+<rect x="328" y="304" width="154" height="54" rx="4" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1"/>
+<text x="405.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">AtomID</text>
+<text x="405.0" y="345" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">PHY-MEC-000002</text>
+<rect x="488" y="304" width="112" height="54" rx="4" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1"/>
+<text x="544.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">Payload</text>
+<text x="544.0" y="345" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">F = m·a</text>
+<rect x="606" y="304" width="94" height="54" rx="4" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1"/>
+<text x="653.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">Confidence</text>
+<text x="653.0" y="345" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">0.997</text>
+<rect x="706" y="304" width="70" height="54" rx="4" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1"/>
+<text x="741.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">Version</text>
+<text x="741.0" y="345" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">v3</text>
+<rect x="782" y="304" width="90" height="54" rx="4" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1"/>
+<text x="827.0" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">TraceID</text>
+<text x="827.0" y="345" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">tr-55e0</text>
+<text x="520" y="392" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal">M = (TaskID, SourceID, AtomID, Payload, Confidence, Version, TraceID)</text>
+<rect x="14" y="412" width="112" height="24" rx="12" fill="#ffffff" stroke="#2c8a6a" stroke-width="0.8"/>
+<text x="70" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2c8a6a" text-anchor="middle" font-weight="normal">knowledge</text>
+<rect x="134" y="412" width="112" height="24" rx="12" fill="#ffffff" stroke="#2c8a6a" stroke-width="0.8"/>
+<text x="190" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2c8a6a" text-anchor="middle" font-weight="normal">result</text>
+<rect x="254" y="412" width="112" height="24" rx="12" fill="#ffffff" stroke="#2c8a6a" stroke-width="0.8"/>
+<text x="310" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2c8a6a" text-anchor="middle" font-weight="normal">execution</text>
+<rect x="374" y="412" width="112" height="24" rx="12" fill="#ffffff" stroke="#2c8a6a" stroke-width="0.8"/>
+<text x="430" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2c8a6a" text-anchor="middle" font-weight="normal">verification</text>
+<rect x="494" y="412" width="112" height="24" rx="12" fill="#ffffff" stroke="#2c8a6a" stroke-width="0.8"/>
+<text x="550" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2c8a6a" text-anchor="middle" font-weight="normal">correction</text>
+<rect x="614" y="412" width="112" height="24" rx="12" fill="#ffffff" stroke="#2c8a6a" stroke-width="0.8"/>
+<text x="670" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2c8a6a" text-anchor="middle" font-weight="normal">feedback</text>
+<rect x="734" y="412" width="112" height="24" rx="12" fill="#ffffff" stroke="#2c8a6a" stroke-width="0.8"/>
+<text x="790" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2c8a6a" text-anchor="middle" font-weight="normal">inter-core</text>
+<rect x="854" y="412" width="112" height="24" rx="12" fill="#ffffff" stroke="#2c8a6a" stroke-width="0.8"/>
+<text x="910" y="428" font-family="Segoe UI, Arial, sans-serif" font-size="9.6" fill="#2c8a6a" text-anchor="middle" font-weight="normal">control &amp; permissions</text></svg>

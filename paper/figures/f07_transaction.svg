@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" width="1040" height="400"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<rect x="24" y="60" width="110" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<circle cx="40" cy="76" r="9" fill="#b5651d" stroke="#b5651d" stroke-width="1"/>
+<text x="40" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="86" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">reproduce</text>
+<text x="79" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">failure is</text>
+<text x="79" y="121.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">observable</text>
+<line x1="134" y1="106" x2="148" y2="106" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="150" y="60" width="110" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<circle cx="166" cy="76" r="9" fill="#b5651d" stroke="#b5651d" stroke-width="1"/>
+<text x="166" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="212" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">localize</text>
+<text x="205" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">syndrome /</text>
+<text x="205" y="121.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">replay on τ</text>
+<line x1="260" y1="106" x2="274" y2="106" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="276" y="60" width="110" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<circle cx="292" cy="76" r="9" fill="#b5651d" stroke="#b5651d" stroke-width="1"/>
+<text x="292" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="338" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">intervene</text>
+<text x="331" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">do(a ← ã),</text>
+<text x="331" y="121.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">re-execute</text>
+<line x1="386" y1="106" x2="400" y2="106" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="402" y="60" width="110" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<circle cx="418" cy="76" r="9" fill="#b5651d" stroke="#b5651d" stroke-width="1"/>
+<text x="418" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="464" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">propose</text>
+<text x="457" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">a′ with</text>
+<text x="457" y="121.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">provenance</text>
+<line x1="512" y1="106" x2="526" y2="106" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="528" y="60" width="110" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<circle cx="544" cy="76" r="9" fill="#b5651d" stroke="#b5651d" stroke-width="1"/>
+<text x="544" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="590" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">sandbox</text>
+<text x="583" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">apply in place,</text>
+<text x="583" y="121.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">same address</text>
+<line x1="638" y1="106" x2="652" y2="106" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="654" y="60" width="110" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<circle cx="670" cy="76" r="9" fill="#b5651d" stroke="#b5651d" stroke-width="1"/>
+<text x="670" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+<text x="716" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">test new</text>
+<text x="709" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">failing query</text>
+<text x="709" y="121.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">passes</text>
+<line x1="764" y1="106" x2="778" y2="106" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="780" y="60" width="110" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<circle cx="796" cy="76" r="9" fill="#b5651d" stroke="#b5651d" stroke-width="1"/>
+<text x="796" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
+<text x="842" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">test deps</text>
+<text x="835" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">all r(e) and</text>
+<text x="835" y="121.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">linked atoms</text>
+<line x1="890" y1="106" x2="904" y2="106" stroke="#1b2430" stroke-width="1.4" marker-end="url(#ah)"/>
+<rect x="906" y="60" width="110" height="92" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<circle cx="922" cy="76" r="9" fill="#b5651d" stroke="#b5651d" stroke-width="1"/>
+<text x="922" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text>
+<text x="968" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">regression</text>
+<text x="961" y="108.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">fixed probe set</text>
+<text x="961" y="121.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">unchanged</text>
+<rect x="300" y="210" width="200" height="70" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="400" y="236.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">9  COMMIT</text>
+<text x="400" y="250.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">version + 1, |K′| = |K|, Δθ = 0</text>
+<rect x="560" y="210" width="200" height="70" rx="10" fill="#fbe9e7" stroke="#c0392b" stroke-width="1.6"/>
+<text x="660" y="236.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">9′  ROLLBACK</text>
+<text x="660" y="250.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">restore v, keep evidence</text>
+<path d="M960,152 C960,185 520,175 420,208" stroke="#2e7d32" stroke-width="1.5" fill="none" marker-end="url(#ah_ok)"/>
+<path d="M980,152 C990,195 760,185 680,208" stroke="#c0392b" stroke-width="1.5" fill="none" marker-end="url(#ah_bad)" stroke-dasharray="5 4"/>
+<text x="560" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">all checks pass</text>
+<text x="880" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#c0392b" text-anchor="middle" font-weight="bold">any check fails</text>
+<rect x="820" y="300" width="200" height="50" rx="8" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="920" y="320.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">10  evidence record</text>
+<text x="920" y="333.65" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">trace, tests, diff, approver</text>
+<path d="M660,280 C660,325 760,325 818,325" stroke="#1b2430" stroke-width="1.2" fill="none" marker-end="url(#ah)" stroke-dasharray="3 3"/>
+<path d="M400,280 C400,340 700,340 818,335" stroke="#1b2430" stroke-width="1.2" fill="none" marker-end="url(#ah)" stroke-dasharray="3 3"/>
+<text x="520" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1b2430" text-anchor="middle" font-weight="bold">Atomic repair as an ACID-style knowledge transaction</text>
+<text x="420" y="380" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5b6676" text-anchor="middle" font-weight="normal">measured in E3: 0 wrong commits over 5 × 1000 injected faults; 83.6 ± 18.8 roll-backs per run caught multi-fault mis-attributions</text></svg>

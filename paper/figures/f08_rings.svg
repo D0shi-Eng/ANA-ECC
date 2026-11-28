@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<circle cx="290" cy="265" r="235" fill="none" stroke="#1f5fbf" stroke-width="9"/>
+<circle cx="290" cy="265" r="235" fill="none" stroke="#1f5fbf" stroke-opacity="0.18" stroke-width="30"/>
+<circle cx="290" cy="265" r="200" fill="none" stroke="#c0392b" stroke-width="9"/>
+<circle cx="290" cy="265" r="200" fill="none" stroke="#c0392b" stroke-opacity="0.18" stroke-width="30"/>
+<circle cx="290" cy="265" r="165" fill="none" stroke="#5a6b2a" stroke-width="9"/>
+<circle cx="290" cy="265" r="165" fill="none" stroke="#5a6b2a" stroke-opacity="0.18" stroke-width="30"/>
+<circle cx="290" cy="265" r="130" fill="none" stroke="#8a4b9e" stroke-width="9"/>
+<circle cx="290" cy="265" r="130" fill="none" stroke="#8a4b9e" stroke-opacity="0.18" stroke-width="30"/>
+<circle cx="290" cy="265" r="95" fill="none" stroke="#2c8a6a" stroke-width="9"/>
+<circle cx="290" cy="265" r="95" fill="none" stroke="#2c8a6a" stroke-opacity="0.18" stroke-width="30"/>
+<circle cx="290" cy="265" r="60" fill="none" stroke="#2f6f9f" stroke-width="2"/>
+<circle cx="290" cy="265" r="60" fill="none" stroke="#2f6f9f" stroke-opacity="0.18" stroke-width="30"/>
+<circle cx="290" cy="265" r="40" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.6"/>
+<text x="290" y="261.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a4b9e" text-anchor="middle" font-weight="bold">ECC +</text>
+<text x="290" y="275.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a4b9e" text-anchor="middle" font-weight="bold">atoms</text>
+<line x1="454.5" y1="100.5" x2="560" y2="60" stroke="#1f5fbf" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="566" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1f5fbf" text-anchor="start" font-weight="bold">learning ring — protects old knowledge, gates updates</text>
+<line x1="430.0" y1="125.0" x2="560" y2="100" stroke="#c0392b" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="566" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#c0392b" text-anchor="start" font-weight="bold">repair ring — diagnosis + transactions</text>
+<line x1="405.5" y1="149.5" x2="560" y2="140" stroke="#5a6b2a" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="566" y="144" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#5a6b2a" text-anchor="start" font-weight="bold">execution ring — tools, skills, permissions</text>
+<line x1="381.0" y1="174.0" x2="560" y2="180" stroke="#8a4b9e" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="566" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a4b9e" text-anchor="start" font-weight="bold">reasoning ring — inferences, intermediate results</text>
+<line x1="356.5" y1="198.5" x2="560" y2="220" stroke="#2c8a6a" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="566" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2c8a6a" text-anchor="start" font-weight="bold">filament ring — packet integrity, provenance</text>
+<line x1="332.0" y1="223.0" x2="560" y2="260" stroke="#2f6f9f" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="566" y="264" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f6f9f" text-anchor="start" font-weight="bold">atomic / core / block ring — atom validity</text>
+<text x="780" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2430" text-anchor="middle" font-weight="bold">Diagnostic state of every component</text>
+<rect x="600" y="332" width="18" height="16" rx="3" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<text x="626" y="345" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">green: passed the available tests</text>
+<rect x="600" y="355" width="18" height="16" rx="3" fill="#c9a000" stroke="#c9a000" stroke-width="0.5"/>
+<text x="626" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">yellow: low confidence / suspected</text>
+<rect x="600" y="378" width="18" height="16" rx="3" fill="#c0392b" stroke="#c0392b" stroke-width="0.5"/>
+<text x="626" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">red: fault supported by test evidence</text>
+<rect x="600" y="401" width="18" height="16" rx="3" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="0.5"/>
+<text x="626" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">blue: learning in progress</text>
+<rect x="600" y="424" width="18" height="16" rx="3" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.5"/>
+<text x="626" y="437" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">purple: repair / update in progress</text>
+<rect x="600" y="447" width="18" height="16" rx="3" fill="#d9731a" stroke="#d9731a" stroke-width="0.5"/>
+<text x="626" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">orange: conflict between components</text>
+<rect x="600" y="470" width="18" height="16" rx="3" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<text x="626" y="483" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">grey: inactive or not yet evaluated</text>
+<text x="780" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="middle" font-weight="normal">eᵢ = Σⱼ wⱼ eᵢⱼ → state by calibrated thresholds; colour is a view, not knowledge</text></svg>

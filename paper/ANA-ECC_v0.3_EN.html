@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ANA-ECC v0.3</title>
+<link rel="stylesheet" href="build/paper.css">
+</head>
+<body>
+<main>
+
+<h1>ANA-ECC: Knowledge-Empty Reasoners over Addressable, Repairable Knowledge Atoms</h1>
+<div class="subtitle">Architecture, a formal account of fault localization, and a first experimental test</div>
+<div class="author"><b>Abdulrahman AL-Doshi</b></div>
+<div class="author">Independent Researcher, Saudi Arabia</div>
+<div class="meta">ORCID: 0009-0005-2211-9517 &nbsp;·&nbsp; Research Architecture, version 0.3 &nbsp;·&nbsp; November 2026</div>
+
+<div class="abstract">
+<p><b>Abstract.</b> Dense neural networks keep most of what they know inside shared weights. That makes a single wrong fact hard to find, and fixing it tends to disturb other facts. ANA-ECC (Atomic Neural Architecture with Empty Cognitive Cores) takes the opposite starting point. Knowledge is stored as small, addressable, versioned records called knowledge atoms. A trainable reasoner, the empty cognitive core, starts every task with an empty workspace and pulls in the atoms it needs. Every answer carries a trace of the atoms that produced it.</p>
+<p>This paper revises the first public version of the idea (concept 0.1). It corrects several of its formulas, adds two pieces of theory, and reports the first experiments. The first piece of theory treats redundant relations between atoms as parity checks. A fault can then be located by syndrome decoding, and a single fault per entity is uniquely identifiable exactly when the columns of the atom–relation incidence matrix are distinct and non-zero. The second piece is a short argument that no reasoner can be both fully faithful to edited atoms and robust to retrieval errors using its weights alone, so robustness has to come from verification outside the reasoner.</p>
+<p>A CPU-scale prototype (five seeds per setting) gave the following results. Syndrome decoding located 85.1% of 1,000 injected faults exactly among 16,007 atoms. Precision was 93.5%, against 29.5% for blaming every atom in a failing trace. Repair transactions committed no wrong edits, and no answer outside a repaired trace changed. A reasoning ring cut silent wrong answers from 9.5% to 0%. A small neural reasoner trained under 20% retrieval noise followed edited atoms only 34% of the time. With counterfactual atom training it followed them 100% of the time, on single-hop and two-hop questions, with no change to its parameters. The same prototype also exposes clear limits. Localization falls to 43.5% when a quarter of all atoms are corrupted. A poisoner who keeps every relation consistent passes the consistency gate every time. All experiments are synthetic and small, and the paper says what they do and do not show.</p>
+<p class="kw"><b>Keywords:</b> knowledge atoms, empty cognitive core, knowledge editing, fault localization, syndrome decoding, model-based diagnosis, continual learning, retrieval faithfulness, neuro-symbolic systems.</p>
+</div>
+
+<figure>
+<img src="figures/f01_architecture.svg" alt="ANA-ECC overview">
+<figcaption><b>Figure 1.</b> ANA-ECC at a glance. Knowledge lives in an atom store (blue) organized as blocks, cores and atoms. The router picks blocks; the empty cognitive core (purple) starts from a workspace that holds only the task, retrieves atoms through filaments (green) as logged packets, calls tools and skills, and must pass a verification gate before it answers. The answer carries a trace τ. Error evidence goes to the repair path (red), which changes atoms but never the reasoner parameters θ. All of this sits inside supervisory rings (orange).</figcaption>
+</figure>
+
+<h2>1&nbsp;&nbsp;Why change where knowledge lives?</h2>
+
+<p>When a deployed model states something false, an engineer wants answers to three plain questions. Where is the fact stored? What exactly has to change to fix it? What else will that change break? For a dense transformer, none of these has a clean answer. Facts are spread across many layers and units [9, 27]. Locating a fact with causal tracing does not reliably tell you where an edit will work [17]. Edits that look successful often fail to propagate to questions that depend on the edited fact [7, 50], and long sequences of edits slowly damage the model [16, 42].</p>
+
+<p>The idea behind ANA-ECC is simple to state. Instead of searching for knowledge after training, decide where it lives before training. Keep explicit knowledge in records that can be addressed, inspected, versioned and replaced. Keep the part that learns small, and make its job to <i>use</i> knowledge rather than to hold it. The idea is not new as a whole, and Section 9 places it among sparse experts, memory layers, retrieval models and explicit-memory language models. What I think is still missing is twofold. We need a way to check that the reasoner really does not keep its own private copy of the facts, and a principled way to find a bad record once something goes wrong.</p>
+
+<p>The first public version of this proposal (concept 0.1) described nine components: knowledge blocks, cores and atoms, connector neurons, intelligent filaments, an empty cognitive core with twelve engines, eight supervisory rings, tools, and skills. It also gave several equations. Reading it again with a critical eye, I found that some of its formulas were true by definition and carried no evidence. One hid a circular assumption, and one allowed a critical failed check to be outvoted. Its main research question also had no experiment attached. This version fixes those problems and runs the experiments.</p>
+
+<p><b>Contributions.</b></p>
+<ol>
+<li>A critical review of concept 0.1, with each problem paired with a correction (Section 2, Table 1).</li>
+<li>A tighter formal specification of atoms, packets, the core loop, the verification gate and the repair transaction (Section 3).</li>
+<li><b>Knowledge parity checks.</b> Redundant relations between atoms are treated as parity checks, so a fault can be located by syndrome decoding. A short proposition gives the exact condition under which a single fault is identifiable (Section 4.2).</li>
+<li><b>A faithfulness–robustness identity.</b> It explains why emptiness has to be trained for, and why robustness to bad retrieval must come from verification rather than from the reasoner's weights (Section 4.3).</li>
+<li>A runnable prototype and ten experiments with five seeds each. They cover routing, emptiness, fault localization, repair, shared-atom faults, ring ablation, poisoning, parametric edit collateral, continual updates and scaling (Sections 6–7). Code and raw results are released with the paper.</li>
+</ol>
+
+<p><b>What this paper does not claim.</b> It does not present a large model. It does not show state-of-the-art results on public benchmarks, and it does not claim that all knowledge splits cleanly into atoms. The experiments use synthetic worlds that were designed to make the mechanisms visible. They test whether the mechanisms work as specified. They do not test whether the architecture beats large language models. The words atom, core and filament name data structures and channels, not anything biological or physical.</p>
+
+<h2>2&nbsp;&nbsp;From concept 0.1 to 0.3: what had to be fixed</h2>
+
+<p>Table 1 lists the issues I found in concept 0.1, in roughly decreasing order of importance, together with what this version does about each one. Several of them are not mistakes so much as statements that sound strong but cannot fail. A research claim that cannot fail cannot be tested either.</p>
+
+<div class="tcap"><b>Table 1.</b> Issues in concept 0.1 and how version 0.3 addresses them.</div>
+<table>
+<tr><th>#</th><th>Concept 0.1 said</th><th>Problem</th><th>Version 0.3</th></tr>
+<tr><td>1</td><td>Replacing an atom gives ΔP = 0 parameters.</td><td>True by definition if atoms are not parameters, so it shows nothing. It says nothing about whether behaviour follows the edit.</td><td>Measure behaviour with KEI and Leak (Def. 2); report ΔP only as bookkeeping.</td></tr>
+<tr><td>2</td><td>S₀ = ∅ (the core starts empty).</td><td>Mixes two claims: an empty workspace (trivial) and empty parameters (the real, hard claim).</td><td>S₀ = {X}; “emptiness” of θ is a trained, measured property (Sec. 4.3).</td></tr>
+<tr><td>3</td><td>Δⱼ = L(Y,Y*) − L(Y | do(Aⱼ = A′ⱼ), Y*).</td><td>Circular: it needs the correct A′ⱼ (the fix) to find the fault. It also needs the reference answer Y*, which is rarely available at deployment.</td><td>Locate faults <i>without</i> the fix or Y*: syndrome decoding over redundant relations (Sec. 4.2), with replay only for confirmation.</td></tr>
+<tr><td>4</td><td>V(Y) = Σ wᵢvᵢ(Y) with a threshold.</td><td>A failed critical check can be outvoted by many easy ones.</td><td>Mandatory checks enter as a conjunction (Eq. 3).</td></tr>
+<tr><td>5</td><td>Score = α·Sim + β·Q − γ·Cost.</td><td>The three terms live on different scales; validity conditions were a soft afterthought.</td><td>Calibrate α, β, γ on held-out data; validity is a hard filter (Eq. 1).</td></tr>
+<tr><td>6</td><td>“Separate knowledge capacity from parameter count.”</td><td>Stated as a goal, not as something measurable.</td><td>E8 measures where a distributed memory stops supporting isolated edits (N ≈ d); atoms have no such limit.</td></tr>
+<tr><td>7</td><td>Participation ≠ causation (correctly noted).</td><td>No method was given.</td><td>Decoder vs. participation blame: 93.5% vs. 29.5% precision (E3).</td></tr>
+<tr><td>8</td><td>New knowledge must be verified, not trusted.</td><td>The paper did not say what verification can and cannot catch.</td><td>Quarantine gate; E7 shows that naive poison is always rejected and consistent poison always passes.</td></tr>
+<tr><td>9</td><td>Eight rings, twelve engines, colour codes.</td><td>Unevaluated; risk of a diagram without testable content.</td><td>Engines grouped in four functions; reasoning, repair and learning rings implemented and measured; the rest marked as engineering.</td></tr>
+<tr><td>10</td><td>Targets: 95% routing, 90% localization, 90% repair, ≤ 1 pt drop.</td><td>Targets, not results.</td><td>Measured values with spread (Table 2); where a target was missed, I say so.</td></tr>
+<tr><td>11</td><td>Emptiness assumed to be simply desirable.</td><td>Missed a real trade-off with robustness to bad retrieval.</td><td>Proposition 3; observed in E2 (Bn).</td></tr>
+<tr><td>12</td><td>Novelty to be checked later.</td><td>Diagnosis via redundant constraints has a long history.</td><td>Positioned against model-based diagnosis [33, 10] and group testing [11] (Sec. 9).</td></tr>
+</table>
+
+<figure>
+<img src="figures/f02_dense_vs_ana.svg" alt="dense vs ANA-ECC">
+<figcaption><b>Figure 2.</b> (a) In a dense model a fact is spread across many shared weights, so an edit ΔW can reach other facts. (b) In ANA-ECC the fact is one record at one address. Replacing it keeps the store size |K| and the reasoner θ fixed, and by Proposition 1 it can only affect queries whose trace contains that record. Whether the reasoner actually follows the new record is a separate empirical question (Section 4.3).</figcaption>
+</figure>
+
+<h2>3&nbsp;&nbsp;Architecture</h2>
+
+<h3>3.1&nbsp;&nbsp;Knowledge atoms, cores and blocks</h3>
+
+<p>An atom is the smallest unit of knowledge that the system addresses on its own. Following concept 0.1, an atom is a tuple <i>a</i> = (ID, K, V, E, D, Q, P, H): an identifier, a type and key, the content, an embedding, links to other atoms, a calibrated confidence, provenance with validity conditions, and a version history (Figure 3). The content can be a fact, an equation, a logical rule, an algorithm, a procedure or a constraint. The embedding E is produced by a frozen encoder and is not trained together with the reasoner. This is a deliberate choice. If embeddings were trainable, replacing an atom would change parameters, as it does in memory layers [4, 23].</p>
+
+<p>Atoms are grouped into cores (a sub-field such as classical mechanics) and cores into blocks (a discipline such as physics). The grouping serves routing and bookkeeping. It does not mean the parts are isolated, since an atom that several fields need is stored once and referenced from each of them. Links D form a graph G = (K, L), which the repair procedure uses to decide what has to be re-tested after a change.</p>
+
+<figure>
+<img src="figures/f03_atom.svg" alt="atom anatomy">
+<figcaption><b>Figure 3.</b> Anatomy of a knowledge atom, using Newton's second law as the example. Each field has a job. ID gives a stable address, H allows roll-back, P carries the conditions under which the content may be used (e.g. constant mass, v ≪ c), and D lists the atoms that must be re-checked if this one changes. Right: the ten functional atom types from concept 0.1.</figcaption>
+</figure>
+
+<h3>3.2&nbsp;&nbsp;Routing and retrieval</h3>
+
+<p>An encoder maps the task to z = Enc<sub>θ</sub>(X). A router scores the blocks, p = softmax(R<sub>ψ</sub>(z)), and keeps the top k, B* = TopK(p, k), in the manner of sparse mixtures of experts [36]. Inside the chosen blocks, atom <i>a</i> is ranked by</p>
+<div class="eq">s(a, z) = α·sim(E<sub>a</sub>, z) + β·Q<sub>a</sub> − γ·c<sub>a</sub>, &nbsp;&nbsp;&nbsp; a admissible ⇔ P<sub>a</sub>(X) holds <span class="n">(1)</span></div>
+<p>where c<sub>a</sub> is the retrieval cost. The three terms are on different scales, so α, β, γ must be calibrated on held-out data. Validity is a hard filter and never a soft penalty. An atom whose conditions do not hold for the task is not used, however similar it looks.</p>
+
+<h3>3.3&nbsp;&nbsp;Filaments and the packet protocol</h3>
+
+<p>Filaments are the channels between the core and the knowledge cores. They carry packets M = (TaskID, SourceID, AtomID, Payload, Confidence, Version, TraceID) rather than raw vectors (Figure 4). Every delivery is appended to a trace log. This is ordinary engineering, but it is what makes the later diagnosis possible, because each answer can be tied to the exact atom versions that produced it. Concept 0.1 also described “connector neurons” whose job is routing rather than storage. I keep that idea, with its original caveat. Any trainable connector can memorize, so whether it stays free of facts is a matter for measurement, as with the core.</p>
+
+<figure>
+<img src="figures/f04_filament.svg" alt="filament protocol">
+<figcaption><b>Figure 4.</b> Filament protocol as a sequence diagram. The core asks for an atom by key and validity context; the filament routes the request; the knowledge core returns a packet; the filament logs (TraceID, AtomID, version) before delivery. The eight filament roles from concept 0.1 appear along the bottom.</figcaption>
+</figure>
+
+<h3>3.4&nbsp;&nbsp;The empty cognitive core</h3>
+
+<p>The core is a trainable reasoner with parameters θ and a per-task workspace S<sub>t</sub>. The workspace is a finite collection holding the task, retrieved atom packets, intermediate results and tool outputs. At each step the core picks an action from a fixed set (retrieve, infer, call a tool, verify, revise the plan, ask, abstain, stop) and updates its state:</p>
+<div class="eq">a<sub>t</sub> ~ π<sub>θ</sub>(a | S<sub>t</sub>), &nbsp;&nbsp;&nbsp; S<sub>t+1</sub> = F<sub>θ</sub>(S<sub>t</sub>, K<sub>t</sub>, T<sub>t</sub>, V<sub>t</sub>), &nbsp;&nbsp;&nbsp; S<sub>0</sub> = {X} <span class="n">(2)</span></div>
+<p>with K<sub>t</sub> the atoms retrieved, T<sub>t</sub> tool results and V<sub>t</sub> verification outcomes (Figure 5). The twelve engines of concept 0.1 survive as four functional groups: understanding (intent, planning, decision), knowledge (retrieval, working memory, continual learning), action (tools, skills, simulation) and checking (inference, verification, correction). They need not be separate networks. Several will be ordinary symbolic routines.</p>
+
+<p>The word “empty” needs care, and concept 0.1 was right to hedge it. The workspace is empty of retrieved knowledge at the start, which is trivial. The substantive claim concerns θ. The reasoner should encode as little <i>replaceable</i> knowledge as possible, so that changing an atom is enough to change the answer. It still needs language, units and the skill of composing facts. Section 4.3 shows how to measure this and why it does not come for free.</p>
+
+<figure>
+<img src="figures/f05_loop.svg" alt="core loop">
+<figcaption><b>Figure 5.</b> The inference loop of the core. The policy chooses an action; acting produces new atoms, tool results or check results; F<sub>θ</sub> folds them into the next workspace. The loop ends with an answer and its trace, an abstention, or a question to the user. Retrieval never changes θ.</figcaption>
+</figure>
+
+<h3>3.5&nbsp;&nbsp;Verification gate, sub-cores and supervisory rings</h3>
+
+<p>Concept 0.1 combined checks as a weighted sum. That lets a failed unit check be compensated by several easy checks that pass. Version 0.3 separates mandatory checks M from advisory ones:</p>
+<div class="eq">accept(Y) ⇔ min<sub>i∈M</sub> v<sub>i</sub>(Y) = 1 &nbsp;∧&nbsp; Σ<sub>i∉M</sub> w<sub>i</sub>v<sub>i</sub>(Y) ≥ κ, &nbsp;&nbsp; Σ<sub>i∉M</sub> w<sub>i</sub> = 1 <span class="n">(3)</span></div>
+<p>Passing the gate means passing the checks that were available, which is not the same as being correct. If nothing can be checked, the core should say so, ask, or abstain.</p>
+
+<p>The core may spawn sub-cores that share θ but keep separate workspaces, then fuse and re-verify their outputs. This is the familiar sub-agent pattern [37, 45], and the paper does not evaluate it. The eight supervisory rings (Figure 6) are kept as a way of organizing monitoring. In the prototype, three of them do real work and are measured. The <i>reasoning ring</i> checks every relation that shares an atom with the current answer. The <i>repair ring</i> runs diagnosis and transactions, and the <i>learning ring</i> gates new knowledge. The colour codes of concept 0.1 are a display of these rings' outputs and carry no knowledge themselves.</p>
+
+<figure>
+<img src="figures/f08_rings.svg" alt="supervisory rings">
+<figcaption><b>Figure 6.</b> Supervisory rings, from atom validity (inside) to the learning gate (outside), and the seven diagnostic states. A component's state comes from a weighted failure score eᵢ = Σⱼ wⱼeᵢⱼ and calibrated thresholds. Green means “passed what was tested”, not “correct”. Red is a reason to diagnose, not to delete.</figcaption>
+</figure>
+
+<h3>3.6&nbsp;&nbsp;Tools and skills</h3>
+
+<p>Tools (a computer algebra system, a code sandbox, simulators, search, databases) are chosen by expected utility, T* = argmax<sub>T</sub> U(T | S<sub>t</sub>, X), subject to permissions, isolation and resource limits. Sensitive actions require approval. A skill is a tested procedure: preconditions, steps, tools, constraints and success tests. Neither idea is new [35, 48], and I claim nothing for them beyond their place in the trace. Tool calls are logged like atoms, so a failure caused by a tool can be told apart from one caused by knowledge.</p>
+
+<h2>4&nbsp;&nbsp;Theory</h2>
+
+<h3>4.1&nbsp;&nbsp;What atom replacement guarantees</h3>
+
+<div class="prop"><span class="t">Proposition 1 (locality of atom repair).</span> Suppose an answer is a deterministic function y = f<sub>θ</sub>(x, K<sub>τ(x)</sub>) of the query and of the atoms in its trace, and suppose traces do not change when an atom's content is replaced. Then replacing atom <i>a</i> cannot change the answer to any query x′ with <i>a</i> ∉ τ(x′).</div>
+
+<p>The proof is immediate, since the inputs to f<sub>θ</sub> for x′ are unchanged. The point of stating it is to separate what the architecture guarantees from what has to be shown empirically. The architecture guarantees no effect outside the trace. Experiment E3 confirms this: across five runs with about 750 committed repair transactions each, 100% of the answers outside repaired traces stayed bit-identical. The architecture does not guarantee that answers <i>inside</i> the trace follow the new content. That depends on θ, and Section 4.3 deals with it. The assumption of stable traces also matters. If retrieval is by similarity, a new content may get a new embedding and be retrieved for different queries. That is the main way side effects can enter, and it has to be measured in any real deployment.</p>
+
+<p>On storage, concept 0.1 was correct that replacing an atom with one of equal size leaves the raw store unchanged, so |K′| = |K|. The full footprint is</p>
+<div class="eq">M<sub>total</sub> = P·b/8 + N·s̄ + M<sub>index</sub> + M<sub>graph</sub> + M<sub>log</sub> <span class="n">(4)</span></div>
+<p>The version history and the trace log grow with every repair, so M<sub>log</sub> is not constant. In the prototype each committed repair appends one history entry (previous value, version, reason). Adding knowledge, as opposed to replacing it, always costs storage. The architecture moves knowledge from parameters to storage, where it is cheaper and easier to address. It does not escape the information-theoretic cost of storing it.</p>
+
+<h3>4.2&nbsp;&nbsp;Knowledge parity checks and syndrome decoding</h3>
+
+<p>The causal formula in concept 0.1 asks what happens if a suspect atom is replaced by its correct value. In practice we do not know the correct value, and we rarely have the correct answer Y* either. What we often do have is <i>redundancy</i>. The same quantity can be reached by more than one route, and independent facts constrain each other. Momentum, mass and speed must satisfy p = m·v. Weight and mass must satisfy W = m·g. Kinetic energy can be computed as ½·p·v or as ½·m·v². Each such relation is itself an atom, an equation atom, and each one involves a small set of other atoms.</p>
+
+<p>Let H be the incidence matrix with one row per relation instance and one column per atom, H<sub>ra</sub> = 1 if atom <i>a</i> appears in relation <i>r</i>. Evaluating every relation gives a binary vector, the <b>syndrome</b> s, whose entries mark the relations that fail. If a set F of atoms is corrupted, and corruption is generic (no accidental cancellations), then</p>
+<div class="eq">s = ⋁<sub>a∈F</sub> H<sub>·a</sub> <span class="n">(5)</span></div>
+<p>the Boolean OR of the columns of the corrupted atoms. Locating faults is therefore a decoding problem. We look for the smallest set of columns whose union equals the observed syndrome (Figure 7). This is the minimal-diagnosis problem of model-based diagnosis [10, 33] in a particularly regular form. When each relation has positive values and non-zero exponents, as in the prototype, any multiplicative corruption of an atom breaks every relation that contains it, so the genericity assumption holds outside a set of measure zero.</p>
+
+<div class="prop"><span class="t">Proposition 2 (identifiability).</span> Assume generic corruption. (i) Any non-empty fault set is detected iff every column of H is non-zero. (ii) A single fault is uniquely identified iff the columns of H are pairwise distinct and non-zero. (iii) Every fault set of size ≤ t is uniquely identified iff the Boolean unions of any two different sets of at most t columns differ (H is t-separable in the language of group testing [11]).</div>
+
+<p><i>Proof sketch.</i> (i) A corrupted atom with a non-zero column fails at least one relation; with a zero column it fails none and is invisible. (ii) With one fault, s equals that atom's column. If two atoms share a column they give the same syndrome and cannot be told apart. If all columns are distinct, the column equal to s is unique. (iii) This is (ii) applied to unions. □</p>
+
+<p>The proposition turns a vague wish, “trace errors to their source”, into a design rule. <b>Add relations until the columns you care about are distinct.</b> In the prototype I first used five relations and found two atoms (height h and potential energy U) with the same column, so a fault in one could not be told from a fault in the other. Adding a sixth relation, v<sub>f</sub>² = 2gh, separated them. With six relations, the eight per-entity atoms have eight distinct columns (Figure 7).</p>
+
+<p>Atoms that every entity shares, such as the constant g or an equation atom, need a second step. A fault in a shared atom breaks the same relation for almost every entity, so the decoder first marks relations that fail for more than 90% of entities as “global”. It then explains those with the smallest set of shared atoms and decodes the remaining per-entity syndromes. The threshold is a design parameter, and E3b shows what happens when local faults are dense enough to look global.</p>
+
+<figure>
+<img src="figures/f06_syndrome.svg" alt="syndrome decoding">
+<figcaption><b>Figure 7.</b> Knowledge syndrome decoding. Left: the incidence matrix H for one entity with eight fact atoms (m, v, p, W, E, h, U, v<sub>f</sub>), the shared constant g, and six equation atoms R1–R6. A corrupted mass m fails R1, R2, R4 and R5 (shaded rows); that syndrome equals the column of m and of no other atom, so the decoder returns m. Right: the algorithm and the identifiability condition.</figcaption>
+</figure>
+
+<h3>4.3&nbsp;&nbsp;Emptiness, and why it competes with robustness</h3>
+
+<p>The architecture's central bet is that a reasoner can be trained to follow the atom store rather than its own memory. Concept 0.2 proposed a way to measure this, and I adopt it here.</p>
+
+<div class="prop"><span class="t">Definition 2 (KEI and Leak).</span> For a probe set P of triples (query x, atom a with content v, counterfactual content v′ ≠ v of the same type), let y(x; K[a←v′]) be the system's answer after the edit. Then
+KEI = (1/|P|) Σ 𝟙[y = ans(x; v′)] &nbsp;and&nbsp; Leak = (1/|P|) Σ 𝟙[y = ans(x; v)].
+KEI = 1 means the reasoner always follows the store; Leak counts answers given from memorized content instead. Multi-hop KEI uses queries where the edited atom changes which other atom is retrieved.</div>
+
+<p>There is a simple fact here that concept 0.1 missed. Consider a reasoner that sees the query and the retrieved content and nothing else. From its point of view, a <i>legitimate edit</i> (the store now says v′ because the world changed) and a <i>retrieval error</i> (the retriever returned v′ by mistake) are the same input.</p>
+
+<div class="prop"><span class="t">Proposition 3 (faithfulness–robustness identity).</span> Let the reasoner be any function of (x, retrieved content). If counterfactual edits and retrieval errors produce the same distribution of inputs, then the rate at which it follows edits equals the rate at which it follows retrieval errors. In particular KEI + Robustness ≤ 1, where Robustness is the rate of returning the true answer despite a wrong retrieved atom.</div>
+
+<p>The consequence for design is direct. A reasoner trained on noisy retrieval learns, quite reasonably, to distrust its evidence, and the same habit makes it ignore legitimate edits. You cannot buy both properties inside θ. ANA-ECC's answer is to make θ faithful and to put robustness <i>outside</i> it, in the verification and repair rings. Those rings can tell a corrupted atom from a correct one using information the reasoner never sees: redundant relations, versions, provenance. Experiments E2 and E3 test the two halves of this division of labour.</p>
+
+<p><b>Counterfactual atom training</b> (Figure 8) is how faithfulness is trained. In a fraction ρ of training examples the atom's content is replaced with a random value of the same type, and the target is recomputed from the replaced content. Memorizing any particular fact then never pays, so a reader that consults the store is the optimum. The idea is related to counterfactual-context training for faithfulness in language models [25, 34]. Here it is the defining training regime of the reasoner rather than a fine-tuning step for a model that already knows the facts.</p>
+
+<figure>
+<img src="figures/f10_counterfactual.svg" alt="counterfactual training">
+<figcaption><b>Figure 8.</b> Left: a counterfactual training episode. With probability ρ the atom content is swapped and the target follows the swap, so memorizing v = 17 is never rewarded. Right: the KEI/Leak probe after deployment. Only the store is edited (Δθ = 0), and the same query is asked again.</figcaption>
+</figure>
+
+<h2>5&nbsp;&nbsp;Repair and continual learning</h2>
+
+<p>A repair is accepted only as a transaction (Figure 9). The steps are: (1) reproduce the failure, (2) localize it by decoding, with replay on the trace where needed, (3) intervene, (4) propose a replacement with provenance, and (5) apply it in place at the same address in a sandbox. Then (6) the failing check must pass, (7) every relation and linked atom that depends on the change must pass, and (8) a fixed regression set must be unchanged. Only then is the change (9) committed with a new version. Otherwise it is rolled back, and (10) the evidence is recorded either way. In the prototype the replacement value comes from a relation whose other atoms are not suspected, for example m′ = p/v. A candidate explanation that does not make all of the entity's relations pass is rolled back, and the next one is tried.</p>
+
+<figure>
+<img src="figures/f07_transaction.svg" alt="repair transaction">
+<figcaption><b>Figure 9.</b> Atomic repair as a knowledge transaction with commit or roll-back. In E3 this protocol rolled back 83.6 ± 18.8 candidate repairs per run, mostly wrong explanations of entities with two faults, and committed none that left a wrong value in place.</figcaption>
+</figure>
+
+<p>Concept 0.1 described two learning paths, and I keep them because they fail differently (Figure 10). <b>Knowledge updates</b> add or replace atoms through the same transaction and never touch θ, so they cannot cause catastrophic forgetting in the reasoner. <b>Skill updates</b> retrain the router or reasoner when knowledge is being <i>used</i> badly. They do re-open forgetting [21], so they need a retention term in the loss,</p>
+<div class="eq">L = λ₁L<sub>task</sub> + λ₂L<sub>routing</sub> + λ₃L<sub>reasoning</sub> + λ₄L<sub>execution</sub> + λ₅L<sub>verification</sub> + λ₆L<sub>retention</sub> + λ₇L<sub>cost</sub> <span class="n">(6)</span></div>
+<p>and counterfactual atom training must continue during them, so that KEI does not decay. New knowledge first goes to quarantine. There it must have provenance, be consistent with the relations in H, and survive a sandbox replay before it can enter the trusted store.</p>
+
+<figure>
+<img src="figures/f09_learning.svg" alt="two learning paths">
+<figcaption><b>Figure 10.</b> Two update paths behind a quarantine gate and a learning-ring gate. The red box reports what E7 measured: consistency checks stop careless corruption completely and stop a careful adversary not at all.</figcaption>
+</figure>
+
+<h2>6&nbsp;&nbsp;Prototype and experimental design</h2>
+
+<p>The prototype (Figure 11) is deliberately small, so that each mechanism can be isolated and every number can be traced back to code. It is written in Python 3.13 with NumPy and runs on a CPU in about six minutes. Every configuration uses five seeds, or three for the density sweep, and tables report mean ± standard deviation across seeds.</p>
+
+<figure>
+<img src="figures/f11_testbed.svg" alt="testbed">
+<figcaption><b>Figure 11.</b> What was built (top: nine modules, one responsibility each) and the ten experiments (bottom).</figcaption>
+</figure>
+
+<p><b>Physics world (E3–E10).</b> Each of N entities has eight fact atoms: mass m, speed v, momentum p, weight W, kinetic energy E, height h, potential energy U and fall speed v<sub>f</sub>. All entities share the constant g. Six equation atoms R1–R6 relate them (Figure 7). With N = 2,000 the store holds 16,007 atoms. Five task types (kinetic energy, momentum, weight, potential energy, fall speed) are answered by a symbolic executor along one primary path, with the trace logged. Faults multiply an atom by a random factor between 1.05 and 2.7, or divide by it. The executor here is symbolic on purpose. E3 tests diagnosis and repair, and it would be unfair to mix that test with a reasoner that might not follow the store, which is the subject of E2.</p>
+
+<p><b>Emptiness world (E2).</b> 400 entities, four attribute relations with 32 possible values, and two bridge relations that link entities, giving 4,800 single-hop and two-hop queries. The reasoner is a small MLP with 64-d entity embeddings (which it could use to memorize), a one-hot query type, a one-hot slot holding the retrieved atom's value, 256 hidden units, and Adam for 60 epochs. Configurations: <b>A</b>, the same network with no atom slot, which must store facts in its weights and is edited by fine-tuning; <b>B</b>, trained with always-correct atoms; <b>Bn</b>, trained with 20% retrieval noise where the target is still the truth; <b>C</b>, counterfactual atom training with ρ ∈ {0.25, 0.5, 0.9}; and <b>Cn</b>, counterfactual training plus 20% retrieval noise.</p>
+
+<p><b>Other experiments.</b> E1 routes queries to four blocks with a hashed character-n-gram classifier and tests on phrasing templates <i>never seen in training</i>. E7 sends 3,000 proposed updates through the gate: true changes as consistent bundles, single-atom “naive” poison, and “adaptive” poison that scales mass together with every quantity that depends on it. E8 stores N facts in a linear associative memory with d = 256 and applies 100 edits, either rank-one in the spirit of ROME [27] or projected onto the null space of the other keys in the spirit of AlphaEdit [12]. It then counts how many unedited facts move by more than 0.05.</p>
+
+<h2>7&nbsp;&nbsp;Results</h2>
+
+<div class="tcap"><b>Table 2.</b> Headline results (mean ± s.d. over seeds). Concept 0.1 targets shown for reference.</div>
+<table>
+<tr><th>Measure</th><th class="num">Result</th><th class="num">0.1 target</th><th>Exp.</th></tr>
+<tr><td>Routing accuracy, unseen phrasings (top-1 / top-2)</td><td class="num">98.1 ± 2.0% / 99.8%</td><td class="num">&gt; 95%</td><td>E1</td></tr>
+<tr><td>Exact unique localization, 1,000 faults in 16,007 atoms</td><td class="num">85.1 ± 2.6%</td><td class="num">&gt; 90%</td><td>E3</td></tr>
+<tr><td>True faulty atom inside the candidate set</td><td class="num">91.6 ± 1.4%</td><td class="num">—</td><td>E3</td></tr>
+<tr><td>Precision of flagged atoms: decoding vs. participation blame</td><td class="num">93.5% vs. 29.5%</td><td class="num">—</td><td>E3</td></tr>
+<tr><td>Faulty atoms restored to their true value</td><td class="num">86.2 ± 2.7%</td><td class="num">&gt; 90%</td><td>E3</td></tr>
+<tr><td>Wrong repairs committed</td><td class="num">0 (all runs)</td><td class="num">—</td><td>E3</td></tr>
+<tr><td>Answers outside repaired traces unchanged</td><td class="num">100%</td><td class="num">≤ 1 pt drop</td><td>E3</td></tr>
+<tr><td>Silent wrong answers under faults: no ring → ring</td><td class="num">9.5% → 0.0%</td><td class="num">—</td><td>E3/E6</td></tr>
+<tr><td>Shared-atom faults (g and R1–R6) identified and repaired</td><td class="num">7/7 atoms, 5/5 seeds</td><td class="num">—</td><td>E5</td></tr>
+<tr><td>KEI two-hop: noisy-trained Bn → counterfactual C</td><td class="num">0.35 → 1.00</td><td class="num">—</td><td>E2</td></tr>
+<tr><td>Parametric A: two-hop ripple after edits / retention</td><td class="num">3.9% / 33.8%</td><td class="num">—</td><td>E2</td></tr>
+<tr><td>Poison accepted: naive / adaptive (consistent)</td><td class="num">0% / 100%</td><td class="num">—</td><td>E7</td></tr>
+</table>
+
+<h3>7.1&nbsp;&nbsp;Emptiness (E2)</h3>
+
+<figure>
+<img src="figures/c01_kei.svg" alt="KEI results">
+<figcaption><b>Figure 12.</b> KEI and Leak after editing atoms, with θ frozen. Clean training (B) and every counterfactual setting (C, Cn) follow the edit every time. Training under 20% retrieval noise (Bn) collapses KEI to about 0.34. The parametric network A takes direct edits by fine-tuning but almost never propagates them to two-hop questions, and it loses two thirds of its unedited facts.</figcaption>
+</figure>
+
+<p>Three things stand out. First, the result I expected to have to fight for came for free. With perfectly clean atoms (B), the network learned to copy the slot rather than memorize, reaching KEI = 1.00 on both single-hop and two-hop probes. Copying a one-hot input is simply easier than memorizing 4,800 associations. Second, this collapses as soon as retrieval is imperfect. Bn reached KEI of only 0.344 ± 0.009 on single-hop and 0.352 ± 0.023 on two-hop probes. It also returned the old value just 19–23% of the time, so on the rest it answered with neither the old value nor the new one. A reasoner that half-trusts its evidence turns out to be unpredictable as well as unfaithful. Third, counterfactual atom training restored KEI to 1.00 at every ρ tested. It did so even with 20% retrieval noise added on top (Cn), and clean accuracy stayed at 100%. So hypothesis H1a of concept 0.2 holds in the regime where it matters, noisy retrieval, and is vacuous in the clean regime.</p>
+
+<p>Proposition 3 predicts the cost. The Cn reasoner will follow a wrong retrieved atom just as faithfully as a correct edit. This is why the next experiments matter: the architecture needs something outside θ that catches bad atoms.</p>
+
+<h3>7.2&nbsp;&nbsp;Localization and repair (E3, E5)</h3>
+
+<figure>
+<img src="figures/c02_localization.svg" alt="localization">
+<figcaption><b>Figure 13.</b> Locating 1,000 faults. Blaming every atom in a failing relation finds every fault (recall 100%) but flags about 3,388 atoms, so less than a third of what it flags is actually wrong. Syndrome decoding flags far fewer atoms with 93.5% precision and pins 85.1% of faults to a single atom.</figcaption>
+</figure>
+
+<p>With 1,000 faults spread over 2,000 entities, about 170 entities receive two or more faults by chance, the familiar birthday effect. Almost all of the decoder's misses come from these entities, where two columns can combine into a pattern that looks like a third atom. For entities with a single fault, decoding is exact, as Proposition 2 predicts. The transaction is what keeps these mistakes harmless. Wrong explanations do not make all of an entity's relations pass, so they are rolled back, and across all runs not one wrong value was committed. Decoding all 16,007 atoms takes about 30 ms in pure Python.</p>
+
+<p>Shared atoms behaved as the theory says (E5). For each of the seven shared atoms, with 100 local faults added as background noise, the global step singled out the right atom in all five seeds. Re-estimating its value as the median over clean entities restored it exactly.</p>
+
+<h3>7.3&nbsp;&nbsp;What the reasoning ring buys (E3/E6)</h3>
+
+<figure>
+<img src="figures/c03_ring_repair.svg" alt="ring ablation">
+<figcaption><b>Figure 14.</b> Outcomes of 10,000 task queries. Without the ring, 9.5% of answers are silently wrong. With the ring, none are; the same queries are flagged instead (36.4% abstentions before repair, because one fault invalidates several tasks). After repair, the ring keeps silent errors at 0% while 97.2% of queries are answered correctly.</figcaption>
+</figure>
+
+<p>The ring turns silent errors into visible abstentions, and repair then turns most abstentions back into correct answers. The price is about 3.7 relation checks per query, which raised latency from 2.0 to 13.7 µs in this toy executor. That is a factor of about seven. In a real system the checks would cost little next to a forward pass, but the factor shows that verification is not free and has to be budgeted.</p>
+
+<h3>7.4&nbsp;&nbsp;Where diagnosis breaks (E3b)</h3>
+
+<figure>
+<img src="figures/c04_density.svg" alt="density sweep">
+<figcaption><b>Figure 15.</b> Fault density sweep. Exact localization degrades smoothly, from 97.3% at 0.6% corrupted atoms to 68.5% at 12.5% and 43.5% at 25%. Silent errors with the ring on stay at 0% and wrong commits stay at 0 throughout; what is lost is coverage, not safety.</figcaption>
+</figure>
+
+<p>The decline is smooth and has a clear cause. As corruption becomes dense, more entities hold several faults, and their syndromes become ambiguous. At 25% corruption the decoder can still place the true atom in its candidate set 58.6% of the time. In an earlier run I used a global threshold of 50%, and at this density several relations failed for more than half of all entities, so the decoder wrongly treated them as shared-atom faults and localization fell to zero. Raising the threshold to 90% fixed this. The episode is a useful warning that the separation between local and global faults is itself an assumption.</p>
+
+<h3>7.5&nbsp;&nbsp;Parametric edits for comparison (E8)</h3>
+
+<figure>
+<img src="figures/c05_parametric.svg" alt="parametric">
+<figcaption><b>Figure 16.</b> A distributed linear memory with d = 256. Rank-one edits disturb most unedited facts (only 13–26% stay within tolerance after 100 edits). Null-space edits disturb none, but only while there are spare dimensions; once the facts outnumber the dimensions, no isolated edit exists. The atom store has no such ceiling.</figcaption>
+</figure>
+
+<p>This experiment is meant to be fair to parametric editing, so I report its strength as well. Projected (null-space) edits were perfectly isolated whenever N − edits &lt; d. That is the same reason modern constrained editors work as well as they do [12]. The limit is structural. When N reaches about 2d, the other keys span the whole space and an isolated edit no longer exists. Plain recall also collapses past N ≈ d. In the atom store, isolation comes from addressing rather than spare dimensions, so it does not depend on N. This toy does not show that atom stores beat modern editors on real language models. It shows where the mechanisms differ.</p>
+
+<h3>7.6&nbsp;&nbsp;Poisoning, continual updates and scale (E7, E9, E10)</h3>
+
+<p>The quarantine gate accepted every true update (100%), because real changes arrive as consistent bundles. It rejected every naive single-atom corruption (0% accepted). It accepted every adaptive poison (100%). An attacker who knows the relations can change mass together with every quantity that depends on it, and the result is false but perfectly consistent. Consistency is not truth. Defending against this needs provenance and independent sources, which the prototype does not model.</p>
+
+<figure>
+<img src="figures/c06_continual_scaling.svg" alt="continual and scaling">
+<figcaption><b>Figure 17.</b> Left: ten rounds, each adding 100 faults and 100 true updates followed by diagnosis and repair. Task accuracy drifts only from 99.96% to 99.68%, and no round has a silent error. Right: decoding time grows linearly, at about 2 µs per atom, up to 400,007 atoms.</figcaption>
+</figure>
+
+<p>Over ten continual rounds, the small residue of unrepaired multi-fault entities builds up slowly, and accuracy falls by 0.28 points in total, with no silent errors at any point. Decoding cost is linear in the number of atoms, 0.76 s for 400,007 atoms in pure Python, as expected, since each relation instance is evaluated once.</p>
+
+<h2>8&nbsp;&nbsp;Discussion and limitations</h2>
+
+<p><b>What the evidence supports.</b> Four claims now have measured support at small scale. Addressable atoms with traces make repair <i>local</i> in the strict sense of Proposition 1. Redundant relations let faults be located without knowing the fix, far more precisely than blaming everything that took part. A reasoning ring removes silent errors at a measurable cost. Counterfactual atom training makes a neural reader follow edited atoms, even under retrieval noise.</p>
+
+<p><b>What it does not support yet.</b></p>
+<ul>
+<li><b>Scale and realism.</b> Both worlds are synthetic. Real knowledge is not neatly multiplicative, and many facts have no redundant partner. A fact with a zero column in H cannot be checked at all (Prop. 2(i)). Building enough redundancy is the real cost of this kind of diagnosis.</li>
+<li><b>Atomicity.</b> Much knowledge is contextual, graded or procedural and does not split cleanly into atoms. The right granularity is still an open design question.</li>
+<li><b>The reasoner.</b> E2's reasoner reads one slot. Whether counterfactual training keeps a large language-capable reasoner faithful over long chains is the decisive open test. It requires the 1B-scale protocol of concept 0.2, run against MEMIT, GRACE, WISE and AlphaEdit on MQuAKE and RippleEdits [7, 50].</li>
+<li><b>Errors inside the reasoner.</b> Traces localize faulty <i>atoms</i>; they say nothing about faults inside θ. Those still need interpretability tools such as circuit analysis [8, 43] and the skill-update path.</li>
+<li><b>Retrieval.</b> An empty reasoner has nothing to fall back on when retrieval misses. Capacity is shifted to the retriever, not removed.</li>
+<li><b>Adversaries.</b> Consistent poison passes the gate. Provenance, signatures and independent sources are needed, and none of them is evaluated here.</li>
+<li><b>Baselines.</b> The parametric baselines are deliberately simple mechanisms, not state-of-the-art editors. No claim of superiority over current editing methods is made.</li>
+</ul>
+
+<p><b>Threats to validity.</b> The relations and tasks were designed by the same person who designed the decoder, and that could flatter the decoder. To limit this, faults were drawn uniformly at random and all seeds were fixed in advance. Every chart is generated from <span class="mono">results.json</span> by script, and every number quoted in the text is checked against the same file by <span class="mono">paper/build/verify_numbers.py</span>.</p>
+
+<h2>9&nbsp;&nbsp;Related work</h2>
+
+<p><b>Knowledge outside dense weights.</b> Product-key memories [23], memory layers at scale [4] and very large expert pools [18] add sparse, addressable capacity, but its keys and values are trained parameters. Retrieval-augmented models [5, 14, 20, 24] and explicit-memory language models [46, 47] keep knowledge outside. Recent work argues for separating knowledge from reasoning altogether [6, 15]. ANA-ECC sits closest to the last group. The difference is that it insists on measuring whether the reasoner is empty (KEI) and ties that measurement to a repair protocol.</p>
+
+<p><b>Knowledge editing.</b> ROME and MEMIT locate and edit facts in weights [27, 28]. MEND learns editors [30], GRACE and WISE keep side memories for lifelong editing [16, 42], and AlphaEdit projects edits onto a null space to protect other knowledge [12]. Benchmarks show that edits often fail to ripple to dependent facts [7, 50], and E2's parametric baseline reproduces that effect in miniature. Knowledge conflicts, where a model ignores context in favour of memory, are well documented [25, 38, 44]. Proposition 3 offers a simple explanation of why training on noisy retrieval produces exactly this behaviour.</p>
+
+<p><b>Diagnosis.</b> Locating faulty components from violated constraints is the core problem of model-based diagnosis. Reiter's theory of minimal diagnoses [33] and de Kleer and Williams' General Diagnostic Engine [10] solve it with hitting sets over conflicts. Syndrome decoding with a fixed incidence matrix is a special case with a fixed structure, borrowed from error-correcting codes [13], with interventions in the sense of Pearl [32] used only for confirmation by replay and combinatorial group testing [11]. I make no claim to have invented diagnosis from redundancy. What is new here is the use of it as a design rule for a knowledge store that a neural reasoner reads: add relations until the columns of H are distinct. Recent agent systems attribute failures to editable assets or memories [19, 29] and commit memory changes transactionally [26]. ANA-ECC shares their engineering, but its reasoner is trained not to hold the facts at all.</p>
+
+<p><b>Architectures and agents.</b> Mixtures of experts [36], neural module networks [2], memory networks [39], global-workspace models [3, 41], classical cognitive architectures [1, 22, 40] tool-using agents [35, 37, 45, 48], agent memory managers [31] and neural-symbolic reasoning over knowledge graphs [49] all contribute parts of the design. Table 1 of concept 0.2 maps each component to its closest predecessor, and that mapping still holds.</p>
+
+<h2>10&nbsp;&nbsp;Conclusion and next steps</h2>
+
+<p>ANA-ECC proposes to treat knowledge as addressable, versioned data and reasoning as a trainable process that uses it. This version replaces several statements that could not fail with ones that can. It introduces a decoding view of fault localization with an exact identifiability condition, points out a basic tension between faithfulness and robustness, and tests both on a working prototype. The results are encouraging at small scale and honest about where things break.</p>
+
+<p>The next steps follow from the limitations. In order: (1) run the KEI protocol on a 1B-parameter open model against current editors on MQuAKE and RippleEdits; (2) derive H automatically from units, dimensional analysis and redundant sources in real knowledge bases, and measure how many atoms end up with distinct columns; (3) add provenance-based defences and test them against adaptive poisoning; (4) measure verification cost against the cost of retraining or parametric editing at equal accuracy. If counterfactual training fails to keep a large reasoner faithful, the central hypothesis should be rejected, and the paper's falsification criteria (inherited from concept 0.2) say how to tell.</p>
+
+<p><b>Reproducibility.</b> All code is in <span class="mono">experiments/</span>. <span class="mono">python run_all.py</span> regenerates <span class="mono">results/results.json</span>, and the figure scripts in <span class="mono">paper/build/</span> regenerate every chart from it. Seeds are fixed (1–5 plus fixed offsets per experiment).</p>
+
+<p><b>Use of AI tools.</b> The concept, the research questions and the decisions in this work are the author's. AI assistants were used for coding support, editing and checking references. The author reviewed all text, code and results.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>J. R. Anderson et al. An integrated theory of the mind. <i>Psychological Review</i>, 111(4):1036–1060, 2004.</li>
+<li>J. Andreas, M. Rohrbach, T. Darrell, D. Klein. Neural module networks. <i>CVPR</i>, 2016. arXiv:1511.02799.</li>
+<li>B. J. Baars. <i>A Cognitive Theory of Consciousness</i>. Cambridge University Press, 1988.</li>
+<li>V.-P. Berges et al. Memory layers at scale. <i>ICML</i>, 2025. arXiv:2412.09764.</li>
+<li>S. Borgeaud et al. Improving language models by retrieving from trillions of tokens. <i>ICML</i>, 2022. arXiv:2112.04426.</li>
+<li>K. Chen et al. Intern-S2-Mobius: Foundation model with decoupled knowledge and reasoning. arXiv:2608.14290, 2026.</li>
+<li>R. Cohen, E. Biran, O. Yoran, A. Globerson, M. Geva. Evaluating the ripple effects of knowledge editing in language models. <i>TACL</i>, 2024. arXiv:2307.12976.</li>
+<li>A. Conmy et al. Towards automated circuit discovery for mechanistic interpretability. <i>NeurIPS</i>, 2023. arXiv:2304.14997.</li>
+<li>D. Dai et al. Knowledge neurons in pretrained transformers. <i>ACL</i>, 2022. arXiv:2104.08696.</li>
+<li>J. de Kleer, B. C. Williams. Diagnosing multiple faults. <i>Artificial Intelligence</i>, 32(1):97–130, 1987.</li>
+<li>D.-Z. Du, F. K. Hwang. <i>Combinatorial Group Testing and Its Applications</i>, 2nd ed. World Scientific, 2000.</li>
+<li>J. Fang et al. AlphaEdit: Null-space constrained knowledge editing for language models. <i>ICLR</i>, 2025. arXiv:2410.02355.</li>
+<li>R. W. Hamming. Error detecting and error correcting codes. <i>Bell System Technical Journal</i>, 29(2):147–160, 1950.</li>
+<li>K. Guu et al. REALM: Retrieval-augmented language model pre-training. <i>ICML</i>, 2020. arXiv:2002.08909.</li>
+<li>S. Han, J. Pari, S. J. Gershman, P. Agrawal. General intelligence requires reward-based pretraining. arXiv:2502.19402, 2025.</li>
+<li>T. Hartvigsen et al. Aging with GRACE: Lifelong model editing with discrete key-value adaptors. <i>NeurIPS</i>, 2023. arXiv:2211.11031.</li>
+<li>P. Hase, M. Bansal, B. Kim, A. Ghandeharioun. Does localization inform editing? <i>NeurIPS</i>, 2023. arXiv:2301.04213.</li>
+<li>X. O. He. Mixture of a million experts. arXiv:2407.04153, 2024.</li>
+<li>R. Jiang et al. MemDoctor: Stage-wise error attribution and repair for MLLM agent memory. arXiv:2611.21019, 2026.</li>
+<li>U. Khandelwal et al. Generalization through memorization: Nearest neighbor language models. <i>ICLR</i>, 2020. arXiv:1911.00172.</li>
+<li>J. Kirkpatrick et al. Overcoming catastrophic forgetting in neural networks. <i>PNAS</i>, 114(13):3521–3526, 2017.</li>
+<li>J. E. Laird, A. Newell, P. S. Rosenbloom. SOAR: An architecture for general intelligence. <i>Artificial Intelligence</i>, 33(1):1–64, 1987.</li>
+<li>G. Lample et al. Large memory layers with product keys. <i>NeurIPS</i>, 2019. arXiv:1907.05242.</li>
+<li>P. Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. <i>NeurIPS</i>, 2020. arXiv:2005.11401.</li>
+<li>D. Li et al. Large language models with controllable working memory. <i>Findings of ACL</i>, 2023. arXiv:2211.05110.</li>
+<li>X. Li et al. MemTX: Transactional belief commit for stateful agent memory. arXiv:2607.23929, 2026.</li>
+<li>K. Meng, D. Bau, A. Andonian, Y. Belinkov. Locating and editing factual associations in GPT. <i>NeurIPS</i>, 2022. arXiv:2202.05262.</li>
+<li>K. Meng et al. Mass-editing memory in a transformer. <i>ICLR</i>, 2023. arXiv:2210.07229.</li>
+<li>X. Miao et al. KARMA: Training-free knowledge-atomic harness evolution for industrial advertising agents. arXiv:2610.39884, 2026.</li>
+<li>E. Mitchell et al. Fast model editing at scale. <i>ICLR</i>, 2022. arXiv:2110.11309.</li>
+<li>C. Packer et al. MemGPT: Towards LLMs as operating systems. arXiv:2310.08560, 2023.</li>
+<li>J. Pearl. <i>Causality: Models, Reasoning, and Inference</i>, 2nd ed. Cambridge University Press, 2009.</li>
+<li>R. Reiter. A theory of diagnosis from first principles. <i>Artificial Intelligence</i>, 32(1):57–95, 1987.</li>
+<li>S. Longpre et al. Entity-based knowledge conflicts in question answering. <i>EMNLP</i>, 2021. arXiv:2109.05052.</li>
+<li>T. Schick et al. Toolformer: Language models can teach themselves to use tools. arXiv:2302.04761, 2023.</li>
+<li>N. Shazeer et al. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. <i>ICLR</i>, 2017. arXiv:1701.06538.</li>
+<li>Y. Shen et al. HuggingGPT: Solving AI tasks with ChatGPT and its friends in Hugging Face. <i>NeurIPS</i>, 2023. arXiv:2303.17580.</li>
+<li>W. Shi et al. Trusting your evidence: Hallucinate less with context-aware decoding. arXiv:2305.14739, 2023.</li>
+<li>S. Sukhbaatar, A. Szlam, J. Weston, R. Fergus. End-to-end memory networks. <i>NeurIPS</i>, 2015. arXiv:1503.08895.</li>
+<li>T. R. Sumers, S. Yao, K. Narasimhan, T. L. Griffiths. Cognitive architectures for language agents. <i>TMLR</i>, 2024. arXiv:2309.02427.</li>
+<li>R. VanRullen, R. Kanai. Deep learning and the global workspace theory. <i>Trends in Neurosciences</i>, 44(9):692–704, 2021. arXiv:2012.10390.</li>
+<li>P. Wang et al. WISE: Rethinking the knowledge memory for lifelong model editing of large language models. <i>NeurIPS</i>, 2024. arXiv:2405.14768.</li>
+<li>K. Wang et al. Interpretability in the wild: a circuit for indirect object identification in GPT-2 small. <i>ICLR</i>, 2023. arXiv:2211.00593.</li>
+<li>J. Xie, K. Zhang, J. Chen, R. Lou, Y. Su. Adaptive chameleon or stubborn sloth: Revealing the behavior of LLMs in knowledge conflicts. <i>ICLR</i>, 2024. arXiv:2305.13300.</li>
+<li>Q. Wu et al. AutoGen: Enabling next-gen LLM applications via multi-agent conversation. arXiv:2308.08155, 2023.</li>
+<li>H. Yang et al. Memory³: Language modeling with explicit memory. arXiv:2407.01178, 2024.</li>
+<li>C. Yu et al. ExplicitLM: Decoupling knowledge from parameters via explicit memory banks. arXiv:2511.01581, 2025.</li>
+<li>S. Yao et al. ReAct: Synergizing reasoning and acting in language models. <i>ICLR</i>, 2023. arXiv:2210.03629.</li>
+<li>J. Zhang, B. Chen, L. Zhang, X. Ke, H. Ding. Neural, symbolic and neural-symbolic reasoning on knowledge graphs. <i>AI Open</i>, 2:14–35, 2021.</li>
+<li>Z. Zhong et al. MQuAKE: Assessing knowledge editing in language models via multi-hop questions. <i>EMNLP</i>, 2023. arXiv:2305.14795.</li>
+</ol>
+</main>
+</body>
+</html>
