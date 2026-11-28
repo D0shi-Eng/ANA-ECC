@@ -3,11 +3,14 @@
 **Knowledge-Empty Reasoners over Addressable, Repairable Knowledge Atoms**
 Architecture, a formal account of fault localization, and a first experimental test — **version 0.3 (November 2026)**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24635573.svg)](https://doi.org/10.5281/zenodo.24635573)
+
 **Abdulrahman AL-Doshi** · Independent Researcher, Saudi Arabia · ORCID [0009-0005-2211-9517](https://orcid.org/0009-0005-2211-9517)
 
 | | English | العربية |
 |---|---|---|
 | Paper (PDF) | [ANA-ECC_v0.3_EN.pdf](paper/ANA-ECC_v0.3_EN.pdf) | [ANA-ECC_v0.3_AR.pdf](paper/ANA-ECC_v0.3_AR.pdf) |
+| Zenodo record | [10.5281/zenodo.24635574](https://doi.org/10.5281/zenodo.24635574) | [10.5281/zenodo.24635574](https://doi.org/10.5281/zenodo.24635574) |
 | Source (HTML) | [ANA-ECC_v0.3_EN.html](paper/ANA-ECC_v0.3_EN.html) | [ANA-ECC_v0.3_AR.html](paper/ANA-ECC_v0.3_AR.html) |
 
 The two papers have the same content in two languages: the English version runs to 21 pages and the Arabic version to 23. Both include 11 engineering diagrams and 6 result charts.
@@ -173,6 +176,8 @@ Everything in this repository (papers, figures, code and data) is licensed under
   title  = {ANA-ECC: Knowledge-Empty Reasoners over Addressable, Repairable Knowledge Atoms},
   year   = {2026},
   note   = {Version 0.3, preprint},
-  url    = {https://github.com/D0shi-Eng/ANA-ECC}
+  publisher = {Zenodo},
+  doi    = {10.5281/zenodo.24635574},
+  url    = {https://doi.org/10.5281/zenodo.24635574}
 }
 ```
