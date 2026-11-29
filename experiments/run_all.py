@@ -314,6 +314,66 @@ def e10_scaling():
     return out
 
 
+# ---------------------------------------------------------------- E11
+def column_classes(rels):
+    """يصنّف كل متغير كيان حسب عموده في H المقيّدة: undetectable / ambiguous / identifiable."""
+    sig = diagnosis.restricted_signatures(rels)
+    cols = {v: frozenset(sig[v]) for v in ENTITY_VARS}
+    out = {}
+    for v, c in cols.items():
+        if not c:
+            out[v] = "undetectable"
+        elif sum(c == d for d in cols.values()) > 1:
+            out[v] = "ambiguous"
+        else:
+            out[v] = "identifiable"
+    return out
+
+
+def e11_redundancy(n_ent=2000, densities=(100, 500, 1000, 2000, 4000), seeds=SEEDS[:3]):
+    """تغيير التكرار (أي العلاقات متاحة) مع كثافة الأخطاء معاً، لفصل التغطية عن خطأ المفكك."""
+    from itertools import combinations
+    subsets = [c for k in range(1, len(REL_IDS) + 1) for c in combinations(REL_IDS, k)]
+    out = {}
+    for f in densities:
+        per = {c: [] for c in subsets}
+        for s in seeds:
+            rng = random.Random(5000 + s)
+            store, snap = world.build_world(n_ent, s)
+            faulty = world.inject_entity_faults(store, n_ent, f, rng)
+            ent_faults = {}
+            for a in faulty:
+                ent_faults.setdefault(int(a.split("-")[1][1:]), []).append(a)
+            for c in subsets:
+                cls = column_classes(c)
+                _, local = diagnosis.diagnose(store, n_ent, rels=c)
+                n = {"identifiable": 0, "ambiguous": 0, "undetectable": 0}
+                exact = exact_id = single_id = single_id_ok = 0
+                for a in faulty:
+                    e, v = int(a.split("-")[1][1:]), a.split("-")[2]
+                    n[cls[v]] += 1
+                    covers = local.get(e, [])
+                    ok = len(covers) == 1 and a in covers[0]
+                    exact += ok
+                    if cls[v] == "identifiable":
+                        exact_id += ok
+                        if len(ent_faults[e]) == 1:
+                            single_id += 1
+                            single_id_ok += ok
+                per[c].append({
+                    "identifiable": n["identifiable"] / f, "ambiguous": n["ambiguous"] / f,
+                    "undetectable": n["undetectable"] / f, "loc_exact": exact / f,
+                    "loc_exact_given_identifiable": exact_id / max(n["identifiable"], 1),
+                    # بلا كيانات أحادية الخطأ قابلة للتمييز لا يوجد قياس: NaN تُستبعد في التجميع
+                    "decoder_error_single_identifiable":
+                        1 - single_id_ok / single_id if single_id else float("nan")})
+        for c, rows in per.items():
+            out["+".join(c) + "|" + str(f)] = agg(rows)
+        full = out["+".join(REL_IDS) + "|" + str(f)]
+        print("  E11 faults", f, "full loc_exact", round(full["loc_exact"]["mean"], 3), flush=True)
+    return out
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     only = set(sys.argv[1:])
@@ -329,7 +389,7 @@ def main():
             ("E3_localization_repair", e3_local), ("E3b_fault_density", e3_fault_density),
             ("E5_global_faults", e5_global), ("E7_poisoning", e7_poisoning),
             ("E8_parametric", e8_parametric), ("E9_continual", e9_continual),
-            ("E10_scaling", e10_scaling)]
+            ("E10_scaling", e10_scaling), ("E11_redundancy_density", e11_redundancy)]
     for name, fn in plan:
         if only and name.split("_")[0] not in only:
             continue

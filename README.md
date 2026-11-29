@@ -50,7 +50,7 @@ Dense neural networks keep most of what they know inside shared weights. A singl
 1. **A critical review of concept 0.1.** It covers 12 items, each with a correction. For example, `ΔP = 0` is true by definition and proves nothing, and `S₀ = ∅` mixes two different claims. The causal formula `Δⱼ` is circular, and a weighted check score lets a failed critical check be outvoted.
 2. **Knowledge parity checks and syndrome decoding.** Redundant relations between atoms act as parity checks, so a fault can be located without knowing the fix. A single fault per entity is uniquely identifiable **iff** the columns of the atom–relation incidence matrix `H` are distinct and non-zero (Proposition 2).
 3. **A faithfulness–robustness identity** (Proposition 3). No reasoner can, using its weights alone, both follow edited atoms and resist retrieval errors. Robustness therefore has to come from verification outside the reasoner.
-4. **A runnable prototype and ten experiments** (nine scripted functions; E4 and E6 are measured inside E3), with five seeds except the density sweep (three) and the scaling timing run E10 (one).
+4. **A runnable prototype and eleven experiments** (ten scripted functions; E4 and E6 are measured inside E3), with five seeds except the density sweep (three) and the scaling timing run E10 (one).
 
 ![Syndrome decoding](paper/figures/f06_syndrome.svg)
 
@@ -73,6 +73,8 @@ Dense neural networks keep most of what they know inside shared weights. A singl
 | Silent wrong answers: no ring → reasoning ring | 9.5% → 0% |
 | Two-hop KEI: noisy-trained → counterfactual training | 0.34 → 1.00 |
 | Noisy-trained Bn: follows wrong retrieval / follows edits / robustness | 0.351 / 0.344 / 0.179 |
+| Redundancy × density (E11): single-fault decoder error on identifiable atoms | 0 in all 250 measured cells |
+| E11 at 1,000 faults: exact localization, all six relations vs. without R3 | 84.5% vs. 86.6% |
 | Decoding 400,007 atoms | 0.76–1.54 s (linear; timing varies between runs) |
 
 ![KEI results](paper/figures/c01_kei.svg)
@@ -90,6 +92,7 @@ The repository now contains corrections that are **not yet in the Zenodo record*
 - **New measurement, E2:** robustness probe (wrong retrieved atom, unchanged truth). Bn follows the wrong atom 0.351 ± 0.025 of the time, matching its KEI of 0.344, and returns the truth 0.179 ± 0.016 of the time. Every faithful setting has robustness 0.0. Proposition 3 was previously stated as "observed" without this measurement.
 - **Changed number:** the new probe draws from the same random generator before the two-hop probe, so Bn two-hop KEI moved from 0.352 ± 0.023 to 0.345 ± 0.027.
 - **Softened claims:** the "100% unchanged" result is now described as a sanity check, not independent evidence for Proposition 1. E8 now states that the projected editor applied 0% of edits at N ≥ 512 (its perfect retention there comes from refusing edits), and the isolation limit is N − edits ≥ d (N ≥ 356), not "N ≈ 2d". The seed counts per experiment are stated exactly. Timings are given as ranges because they vary between runs.
+- **New experiment, E11 (Section 7.7):** all 63 relation subsets × 5 fault densities × 3 seeds, separating structural coverage (zero, shared or distinct column of H) from decoder error. Proposition 2 holds in every measured cell. Unexpectedly, the five relations without R3 are still fully identifiable and localize better than all six (86.6 ± 0.3% vs. 84.5 ± 0.7% at 1,000 faults), so redundancy beyond identifiability is not free.
 - **Editorial:** Definition 2 renumbered to Definition 1. Concept 0.2 is now defined. References are sorted alphabetically, with every citation renumbered.
 - **References:** all 50 were rechecked: 40 arXiv IDs against the arXiv API (title, first author, year), 7 journal articles by DOI against Crossref (volume, issue, pages), and 3 standard books.
 - A full independent rerun reproduced every non-timing value exactly (0 differences). Timings vary between runs (ring latency 13.5 → 24.9 µs; ratio 6.4–6.9), so the paper gives timing ranges.
@@ -146,7 +149,7 @@ paper/build/          figure, chart and number-verification scripts
 1. **مراجعة نقدية للتصور 0.1** في 12 بنداً، لكل بند تصحيحه.
 2. **فحوص التكافؤ المعرفية وفك المتلازمة.** يمكن تمييز الخطأ المفرد في كل كيان إذا وفقط إذا كانت أعمدة مصفوفة الوقوع متمايزة وغير صفرية.
 3. **متطابقة الوفاء والمتانة.** المستدِل لا يستطيع بأوزانه وحدها أن يتبع التعديلات وأن يقاوم أخطاء الاسترجاع معاً، فيجب أن تأتي المتانة من التحقق.
-4. **نموذج أولي قابل للتشغيل وعشر تجارب** (تسع دوال؛ E4 وE6 تُقاسان داخل E3)، بخمس بذور عدا مسح الكثافة (ثلاث) وتجربة التوقيت E10 (بذرة واحدة).
+4. **نموذج أولي قابل للتشغيل وإحدى عشرة تجربة** (عشر دوال؛ E4 وE6 تُقاسان داخل E3)، بخمس بذور عدا مسح الكثافة (ثلاث) وتجربة التوقيت E10 (بذرة واحدة).
 
 ### أبرز النتائج
 
@@ -160,6 +163,8 @@ paper/build/          figure, chart and number-verification scripts
 | الإجابات الخاطئة الصامتة: بلا حلقة ← مع الحلقة | 9.5% ← 0% |
 | مؤشر KEI ثنائي القفزة: تدريب مشوَّش ← تدريب معاكس | 0.34 ← 1.00 |
 | Bn المشوَّش: يتبع الاسترجاع الخاطئ / يتبع التعديل / المتانة | 0.351 / 0.344 / 0.179 |
+| التكرار × الكثافة (E11): خطأ المفكك للخطأ الواحد على الذرات القابلة للتمييز | 0 في كل الخلايا المقيسة (250) |
+| E11 عند 1,000 خطأ: التحديد الدقيق، العلاقات الست مقابل بدون R3 | 84.5% مقابل 86.6% |
 | فك 400,007 ذرة | 0.76–1.54 ثانية (خطي؛ يتفاوت التوقيت بين التشغيلات) |
 
 ### التغييرات منذ إصدار Zenodo 0.3 (2026-11-29)
@@ -170,6 +175,7 @@ paper/build/          figure, chart and number-verification scripts
 - **قياس جديد في E2:** اختبار المتانة (ذرة مسترجعة خاطئة والحقيقة ثابتة). يتبع Bn الذرة الخاطئة بنسبة 0.351 ± 0.025، وهي تطابق مؤشره KEI البالغ 0.344، ويعيد الحقيقة بنسبة 0.179 ± 0.016. والإعدادات الوفية كلها متانتها 0.0.
 - **رقم تغيّر:** يسحب الاختبار الجديد أرقاماً من مولّد الأرقام العشوائية نفسه قبل اختبار القفزتين، فتغيّر KEI ثنائي القفزة لـ Bn من 0.352 ± 0.023 إلى 0.345 ± 0.027.
 - **ادعاءات خُففت:** نتيجة «100% بلا تغيير» صارت فحص سلامة لا دليلاً مستقلاً. وفي E8 طبّق المحرر المسقَط 0% من التعديلات عند N ≥ 512، وحد العزل هو N − edits ≥ d. وعدد البذور مذكور بدقة، والتوقيت كمدى.
+- **تجربة جديدة E11 (القسم 7.7):** كل المجموعات الفرعية للعلاقات (63) × 5 كثافات × 3 بذور، تفصل التغطية البنيوية (عمود صفري أو مشترك أو متمايز في H) عن خطأ المفكك. القضية 2 تصمد في كل خلية مقيسة. وبشكل غير متوقع تبقى العلاقات الخمس بدون R3 قابلة للتمييز كلها، وتحدد أفضل من الست (86.6 ± 0.3% مقابل 84.5 ± 0.7% عند 1,000 خطأ).
 - **تحرير:** صار «التعريف 2» هو «التعريف 1»، وعُرّف التصور 0.2، ورُتبت المراجع أبجدياً مع إعادة ترقيم كل الإحالات.
 - **المراجع:** أُعيد فحص الخمسين كلها: 40 عبر arXiv API، و7 مقالات بالـ DOI عبر Crossref، و3 كتب معروفة.
 - أعيد بناء ملفات PDF.

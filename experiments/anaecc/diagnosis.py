@@ -13,10 +13,11 @@ SIG = signatures()
 GLOBAL_SIG = {"PHY-CON-g": SIG["g"], **{eq_atom_id(r): {r} for r in REL_IDS}}
 
 
-def syndromes(store, n_entities):
+def syndromes(store, n_entities, rels=None):
+    rels = REL_IDS if rels is None else rels
     out = {}
     for e in range(n_entities):
-        failed = {r for r in REL_IDS if not evaluate(store, e, r)[0]}
+        failed = {r for r in rels if not evaluate(store, e, r)[0]}
         if failed:
             out[e] = failed
     return out
@@ -32,18 +33,30 @@ def _minimal_covers(target, sig_map, max_size=2):
     return []
 
 
-def diagnose(store, n_entities, global_threshold=0.9):
-    """يعيد: (الذرات العالمية المشتبه بها, {كيان: قائمة التفسيرات الدنيا})."""
-    syn = syndromes(store, n_entities)
-    rate = {r: sum(r in s for s in syn.values()) / n_entities for r in REL_IDS}
+def restricted_signatures(rels):
+    """تواقيع الذرات (أعمدة H) حين لا تتوفر إلا العلاقات rels."""
+    keep = set(rels)
+    return {v: s & keep for v, s in SIG.items()}
+
+
+def diagnose(store, n_entities, global_threshold=0.9, rels=None):
+    """يعيد: (الذرات العالمية المشتبه بها, {كيان: قائمة التفسيرات الدنيا}).
+
+    rels: مجموعة فرعية من العلاقات المتاحة للمفكك (الافتراضي: كلها).
+    """
+    rels = REL_IDS if rels is None else list(rels)
+    sig = restricted_signatures(rels)
+    syn = syndromes(store, n_entities, rels)
+    rate = {r: sum(r in s for s in syn.values()) / n_entities for r in rels}
     global_rels = {r for r, x in rate.items() if x > global_threshold}
     global_suspects = []
     if global_rels:
-        covers = _minimal_covers(global_rels, GLOBAL_SIG, max_size=3)
+        gsig = {k: v & set(rels) for k, v in GLOBAL_SIG.items()}
+        covers = _minimal_covers(global_rels, {k: v for k, v in gsig.items() if v}, max_size=3)
         global_suspects = list(covers[0]) if len(covers) == 1 else \
             sorted(set().union(*covers)) if covers else []
     local = {}
-    ent_sig = {v: SIG[v] - global_rels for v in ENTITY_VARS}
+    ent_sig = {v: sig[v] - global_rels for v in ENTITY_VARS}
     ent_sig = {v: s for v, s in ent_sig.items() if s}
     for e, s in syn.items():
         s = s - global_rels

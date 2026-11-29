@@ -23,6 +23,11 @@ EXPECTED = [
     pct(R["E9_continual"][0]["acc"]["mean"]).replace(".0%", "%") if False else f"{100 * R['E9_continual'][0]['acc']['mean']:.2f}%",
     f"{100 * R['E9_continual'][-1]['acc']['mean']:.2f}%",
 ]
+E11 = R["E11_redundancy_density"]
+EXPECTED += [pct(E11["R1+R2+R4+R5+R6|1000"]["loc_exact"]["mean"]), pct(E11["R1+R2+R3+R4+R5+R6|1000"]["loc_exact"]["mean"]),
+             pct(E11["R1+R2+R3+R4+R5|1000"]["ambiguous"]["mean"]), pct(E11["R1+R2+R3+R4+R5|1000"]["undetectable"]["mean"])]
+# القضية 2: صفر خطأ مفكك على الكيانات أحادية الخطأ القابلة للتمييز في كل خلية مقيسة
+assert all(c["decoder_error_single_identifiable"].get("max", 0) == 0 for c in E11.values())
 # قيم صحيحة إضافية يجب أن تكون صفراً أو كاملة
 assert E3["wrong_repairs"]["max"] == 0 and E3["unaffected_unchanged"]["min"] == 1.0
 assert E3["wrong_commits_any"]["max"] == 0 and all(D[f]["wrong_commits_any"]["max"] == 0 for f in D)

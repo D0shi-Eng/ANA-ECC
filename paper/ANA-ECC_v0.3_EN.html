@@ -40,7 +40,7 @@
 <li>A tighter formal specification of atoms, packets, the core loop, the verification gate and the repair transaction (Section 3).</li>
 <li><b>Knowledge parity checks.</b> Redundant relations between atoms are treated as parity checks, so a fault can be located by syndrome decoding. A short proposition gives the exact condition under which a single fault is identifiable (Section 4.2).</li>
 <li><b>A faithfulness–robustness identity.</b> It explains why emptiness has to be trained for, and why robustness to bad retrieval must come from verification rather than from the reasoner's weights (Section 4.3).</li>
-<li>A runnable prototype and ten experiments, run as nine scripted experiment functions (E4 and E6 are measured inside the E3 run), mostly with five seeds. They cover routing, emptiness, fault localization, repair, shared-atom faults, ring ablation, poisoning, parametric edit collateral, continual updates and scaling (Sections 6–7). Code and raw results are released with the paper.</li>
+<li>A runnable prototype and eleven experiments, run as ten scripted experiment functions (E4 and E6 are measured inside the E3 run), mostly with five seeds. They cover routing, emptiness, fault localization, repair, shared-atom faults, ring ablation, poisoning, parametric edit collateral, continual updates and scaling (Sections 6–7). Code and raw results are released with the paper.</li>
 </ol>
 
 <p><b>What this paper does not claim.</b> It does not present a large model. It does not show state-of-the-art results on public benchmarks, and it does not claim that all knowledge splits cleanly into atoms. The experiments use synthetic worlds that were designed to make the mechanisms visible. They test whether the mechanisms work as specified. They do not test whether the architecture beats large language models. The words atom, core and filament name data structures and channels, not anything biological or physical.</p>
@@ -153,7 +153,7 @@
 
 <p><i>Proof sketch.</i> (i) A corrupted atom with a non-zero column fails at least one relation; with a zero column it fails none and is invisible. (ii) With one fault, s equals that atom's column. If two atoms share a column they give the same syndrome and cannot be told apart. If all columns are distinct, the column equal to s is unique. (iii) This is (ii) applied to unions. □</p>
 
-<p>The proposition turns a vague wish, “trace errors to their source”, into a design rule. <b>Add relations until the columns you care about are distinct.</b> In the prototype I first used five relations and found two atoms (height h and potential energy U) with the same column, so a fault in one could not be told from a fault in the other. Adding a sixth relation, v<sub>f</sub>² = 2gh, separated them. With six relations, the eight per-entity atoms have eight distinct columns (Figure 7).</p>
+<p>The proposition turns a vague wish, “trace errors to their source”, into a design rule. <b>Add relations until the columns you care about are distinct.</b> In the prototype I first used five relations and found two atoms (height h and potential energy U) with the same column, so a fault in one could not be told from a fault in the other. Adding a sixth relation, v<sub>f</sub>² = 2gh, separated them. With six relations, the eight per-entity atoms have eight distinct columns (Figure 7). Five relations without R3 would also suffice, and E11 (Section 7.7) shows that this smaller set decodes multi-fault entities slightly better.</p>
 
 <p>Atoms that every entity shares, such as the constant g or an equation atom, need a second step. A fault in a shared atom breaks the same relation for almost every entity, so the decoder first marks relations that fail for more than 90% of entities as “global”. It then explains those with the smallest set of shared atoms and decodes the remaining per-entity syndromes. The threshold is a design parameter, and E3b shows what happens when local faults are dense enough to look global.</p>
 
@@ -207,7 +207,7 @@ KEI = 1 means the reasoner always follows the store; Leak counts answers given f
 
 <figure>
 <img src="figures/f11_testbed.svg" alt="testbed">
-<figcaption><b>Figure 11.</b> What was built (top: nine modules, one responsibility each) and the ten experiments (bottom).</figcaption>
+<figcaption><b>Figure 11.</b> What was built (top: nine modules, one responsibility each) and the first ten experiments (bottom). E11 (Section 7.7) was added after the figure was drawn.</figcaption>
 </figure>
 
 <p><b>Physics world (E3–E10).</b> Each of N entities has eight fact atoms: mass m, speed v, momentum p, weight W, kinetic energy E, height h, potential energy U and fall speed v<sub>f</sub>. All entities share the constant g. Six equation atoms R1–R6 relate them (Figure 7). With N = 2,000 the store holds 16,007 atoms. Five task types (kinetic energy, momentum, weight, potential energy, fall speed) are answered by a symbolic executor along one primary path, with the trace logged. Faults multiply an atom by a random factor between 1.05 and 2.7, or divide by it. The executor here is symbolic on purpose. E3 tests diagnosis and repair, and it would be unfair to mix that test with a reasoner that might not follow the store, which is the subject of E2.</p>
@@ -294,6 +294,23 @@ KEI = 1 means the reasoner always follows the store; Leak counts answers given f
 </figure>
 
 <p>Over ten continual rounds, the small residue of unrepaired multi-fault entities builds up slowly, and accuracy falls by 0.28 points in total, with no silent errors at any point. Decoding cost is linear in the number of atoms, 0.76–1.54 s for 400,007 atoms in pure Python across three runs on the same machine, as expected, since each relation instance is evaluated once.</p>
+
+<h3>7.7&nbsp;&nbsp;Coverage versus decoder error (E11)</h3>
+
+<p>Section 7.4 varies fault density with a fixed H, so every column stays distinct and every loss is a decoder loss. A reader asked whether the two can be separated when redundancy changes too. E11 varies both at once: every non-empty subset of the six relations (63 subsets) crossed with five densities (100 to 4,000 faults over 2,000 entities), three seeds each. For each injected fault, the restricted column of its atom is classed as <i>undetectable</i> (zero column), <i>ambiguous</i> (column shared with another atom) or <i>identifiable</i> (distinct and non-zero). Coverage is then a structural quantity read off H, and decoder error is measured on identifiable faults only.</p>
+
+<div class="tcap"><b>Table 3.</b> E11 at 1,000 faults (mean over three seeds): share of faults in each column class, exact localization over all faults, and exact localization over identifiable faults only.</div>
+<table>
+<tr><th>Relations</th><th class="num">Identifiable</th><th class="num">Ambiguous</th><th class="num">Undetectable</th><th class="num">Exact (all)</th><th class="num">Exact | identifiable</th></tr>
+<tr><td>all six</td><td class="num">100.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">84.5%</td><td class="num">84.5%</td></tr>
+<tr><td>without R3</td><td class="num">100.0%</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">86.6%</td><td class="num">86.6%</td></tr>
+<tr><td>without R6</td><td class="num">62.4%</td><td class="num">26.0%</td><td class="num">11.6%</td><td class="num">47.7%</td><td class="num">76.5%</td></tr>
+<tr><td>without R2</td><td class="num">87.4%</td><td class="num">0.0%</td><td class="num">12.6%</td><td class="num">72.6%</td><td class="num">83.0%</td></tr>
+<tr><td>R1, R4, R5</td><td class="num">49.9%</td><td class="num">26.0%</td><td class="num">24.2%</td><td class="num">40.3%</td><td class="num">80.8%</td></tr>
+<tr><td>R2, R5</td><td class="num">25.1%</td><td class="num">26.0%</td><td class="num">49.0%</td><td class="num">22.3%</td><td class="num">89.1%</td></tr>
+</table>
+
+<p>Three results stand out. First, Proposition 2 holds without exception. On entities with a single fault, the decoder was exact on every identifiable atom in all 250 cells where such faults occurred, so all decoder error comes from entities with several faults. Second, removing relations costs coverage before it costs decoding. Without R6, 26.0% of faults fall on the ambiguous pair (h, U) and 11.6% on v<sub>f</sub>, which becomes undetectable. Third, and unexpectedly, more redundancy is not always better once identifiability is reached. Without R3 all eight columns are still distinct, and exact localization is higher than with all six relations at every density: 86.6 ± 0.3% against 84.5 ± 0.7% at 1,000 faults, and 48.1% against 44.2% at 4,000, with non-overlapping ranges across seeds. An extra relation increases the overlap between columns, so unions of two columns collide more often in multi-fault entities. The design rule of Section 4.2 therefore needs a second half. Add relations until the columns are distinct, then prefer the set that keeps multi-fault syndromes apart, which is the t-separability condition of Proposition 2(iii).</p>
 
 <h2>8&nbsp;&nbsp;Discussion and limitations</h2>
 
