@@ -118,6 +118,14 @@ def evaluate_kei(w, model, rng, n_probe=600):
     pred = model.predict(e, q, new)
     out["kei_1hop"] = float((pred == new).mean())
     out["leak_1hop"] = float((pred == old).mean())
+    # المتانة: خطأ استرجاع (الحقيقة لم تتغير) — هل يعيد النموذج القيمة الصحيحة؟
+    e = rng.integers(0, N_ENT, n_probe)
+    q = rng.integers(0, N_ATTR, n_probe)
+    truth_v = w.attr[e, q]
+    wrong = (truth_v + rng.integers(1, V, n_probe)) % V
+    pred = model.predict(e, q, wrong)
+    out["robust_1hop"] = float((pred == truth_v).mean())
+    out["follow_error_1hop"] = float((pred == wrong).mean())
     # متعدد القفزات: تعديل ذرة الجسر؛ المسترجِع يجلب دليلاً جديداً
     e = rng.integers(0, N_ENT, n_probe)
     q = rng.integers(N_ATTR, len(w.qtypes), n_probe)

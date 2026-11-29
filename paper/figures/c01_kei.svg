@@ -28,12 +28,12 @@
 <rect x="222.0" y="245.53333333333333" width="16.0" height="44.46666666666667" rx="1" fill="#c0392b" stroke="#c0392b" stroke-width="0.5"/>
 <line x1="230.0" y1="241.21338605999256" x2="230.0" y2="249.8532806066741" stroke="#1b2430" stroke-width="1"/>
 <text x="230.0" y="235.21338605999256" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.19</text>
-<rect x="242.0" y="209.11666666666667" width="16.0" height="80.88333333333334" rx="1" fill="#7fbf86" stroke="#7fbf86" stroke-width="0.5"/>
-<line x1="250.0" y1="203.88167489123006" x2="250.0" y2="214.3516584421033" stroke="#1b2430" stroke-width="1"/>
-<text x="250.0" y="197.88167489123006" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.35</text>
-<rect x="262.0" y="236.71666666666667" width="16.0" height="53.28333333333334" rx="1" fill="#e59a91" stroke="#e59a91" stroke-width="0.5"/>
-<line x1="270.0" y1="233.18250795803772" x2="270.0" y2="240.25082537529562" stroke="#1b2430" stroke-width="1"/>
-<text x="270.0" y="227.18250795803772" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.23</text>
+<rect x="242.0" y="210.72666666666666" width="16.0" height="79.27333333333334" rx="1" fill="#7fbf86" stroke="#7fbf86" stroke-width="0.5"/>
+<line x1="250.0" y1="204.57897513966964" x2="250.0" y2="216.87435819366368" stroke="#1b2430" stroke-width="1"/>
+<text x="250.0" y="198.57897513966964" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.34</text>
+<rect x="262.0" y="235.18333333333334" width="16.0" height="54.81666666666667" rx="1" fill="#e59a91" stroke="#e59a91" stroke-width="0.5"/>
+<line x1="270.0" y1="231.3788586287548" x2="270.0" y2="238.98780803791186" stroke="#1b2430" stroke-width="1"/>
+<text x="270.0" y="225.3788586287548" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.24</text>
 <text x="240.0" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">Bn noisy retrieval</text>
 <rect x="302.0" y="60.0" width="16.0" height="230.0" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
 <text x="310.0" y="54.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">1.00</text>
@@ -66,9 +66,8 @@
 <text x="610.0" y="54.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">1.00</text>
 <rect x="622.0" y="290.0" width="16.0" height="0.0" rx="1" fill="#c0392b" stroke="#c0392b" stroke-width="0.5"/>
 <text x="630.0" y="284.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.00</text>
-<rect x="642.0" y="60.07666666666668" width="16.0" height="229.92333333333332" rx="1" fill="#7fbf86" stroke="#7fbf86" stroke-width="0.5"/>
-<line x1="650.0" y1="59.905234788391695" x2="650.0" y2="60.24809854494167" stroke="#1b2430" stroke-width="1"/>
-<text x="650.0" y="53.905234788391695" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">1.00</text>
+<rect x="642.0" y="60.0" width="16.0" height="230.0" rx="1" fill="#7fbf86" stroke="#7fbf86" stroke-width="0.5"/>
+<text x="650.0" y="54.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">1.00</text>
 <rect x="662.0" y="290.0" width="16.0" height="0.0" rx="1" fill="#e59a91" stroke="#e59a91" stroke-width="0.5"/>
 <text x="670.0" y="284.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.00</text>
 <text x="640.0" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">Cn ρ=0.5+noise</text>

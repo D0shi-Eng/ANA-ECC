@@ -119,6 +119,11 @@ def localization_and_repair(seed, n_ent=2000, n_faults=1000):
     wrong_repairs = sum(1 for a in store.ids()
                         if a not in faulty and store.get(a).history
                         and store.value(a) != snap[a])
+    # أي ذرة (معطوبة أو سليمة) عليها إصلاح مُلتزَم وقيمتها النهائية ليست الحقيقة
+    def _repaired(a):
+        return any(h[2] == "repair" for h in store.get(a).history)
+    wrong_commits_any = sum(1 for a in store.ids() if _repaired(a)
+                            and abs(store.value(a) - snap[a]) > 1e-9 * abs(snap[a]))
     probe_after = {k: engine.compute(store, *k) for k in probe_before}
     unchanged = sum(probe_before[k] == probe_after[k] for k in probe_before) / len(probe_before)
     after_ring = tasks_eval(store, snap, n_ent, ring=True)
@@ -137,7 +142,7 @@ def localization_and_repair(seed, n_ent=2000, n_faults=1000):
         "blame_recall": len(blamed & faulty) / n_faults,
         "blame_size": len(blamed),
         "repair_restored": restored / n_faults,
-        "wrong_repairs": wrong_repairs,
+        "wrong_repairs": wrong_repairs, "wrong_commits_any": wrong_commits_any,
         "tx_committed": stats["committed"], "tx_rolled_back": stats["rolled_back"],
         "unaffected_unchanged": unchanged,
         "acc_before_ring": before_ring["acc"], "silent_before_ring": before_ring["silent_error"],
@@ -168,7 +173,7 @@ def e3_fault_density():
         rows = [localization_and_repair(s, n_ent=2000, n_faults=f) for s in SEEDS[:3]]
         out[str(f)] = {k: ms([r[k] for r in rows]) for k in
                        ("loc_exact", "loc_inset", "repair_restored", "acc_after_ring",
-                        "silent_after_ring", "silent_after_noring", "wrong_repairs")}
+                        "silent_after_ring", "silent_after_noring", "wrong_repairs", "wrong_commits_any")}
         print("  E3 density", f, round(out[str(f)]["loc_exact"]["mean"], 3), flush=True)
     return out
 
@@ -273,7 +278,7 @@ def e9_continual(n_ent=2000, rounds=10):
         curve = []
         for _ in range(rounds):
             world.inject_entity_faults(store, n_ent, 100, rng)
-            for _ in range(100):        # تحديثات حقيقية متسقة تدخل عبر البوابة
+            for _ in range(100):        # تحديثات حقيقية متسقة تُكتب مباشرة (لا تمر بفحص البوابة في هذه التجربة)
                 e = rng.randrange(n_ent)
                 cur = {v: snap[var_atom_id(e, v)] for v in ENTITY_VARS}
                 t = truth(cur["m"], rng.uniform(0.5, 30), cur["h"])

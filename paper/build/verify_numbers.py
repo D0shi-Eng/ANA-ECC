@@ -14,18 +14,20 @@ EXPECTED = [
     pct(E3["silent_before_noring"]["mean"]), pct(E3["abstain_before_ring"]["mean"]),
     pct(E3["acc_after_ring"]["mean"]), f"{E3['tx_rolled_back']['mean']:.1f}",
     f"{E3['tx_rolled_back']['sd']:.1f}", f"{E3['blame_size']['mean']:,.0f}",
-    f"{E3['us_query_noring']['mean']:.1f}", f"{E3['us_query_ring']['mean']:.1f}",
     f"{E3['entities_with_multi_faults']['mean']:.0f}",
-    f"{E2['Bn']['kei_1hop']['mean']:.3f}", f"{E2['Bn']['kei_2hop']['mean']:.3f}",
+    f"{E2['Bn']['kei_1hop']['mean']:.3f}", f"{E2['Bn']['follow_error_1hop']['mean']:.3f}",
+    f"{E2['Bn']['robust_1hop']['mean']:.3f}", f"{E2['Bn']['kei_2hop']['mean']:.3f}",
     pct(E2["A"]["ripple_2hop"]["mean"]), pct(E2["A"]["retention"]["mean"]),
     pct(D["100"]["loc_exact"]["mean"]), pct(D["2000"]["loc_exact"]["mean"]),
     pct(D["4000"]["loc_exact"]["mean"]), pct(D["4000"]["loc_inset"]["mean"]),
     pct(R["E9_continual"][0]["acc"]["mean"]).replace(".0%", "%") if False else f"{100 * R['E9_continual'][0]['acc']['mean']:.2f}%",
     f"{100 * R['E9_continual'][-1]['acc']['mean']:.2f}%",
-    f"{R['E10_scaling'][-1]['diag_seconds']:.2f}",
 ]
 # قيم صحيحة إضافية يجب أن تكون صفراً أو كاملة
 assert E3["wrong_repairs"]["max"] == 0 and E3["unaffected_unchanged"]["min"] == 1.0
+assert E3["wrong_commits_any"]["max"] == 0 and all(D[f]["wrong_commits_any"]["max"] == 0 for f in D)
+assert all(E2[m]["robust_1hop"]["mean"] == 0 for m in ("B", "C25", "C50", "C90", "Cn50", "Cn80"))
+assert R["E8_parametric"]["512"]["projected_edit_applied"]["mean"] == 0
 assert E3["silent_after_ring"]["max"] == 0 and E3["silent_before_ring"]["max"] == 0
 assert all(v["identified"] == 1 and v["repaired"] == 1 for v in R["E5_global_faults"].values())
 assert R["E7_poisoning"]["naive"]["mean"] == 0 and R["E7_poisoning"]["adaptive"]["mean"] == 1

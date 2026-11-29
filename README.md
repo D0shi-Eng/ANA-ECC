@@ -50,7 +50,7 @@ Dense neural networks keep most of what they know inside shared weights. A singl
 1. **A critical review of concept 0.1.** It covers 12 items, each with a correction. For example, `ΔP = 0` is true by definition and proves nothing, and `S₀ = ∅` mixes two different claims. The causal formula `Δⱼ` is circular, and a weighted check score lets a failed critical check be outvoted.
 2. **Knowledge parity checks and syndrome decoding.** Redundant relations between atoms act as parity checks, so a fault can be located without knowing the fix. A single fault per entity is uniquely identifiable **iff** the columns of the atom–relation incidence matrix `H` are distinct and non-zero (Proposition 2).
 3. **A faithfulness–robustness identity** (Proposition 3). No reasoner can, using its weights alone, both follow edited atoms and resist retrieval errors. Robustness therefore has to come from verification outside the reasoner.
-4. **A runnable prototype and ten experiments**, each run with five seeds.
+4. **A runnable prototype and ten experiments** (nine scripted functions; E4 and E6 are measured inside E3), with five seeds except the density sweep (three) and the scaling timing run E10 (one).
 
 ![Syndrome decoding](paper/figures/f06_syndrome.svg)
 
@@ -68,11 +68,12 @@ Dense neural networks keep most of what they know inside shared weights. A singl
 | Exact localization, 1,000 faults among 16,007 atoms | 85.1 ± 2.6% |
 | Precision: syndrome decoding vs. participation blame | 93.5% vs. 29.5% |
 | Faulty atoms restored | 86.2 ± 2.7% |
-| Wrong repairs committed | 0 |
-| Answers outside repaired traces unchanged | 100% |
+| Wrong repairs committed (any atom with a committed repair that differs from its true value, all runs and densities) | 0 |
+| Answers of untouched entities unchanged (implementation sanity check) | 100% |
 | Silent wrong answers: no ring → reasoning ring | 9.5% → 0% |
-| Two-hop KEI: noisy-trained → counterfactual training | 0.35 → 1.00 |
-| Decoding 400,007 atoms | 0.76 s (linear) |
+| Two-hop KEI: noisy-trained → counterfactual training | 0.34 → 1.00 |
+| Noisy-trained Bn: follows wrong retrieval / follows edits / robustness | 0.351 / 0.344 / 0.179 |
+| Decoding 400,007 atoms | 0.76–1.54 s (linear; timing varies between runs) |
 
 ![KEI results](paper/figures/c01_kei.svg)
 ![Localization](paper/figures/c02_localization.svg)
@@ -80,6 +81,19 @@ Dense neural networks keep most of what they know inside shared weights. A singl
 ![Fault density sweep](paper/figures/c04_density.svg)
 ![Parametric edit collateral](paper/figures/c05_parametric.svg)
 ![Continual updates and scaling](paper/figures/c06_continual_scaling.svg)
+
+### Changes since the Zenodo v0.3 release (2026-11-29)
+
+The repository now contains corrections that are **not yet in the Zenodo record** (DOI 10.5281/zenodo.24635574). They came from a self-review of the published version:
+
+- **New measurement, E3/E3b:** `wrong_commits_any` counts every atom (faulty or not) carrying a committed repair whose value differs from the truth. The old metric only checked non-faulty atoms. Result: 0 in all runs and densities, so the "no wrong commits" claim is now actually measured.
+- **New measurement, E2:** robustness probe (wrong retrieved atom, unchanged truth). Bn follows the wrong atom 0.351 ± 0.025 of the time, matching its KEI of 0.344, and returns the truth 0.179 ± 0.016 of the time. Every faithful setting has robustness 0.0. Proposition 3 was previously stated as "observed" without this measurement.
+- **Changed number:** the new probe draws from the same random generator before the two-hop probe, so Bn two-hop KEI moved from 0.352 ± 0.023 to 0.345 ± 0.027.
+- **Softened claims:** the "100% unchanged" result is now described as a sanity check, not independent evidence for Proposition 1. E8 now states that the projected editor applied 0% of edits at N ≥ 512 (its perfect retention there comes from refusing edits), and the isolation limit is N − edits ≥ d (N ≥ 356), not "N ≈ 2d". The seed counts per experiment are stated exactly. Timings are given as ranges because they vary between runs.
+- **Editorial:** Definition 2 renumbered to Definition 1. Concept 0.2 is now defined. References are sorted alphabetically, with every citation renumbered.
+- **References:** all 50 were rechecked: 40 arXiv IDs against the arXiv API (title, first author, year), 7 journal articles by DOI against Crossref (volume, issue, pages), and 3 standard books.
+- A full independent rerun reproduced every non-timing value exactly (0 differences). Timings vary between runs (ring latency 13.5 → 24.9 µs; ratio 6.4–6.9), so the paper gives timing ranges.
+- `paper/build/verify_numbers.py` now also asserts the new metrics and no longer checks run-dependent timings. PDFs rebuilt.
 
 ### Limitations, stated plainly
 
@@ -132,7 +146,7 @@ paper/build/          figure, chart and number-verification scripts
 1. **مراجعة نقدية للتصور 0.1** في 12 بنداً، لكل بند تصحيحه.
 2. **فحوص التكافؤ المعرفية وفك المتلازمة.** يمكن تمييز الخطأ المفرد في كل كيان إذا وفقط إذا كانت أعمدة مصفوفة الوقوع متمايزة وغير صفرية.
 3. **متطابقة الوفاء والمتانة.** المستدِل لا يستطيع بأوزانه وحدها أن يتبع التعديلات وأن يقاوم أخطاء الاسترجاع معاً، فيجب أن تأتي المتانة من التحقق.
-4. **نموذج أولي قابل للتشغيل وعشر تجارب**، كل منها بخمس بذور.
+4. **نموذج أولي قابل للتشغيل وعشر تجارب** (تسع دوال؛ E4 وE6 تُقاسان داخل E3)، بخمس بذور عدا مسح الكثافة (ثلاث) وتجربة التوقيت E10 (بذرة واحدة).
 
 ### أبرز النتائج
 
@@ -142,10 +156,23 @@ paper/build/          figure, chart and number-verification scripts
 | التحديد الدقيق لألف خطأ بين 16,007 ذرة | 85.1 ± 2.6% |
 | دقة الاتهام: فك المتلازمة مقابل اتهام المشاركين | 93.5% مقابل 29.5% |
 | ذرات أُعيدت إلى قيمتها الصحيحة | 86.2 ± 2.7% |
-| إصلاحات خاطئة معتمدة | 0 |
+| إصلاحات خاطئة معتمدة (أي ذرة عليها إصلاح معتمد تختلف عن قيمتها الحقيقية، في كل التشغيلات والكثافات) | 0 |
 | الإجابات الخاطئة الصامتة: بلا حلقة ← مع الحلقة | 9.5% ← 0% |
-| مؤشر KEI ثنائي القفزة: تدريب مشوَّش ← تدريب معاكس | 0.35 ← 1.00 |
-| فك 400,007 ذرة | 0.76 ثانية (خطي) |
+| مؤشر KEI ثنائي القفزة: تدريب مشوَّش ← تدريب معاكس | 0.34 ← 1.00 |
+| Bn المشوَّش: يتبع الاسترجاع الخاطئ / يتبع التعديل / المتانة | 0.351 / 0.344 / 0.179 |
+| فك 400,007 ذرة | 0.76–1.54 ثانية (خطي؛ يتفاوت التوقيت بين التشغيلات) |
+
+### التغييرات منذ إصدار Zenodo 0.3 (2026-11-29)
+
+يحتوي المستودع الآن على تصحيحات **غير موجودة بعد في سجل Zenodo** (DOI 10.5281/zenodo.24635574)، جاءت من مراجعة ذاتية للنسخة المنشورة:
+
+- **قياس جديد في E3/E3b:** المقياس `wrong_commits_any` يعدّ كل ذرة، معطوبة أو سليمة، عليها إصلاح معتمد وقيمتها تختلف عن الحقيقة. المقياس القديم كان يفحص الذرات السليمة فقط. النتيجة 0 في كل التشغيلات والكثافات.
+- **قياس جديد في E2:** اختبار المتانة (ذرة مسترجعة خاطئة والحقيقة ثابتة). يتبع Bn الذرة الخاطئة بنسبة 0.351 ± 0.025، وهي تطابق مؤشره KEI البالغ 0.344، ويعيد الحقيقة بنسبة 0.179 ± 0.016. والإعدادات الوفية كلها متانتها 0.0.
+- **رقم تغيّر:** يسحب الاختبار الجديد أرقاماً من مولّد الأرقام العشوائية نفسه قبل اختبار القفزتين، فتغيّر KEI ثنائي القفزة لـ Bn من 0.352 ± 0.023 إلى 0.345 ± 0.027.
+- **ادعاءات خُففت:** نتيجة «100% بلا تغيير» صارت فحص سلامة لا دليلاً مستقلاً. وفي E8 طبّق المحرر المسقَط 0% من التعديلات عند N ≥ 512، وحد العزل هو N − edits ≥ d. وعدد البذور مذكور بدقة، والتوقيت كمدى.
+- **تحرير:** صار «التعريف 2» هو «التعريف 1»، وعُرّف التصور 0.2، ورُتبت المراجع أبجدياً مع إعادة ترقيم كل الإحالات.
+- **المراجع:** أُعيد فحص الخمسين كلها: 40 عبر arXiv API، و7 مقالات بالـ DOI عبر Crossref، و3 كتب معروفة.
+- أعيد بناء ملفات PDF.
 
 ### الحدود
 

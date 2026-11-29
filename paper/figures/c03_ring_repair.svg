@@ -54,6 +54,6 @@
 <rect x="760" y="116" width="12" height="12" rx="2" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
 <text x="778" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">abstained (flagged)</text>
 <text x="760" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#1b2430" text-anchor="start" font-weight="normal">ring cost: 3.74 checks / query</text>
-<text x="760" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#1b2430" text-anchor="start" font-weight="normal">latency 2.0 → 13.7 µs / query</text>
+<text x="760" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#1b2430" text-anchor="start" font-weight="normal">latency 3.9 → 24.9 µs / query</text>
 <text x="760" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#1b2430" text-anchor="start" font-weight="normal">faulty atoms restored: 86.2%</text>
 <text x="760" y="236" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" fill="#1b2430" text-anchor="start" font-weight="normal">wrong commits: 0</text></svg>

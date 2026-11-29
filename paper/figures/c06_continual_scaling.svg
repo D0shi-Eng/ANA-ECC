@@ -39,18 +39,18 @@
 <text x="780" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2430" text-anchor="middle" font-weight="bold">E10 · Decoding cost vs. store size</text>
 <line x1="600" y1="50" x2="600" y2="270" stroke="#1b2430" stroke-width="1"/>
 <line x1="600" y1="270" x2="980" y2="270" stroke="#1b2430" stroke-width="1"/>
-<path d="M600.0,270.0 L607.6,266.3 L638.0,251.3 L752.0,195.3 L980.0,78.7" stroke="#b5651d" stroke-width="2.2" fill="none"/>
-<circle cx="607.6065168859545" cy="266.2828140701669" r="3.6" fill="#ffffff" stroke="#b5651d" stroke-width="1.8"/>
-<text x="603.6065168859545" y="256.2828140701669" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="end" font-weight="normal">0.01 s</text>
+<path d="M600.0,270.0 L607.6,266.8 L638.0,251.1 L752.0,192.2 L980.0,78.7" stroke="#b5651d" stroke-width="2.2" fill="none"/>
+<circle cx="607.6065168859545" cy="266.7561989409644" r="3.6" fill="#ffffff" stroke="#b5651d" stroke-width="1.8"/>
+<text x="603.6065168859545" y="256.7561989409644" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="end" font-weight="normal">0.02 s</text>
 <text x="607.6065168859545" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">8k</text>
-<circle cx="638.0059848952643" cy="251.29473813736718" r="3.6" fill="#ffffff" stroke="#b5651d" stroke-width="1.8"/>
-<text x="634.0059848952643" y="241.29473813736718" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="end" font-weight="normal">0.07 s</text>
+<circle cx="638.0059848952643" cy="251.10561731480436" r="3.6" fill="#ffffff" stroke="#b5651d" stroke-width="1.8"/>
+<text x="634.0059848952643" y="241.10561731480436" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="end" font-weight="normal">0.14 s</text>
 <text x="638.0059848952643" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">40k</text>
-<circle cx="752.0039899301762" cy="195.338537494347" r="3.6" fill="#ffffff" stroke="#b5651d" stroke-width="1.8"/>
-<text x="748.0039899301762" y="185.338537494347" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="end" font-weight="normal">0.30 s</text>
+<circle cx="752.0039899301762" cy="192.18477863077163" r="3.6" fill="#ffffff" stroke="#b5651d" stroke-width="1.8"/>
+<text x="748.0039899301762" y="182.18477863077163" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="end" font-weight="normal">0.59 s</text>
 <text x="752.0039899301762" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">160k</text>
 <circle cx="980.0" cy="78.69565217391303" r="3.6" fill="#ffffff" stroke="#b5651d" stroke-width="1.8"/>
-<text x="976.0" y="68.69565217391303" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="end" font-weight="normal">0.76 s</text>
+<text x="976.0" y="68.69565217391303" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="end" font-weight="normal">1.44 s</text>
 <text x="980.0" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">400k</text>
 <text x="790.0" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">atoms in store (50% of entities faulty)</text>
-<text x="790.0" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#b5651d" text-anchor="middle" font-weight="bold">linear: 1.9–1.9 µs per atom</text></svg>
+<text x="790.0" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#b5651d" text-anchor="middle" font-weight="bold">linear: 3.1–3.7 µs per atom</text></svg>
