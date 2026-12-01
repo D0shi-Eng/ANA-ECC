@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 380" width="1100" height="380"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<text x="550" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2430" text-anchor="middle" font-weight="bold">E21 · Atom-trained 1B reader (LoRA, 3 seeds, no verification cell): base vs trained, same questions</text>
+<line x1="90" y1="290.0" x2="890" y2="290.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="294.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">0%</text>
+<line x1="90" y1="232.5" x2="890" y2="232.5" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="236.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">25%</text>
+<line x1="90" y1="175.0" x2="890" y2="175.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="179.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">50%</text>
+<line x1="90" y1="117.5" x2="890" y2="117.5" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="121.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">75%</text>
+<line x1="90" y1="60.0" x2="890" y2="60.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="64.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">100%</text>
+<line x1="90" y1="60" x2="90" y2="290" stroke="#1b2430" stroke-width="1"/>
+<line x1="90" y1="290" x2="890" y2="290" stroke="#1b2430" stroke-width="1"/>
+<text x="35" y="175.0" font-family="Segoe UI" font-size="11" fill="#1b2430" text-anchor="middle" transform="rotate(-90 35 175.0)">accuracy (1B)</text>
+<rect x="111.14285714285714" y="216.39999999999998" width="34" height="73.60000000000001" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<line x1="128.14285714285714" y1="211.6121682012279" x2="128.14285714285714" y2="221.18783179877207" stroke="#1b2430" stroke-width="1"/>
+<text x="128.14285714285714" y="205.6121682012279" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">32%</text>
+<rect x="149.14285714285714" y="60.25555555555556" width="34" height="229.74444444444444" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<line x1="166.14285714285714" y1="59.81292034917685" x2="166.14285714285714" y2="60.69819076193427" stroke="#1b2430" stroke-width="1"/>
+<text x="166.14285714285714" y="53.81292034917685" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">100%</text>
+<text x="147.14285714285714" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">RAG k=1</text>
+<rect x="225.42857142857142" y="196.72222222222223" width="34" height="93.27777777777779" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<line x1="242.42857142857142" y1="190.5729374098474" x2="242.42857142857142" y2="202.87150703459704" stroke="#1b2430" stroke-width="1"/>
+<text x="242.42857142857142" y="184.5729374098474" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">41%</text>
+<rect x="263.42857142857144" y="60.0" width="34" height="230.0" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<text x="280.42857142857144" y="54.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">100%</text>
+<text x="261.42857142857144" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">RAG k=7</text>
+<rect x="339.7142857142857" y="216.39999999999998" width="34" height="73.60000000000001" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<line x1="356.7142857142857" y1="211.6121682012279" x2="356.7142857142857" y2="221.18783179877207" stroke="#1b2430" stroke-width="1"/>
+<text x="356.7142857142857" y="205.6121682012279" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">32%</text>
+<rect x="377.7142857142857" y="60.25555555555556" width="34" height="229.74444444444444" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<line x1="394.7142857142857" y1="59.81292034917685" x2="394.7142857142857" y2="60.69819076193427" stroke="#1b2430" stroke-width="1"/>
+<text x="394.7142857142857" y="53.81292034917685" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">100%</text>
+<text x="375.7142857142857" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">ANA 1 atom</text>
+<rect x="454.00000000000006" y="112.13333333333333" width="34" height="177.86666666666667" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<line x1="471.00000000000006" y1="104.8197994558034" x2="471.00000000000006" y2="119.44686721086325" stroke="#1b2430" stroke-width="1"/>
+<text x="471.00000000000006" y="98.8197994558034" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">77%</text>
+<rect x="492.00000000000006" y="60.0" width="34" height="230.0" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<text x="509.00000000000006" y="54.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">100%</text>
+<text x="490.00000000000006" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">ANA entity</text>
+<rect x="568.2857142857142" y="286.1666666666667" width="34" height="3.8333333333333335" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<line x1="585.2857142857142" y1="282.6533586338672" x2="585.2857142857142" y2="289.6799746994662" stroke="#1b2430" stroke-width="1"/>
+<text x="585.2857142857142" y="276.6533586338672" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">2%</text>
+<rect x="606.2857142857142" y="286.1666666666667" width="34" height="3.8333333333333335" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<line x1="623.2857142857142" y1="282.6533586338672" x2="623.2857142857142" y2="289.6799746994662" stroke="#1b2430" stroke-width="1"/>
+<text x="623.2857142857142" y="276.6533586338672" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">2%</text>
+<text x="604.2857142857142" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">2-hop RAG</text>
+<rect x="682.5714285714286" y="74.56666666666666" width="34" height="215.43333333333334" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<line x1="699.5714285714286" y1="67.17320108323874" x2="699.5714285714286" y2="81.96013225009459" stroke="#1b2430" stroke-width="1"/>
+<text x="699.5714285714286" y="61.17320108323874" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">94%</text>
+<rect x="720.5714285714286" y="61.53333333333333" width="34" height="228.46666666666667" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<line x1="737.5714285714286" y1="58.87752209506105" x2="737.5714285714286" y2="64.18914457160561" stroke="#1b2430" stroke-width="1"/>
+<text x="737.5714285714286" y="52.87752209506105" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">99%</text>
+<text x="718.5714285714286" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">2-hop ANA</text>
+<rect x="796.8571428571429" y="116.73333333333335" width="34" height="173.26666666666665" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<line x1="813.8571428571429" y1="111.94550153456125" x2="813.8571428571429" y2="121.52116513210545" stroke="#1b2430" stroke-width="1"/>
+<text x="813.8571428571429" y="105.94550153456125" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">75%</text>
+<rect x="834.8571428571429" y="60.0" width="34" height="230.0" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<text x="851.8571428571429" y="54.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">100%</text>
+<text x="832.8571428571429" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">edited facts (ANA)</text>
+<rect x="300" y="342" width="12" height="12" rx="2" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<text x="318" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">base Llama-3.2-1B-Instruct</text>
+<rect x="560" y="342" width="12" height="12" rx="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<text x="578" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">+ atom-reader LoRA</text>
+<rect x="920" y="80" width="160" height="150" rx="8" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<text x="1000" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">general knowledge</text>
+<text x="1000" y="123" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">(30 real questions,</text>
+<text x="1000" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">no atoms)</text>
+<text x="1000" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal"></text>
+<text x="1000" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">base 96.7%</text>
+<text x="1000" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="normal">LoRA 90.0%</text></svg>

@@ -227,7 +227,33 @@ def chart_llm():
     s.save(OUT / "c05_llm_update_loc_hops.svg")
 
 
+LORA_P = ROOT / "results" / "v04_lora.json"
+
+
+def chart_lora():
+    if not LORA_P.exists():
+        return
+    lo = json.loads(LORA_P.read_text(encoding="utf-8"))
+    S = [v for k, v in lo.items() if k.isdigit()]
+    g = lambda k: mean_sd(x[k] for x in S)   # noqa: E731
+    s = SVG(1100, 380)
+    s.text(550, 24, f"E21 · Atom-trained 1B reader (LoRA, {len(S)} seeds, no verification cell): base vs trained, same questions", 13, INK, weight="bold")
+    x0, y0, w, h = 90, 60, 800, 230
+    axes(s, x0, y0, w, h, 1.0, [0, .25, .5, .75, 1], "accuracy (1B)")
+    conds = [("flatRAG1", "RAG k=1"), ("flatRAG", "RAG k=7"), ("ANAatom", "ANA 1 atom"), ("ANA", "ANA entity"),
+             ("hop_flatRAG", "2-hop RAG"), ("hop_ANA", "2-hop ANA"), ("updated", "edited facts (ANA)")]
+    bars(s, x0, y0, w, h, [(lab, [g(f"base_{c}"), g(f"lora_{c}")]) for c, lab in conds], [C["grey"], C["ok"]], fmt="{:.0%}")
+    legend(s, 300, 352, [("base Llama-3.2-1B-Instruct", C["grey"])])
+    legend(s, 560, 352, [("+ atom-reader LoRA", C["ok"])])
+    gb, gl = lo["general"]["base"], lo["general"]["lora"]
+    s.rect(920, 80, 160, 150, C["ring"], C["ring_bg"], r=8)
+    s.lines(1000, 104, ["general knowledge", f"({lo['general']['n']} real questions,", "no atoms)", "",
+                        f"base {gb:.1%}", f"LoRA {gl:.1%}"], 11, INK, lh=19)
+    s.save(OUT / "c06_lora.svg")
+
+
 if __name__ == "__main__":
+    chart_lora()
     chart_kdna(); chart_dedup_routing()
     if "E12" in CPU:
         chart_budget()

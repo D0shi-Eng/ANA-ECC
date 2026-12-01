@@ -3,3 +3,6 @@ __pycache__/
 experiments/results/log_*.txt
 paper/zenodo_metadata.md
 ana-ecc-position.pdf
+.venv-lora/
+models/
+v0.4/results/lora_train.jsonl

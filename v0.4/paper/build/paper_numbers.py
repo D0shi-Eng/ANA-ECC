@@ -108,6 +108,20 @@ def collect() -> dict:
                 N[f"e20_{m}_{c}"] = pct(mean(g("E20", f"{m}_{c}", "acc")))
                 N[f"e20_{m}_{c}_fb"] = pct(mean(g("E20", f"{m}_{c}", "verify_fallback")))
                 N[f"e20_{m}_{c}_tok"] = f"{mean(g('E20', f'{m}_{c}', 'prompt_tokens')):.0f}"
+    lo = _load("v04_lora.json")
+    if lo:
+        S = [v for k, v in lo.items() if k.isdigit()]
+        for k in S[0]:
+            if k != "seconds":
+                N[f"e21_{k}"] = pct(mean(s[k] for s in S))
+        N["e21_seeds"] = str(len(S))
+        N["e21_gen_base"] = pct(lo["general"]["base"]); N["e21_gen_lora"] = pct(lo["general"]["lora"])
+        N["e21_gen_n"] = str(lo["general"]["n"])
+        tl = _load("lora_train_log.json")
+        N["e21_lora_frac"] = pct(tl["lora_fraction"], 2); N["e21_lora_params"] = f"{tl['lora_params'] / 1e6:.1f}M"
+        N["e21_examples"] = f"{tl['examples']:,}"; N["e21_steps"] = str(tl["steps"])
+        N["e21_train_min"] = f"{tl['seconds'] / 60:.1f}"; N["e21_train_temp"] = f"{tl['max_temp_c']:.0f}"
+        N["e21_rank"] = str(tl["rank"])
     if th:
         N["landauer_bit"] = f"{th['landauer_J_per_bit_300K']:.2e}"
         N["landauer_atom"] = f"{th['landauer_J_per_evicted_atom']:.1e}"

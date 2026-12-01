@@ -20,6 +20,8 @@
 | Frozen 3B closed-book on the same facts | 0.0% |
 | Two-hop questions, 1B: flat RAG / ANA / ANA + verification cell (E20) | 1.7% / 87.0% / 99.7% |
 | Fault localization through traces, precision / recall (E19) | 100% / 100% |
+| Atom-trained 1B reader (LoRA, 0.91% params), no verification cell: single-hop / two-hop / edited facts (E21) | 100.0% / 99.3% / 100.0% |
+| Same LoRA: general closed-book knowledge, base → LoRA (30 questions) | 96.7% → 90.0% |
 
 Limits are stated in §9 of the paper. The 10B target was **not tested**. Synonym deduplication recall is 0%, and the verification cell's gain belongs to the system, not to the 1B reader alone.
 
@@ -41,6 +43,8 @@ cd v0.4/code; python -m pytest -q tests
 python experiments/cpu_experiments.py
 ollama pull llama3.2:1b; ollama pull llama3.2:3b; python experiments/llm_experiments.py
 python experiments/theory.py
+# E21 (needs a venv with torch cu128 + transformers + peft; adapter saved to v0.4/models/, not in git)
+python experiments/lora_data.py; python experiments/lora_train.py; python experiments/lora_eval.py
 cd ../paper/build; python figures.py; python charts.py; python build_paper.py
 ```
 
