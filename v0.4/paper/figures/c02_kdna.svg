@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" width="1100" height="340"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<text x="550" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2430" text-anchor="middle" font-weight="bold">E13 · K-DNA is lossless, compresses, and never returns corrupted knowledge (5 seeds × 20,000 atoms)</text>
+<line x1="100" y1="280.0" x2="480" y2="280.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="92" y="284.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">0</text>
+<line x1="100" y1="241.3428883170565" x2="480" y2="241.3428883170565" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="92" y="245.3428883170565" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">50</text>
+<line x1="100" y1="202.68577663411298" x2="480" y2="202.68577663411298" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="92" y="206.68577663411298" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">100</text>
+<line x1="100" y1="164.0286649511695" x2="480" y2="164.0286649511695" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="92" y="168.0286649511695" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">150</text>
+<line x1="100" y1="125.371553268226" x2="480" y2="125.371553268226" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="92" y="129.371553268226" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">200</text>
+<line x1="100" y1="86.71444158528249" x2="480" y2="86.71444158528249" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="92" y="90.71444158528249" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">250</text>
+<line x1="100" y1="60" x2="100" y2="280" stroke="#1b2430" stroke-width="1"/>
+<line x1="100" y1="280" x2="480" y2="280" stroke="#1b2430" stroke-width="1"/>
+<text x="45" y="170.0" font-family="Segoe UI" font-size="11" fill="#1b2430" text-anchor="middle" transform="rotate(-90 45 170.0)">bytes per atom</text>
+<rect x="146.33333333333334" y="104.0" width="34" height="176.0" rx="1" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<line x1="163.33333333333334" y1="103.99479803958232" x2="163.33333333333334" y2="104.00520196041768" stroke="#1b2430" stroke-width="1"/>
+<text x="163.33333333333334" y="97.99479803958232" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">228</text>
+<text x="163.33333333333334" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">canonical raw</text>
+<rect x="273.0" y="123.72467526488691" width="34" height="156.2753247351131" rx="1" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<line x1="290.0" y1="123.71711666760716" x2="290.0" y2="123.73223386216667" stroke="#1b2430" stroke-width="1"/>
+<text x="290.0" y="117.71711666760716" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">202</text>
+<text x="290.0" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">K-DNA deflate</text>
+<rect x="399.6666666666667" y="221.29346238834356" width="34" height="58.706537611656444" rx="1" fill="#2f6f9f" stroke="#2f6f9f" stroke-width="0.5"/>
+<line x1="416.6666666666667" y1="220.99274156639817" x2="416.6666666666667" y2="221.59418321028895" stroke="#1b2430" stroke-width="1"/>
+<text x="416.6666666666667" y="214.99274156639817" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">76</text>
+<text x="416.6666666666667" y="298" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">K-DNA + block dict</text>
+<rect x="540" y="60" width="260" height="220" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="670" y="88" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal">Decode(Encode(K)) = K</text>
+<text x="670" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal">100.00% of 100,000</text>
+<text x="670" y="136" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal"></text>
+<text x="670" y="160" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal">single bit flips (25,000)</text>
+<text x="670" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal">detected  98.19%</text>
+<text x="670" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal">benign (padding)  1.81%</text>
+<text x="670" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal">silent corruption  0</text>
+<text x="970" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="bold">rule atom vs derived facts</text>
+<text x="860" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">10×10 products</text>
+<rect x="860" y="96" width="87.69985481193568" height="16" rx="1" fill="#c0392b" stroke="#c0392b" stroke-width="1.4"/>
+<text x="951.6998548119357" y="109" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1b2430" text-anchor="start" font-weight="normal">18 kB</text>
+<text x="860" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">100×100 products</text>
+<rect x="860" y="156" width="129.0117326807978" height="16" rx="1" fill="#c0392b" stroke="#c0392b" stroke-width="1.4"/>
+<text x="993.0117326807978" y="169" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1b2430" text-anchor="start" font-weight="normal">1,869 kB</text>
+<text x="860" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">300×300 products</text>
+<rect x="860" y="216" width="148.75140691505808" height="16" rx="1" fill="#c0392b" stroke="#c0392b" stroke-width="1.4"/>
+<text x="1012.751406915058" y="229" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1b2430" text-anchor="start" font-weight="normal">17,031 kB</text>
+<rect x="860" y="254" width="47.510557855452085" height="16" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="860" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">one executable rule atom</text>
+<text x="980" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1b2430" text-anchor="start" font-weight="normal">204 B</text></svg>

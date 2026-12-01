@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ANA-ECC v0.4</title>
+<link rel="stylesheet" href="build/paper.css">
+</head>
+<body>
+<main>
+
+<h1>ANA-ECC v0.4: Bipolar Atomic Memory — Learning Without Growing the Active Model</h1>
+<div class="subtitle">Knowledge DNA, migration–eviction–reactivation loops, hierarchical routing, and a test with frozen 1B and 3B language models</div>
+<div class="author"><b>Abdulrahman AL-Doshi</b></div>
+<div class="author">Independent Researcher, Saudi Arabia</div>
+<div class="meta">ORCID: 0009-0005-2211-9517 &nbsp;·&nbsp; Research Architecture, version 0.4 &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; builds on ANA-ECC v0.3 (DOI 10.5281/zenodo.24635574)</div>
+
+<div class="abstract">
+<p><b>Abstract.</b> ANA-ECC v0.3 moved explicit knowledge out of a model's weights and into addressable, repairable knowledge atoms. Version 0.4 asks what happens to that knowledge over time. Can a system keep acquiring knowledge while the part that computes stays the same size? We add a <i>bipolar atomic memory</i> (DBAM). A fixed budget of K<sub>max</sub> active slots (positive atoms A⁺, empty atoms A⁰) holds knowledge only while it is being learned or used. Accepted knowledge is encoded as <i>Knowledge DNA</i> (K-DNA): a deterministic, compressed record with a SHA-256 fingerprint. It is migrated through a write-ahead transaction into append-only dormant atoms A⁻, registered in an address index, and only then evicted from the active slot. A request is answered by an empty computational cell. The cell routes it down a block → cell → stem-cell hierarchy, reactivates only the addressed atoms, follows their links, and releases them afterwards.</p>
+<p>All results are measured, not projected. The active pool never exceeded [[e12_peak]] slots while dormant knowledge grew to [[e12_n]] atoms ([[e12_mb]] MB), and recall latency stayed flat ([[e12_rec_first]] µs at 1,000 atoms, [[e12_rec_last]] µs at [[e12_n]]). Decode(Encode(K)) = K held for [[e13_lossless]] of 100,000 atoms. The block dictionary compressed atoms [[e13_ratio]]× relative to their canonical form. [[e13_flips]] random bit flips produced [[e13_silent]] silent corruptions. Across [[e15_trials]] injected crashes at random steps of the migration, [[e15_lost]] knowledge items were lost. Anti-duplication merged no item that differed in value or conditions, whereas a subject-plus-relation baseline made [[e14_key_only_fm]] false merges per run. Synonym duplicates were not detected (recall [[e14_aadc_synonym_recall]]), which is a stated limit. With a frozen Llama-3.2-1B (Δθ = 0) on [[llm_atoms]] invented facts no model can know, accuracy went from [[e17_1B_closed]] closed-book to [[e17_1B_ANA]] with ANA-ECC, and to [[e17_1B_ANAverify]] when the verification cell is added (system accuracy). The closed-book 3B model reached [[e17_3B_closed]], and flat RAG with the same 1B reached [[e17_1B_flatRAG]]. Edits took [[e18_ms]] ms each without training. Updated facts were answered at [[e18_ANA_updated]], untouched facts stayed at [[e18_ANA_untouched]], and a rollback restored the old answers at [[e18_ANA_after_rollback]]. On two-hop questions the 1B model reached [[e20_1B_ANA]] with ANA-ECC, against [[e20_1B_flatRAG]] with flat RAG. Injected wrong atoms were localized through answer traces with precision [[e19_loc_precision]] and recall [[e19_loc_recall]] by checking [[e19_checked]] of [[e19_total]] atoms. We did not train a 10B model. Section 9 states exactly what these results do and do not show.</p>
+<p class="kw"><b>Keywords:</b> knowledge atoms, bipolar memory, continual learning, knowledge editing, write-ahead logging, content-addressed storage, retrieval, hierarchical routing, small language models</p>
+</div>

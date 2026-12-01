@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<text x="550" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1b2430" text-anchor="middle" font-weight="bold">ANA-ECC v0.4 — knowledge hierarchy, bipolar atomic memory and capillaries</text>
+<polygon points="278.3,262.5 170.0,325.0 61.7,262.5 61.7,137.5 170.0,75.0 278.3,137.5" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1.5"/>
+<text x="170" y="97" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f6f9f" text-anchor="middle" font-weight="bold">B01 mathematics</text>
+<circle cx="125" cy="190" r="42" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.2"/>
+<text x="125" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">C01</text>
+<circle cx="110" cy="192" r="13" fill="#ffffff" stroke="#6a3fb5" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="110" cy="192" r="5" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="110" cy="192" rx="6.75" ry="2.25" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 110 192)"/>
+<circle cx="141" cy="196" r="13" fill="#ffffff" stroke="#6a3fb5" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="141" cy="196" r="5" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="141" cy="196" rx="6.75" ry="2.25" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 141 196)"/>
+<circle cx="215" cy="235" r="42" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.2"/>
+<text x="215" y="207" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">C02</text>
+<circle cx="200" cy="237" r="13" fill="#ffffff" stroke="#6a3fb5" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="200" cy="237" r="5" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="200" cy="237" rx="6.75" ry="2.25" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 200 237)"/>
+<circle cx="231" cy="241" r="13" fill="#ffffff" stroke="#6a3fb5" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="231" cy="241" r="5" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="231" cy="241" rx="6.75" ry="2.25" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 231 241)"/>
+<polygon points="278.3,512.5 170.0,575.0 61.7,512.5 61.7,387.5 170.0,325.0 278.3,387.5" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1.5"/>
+<text x="170" y="347" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f6f9f" text-anchor="middle" font-weight="bold">B02 physics</text>
+<circle cx="125" cy="440" r="42" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.2"/>
+<text x="125" y="412" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">C01</text>
+<circle cx="110" cy="442" r="13" fill="#ffffff" stroke="#6a3fb5" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="110" cy="442" r="5" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="110" cy="442" rx="6.75" ry="2.25" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 110 442)"/>
+<circle cx="141" cy="446" r="13" fill="#ffffff" stroke="#6a3fb5" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="141" cy="446" r="5" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="141" cy="446" rx="6.75" ry="2.25" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 141 446)"/>
+<circle cx="215" cy="485" r="42" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.2"/>
+<text x="215" y="457" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">C02</text>
+<circle cx="200" cy="487" r="13" fill="#ffffff" stroke="#6a3fb5" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="200" cy="487" r="5" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="200" cy="487" rx="6.75" ry="2.25" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 200 487)"/>
+<circle cx="231" cy="491" r="13" fill="#ffffff" stroke="#6a3fb5" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="231" cy="491" r="5" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="231" cy="491" rx="6.75" ry="2.25" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 231 491)"/>
+<text x="170" y="600" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5b6676" text-anchor="middle" font-weight="normal" font-style="italic">block ⊃ cell ⊃ stem cell ⊃ dormant atoms A⁻</text>
+<rect x="330" y="90" width="170" height="470" rx="10" fill="#e8f1f8" stroke="#2f6f9f" stroke-width="1.4"/>
+<text x="415" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#2f6f9f" text-anchor="middle" font-weight="bold">A⁻ dormant segment</text>
+<text x="415" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#5b6676" text-anchor="middle" font-weight="normal">append-only K-DNA</text>
+<rect x="345" y="142" width="140" height="22" rx="3" fill="#ffffff" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="157" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B01.C01.S01.A000001</text>
+<rect x="345" y="170" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="185" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B02.C02.S02.A000002</text>
+<rect x="345" y="198" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="213" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B01.C03.S01.A000003</text>
+<rect x="345" y="226" width="140" height="22" rx="3" fill="#ffffff" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="241" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B02.C01.S02.A000004</text>
+<rect x="345" y="254" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="269" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B01.C02.S01.A000005</text>
+<rect x="345" y="282" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="297" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B02.C03.S02.A000006</text>
+<rect x="345" y="310" width="140" height="22" rx="3" fill="#ffffff" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="325" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B01.C01.S01.A000007</text>
+<rect x="345" y="338" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="353" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B02.C02.S02.A000008</text>
+<rect x="345" y="366" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="381" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B01.C03.S01.A000009</text>
+<rect x="345" y="394" width="140" height="22" rx="3" fill="#ffffff" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="409" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B02.C01.S02.A000010</text>
+<rect x="345" y="422" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="437" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B01.C02.S01.A000011</text>
+<rect x="345" y="450" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="465" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B02.C03.S02.A000012</text>
+<rect x="345" y="478" width="140" height="22" rx="3" fill="#ffffff" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="493" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B01.C01.S01.A000013</text>
+<rect x="345" y="506" width="140" height="22" rx="3" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="0.8"/>
+<text x="415" y="521" font-family="Consolas, 'Courier New', monospace" font-size="8.8" fill="#1b2430" text-anchor="middle" font-weight="normal">B02.C02.S02.A000014</text>
+<rect x="545" y="90" width="190" height="150" rx="10" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.4"/>
+<text x="640" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#b5651d" text-anchor="middle" font-weight="bold">KDAC address index</text>
+<text x="640" y="134" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">addr → (offset, len)</text>
+<text x="640" y="152" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">SHA-256 fingerprint</text>
+<text x="640" y="170" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">version · status</text>
+<text x="640" y="188" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">semantic key (AADC)</text>
+<text x="640" y="206" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">green ● / red ●</text>
+<rect x="545" y="262" width="190" height="92" rx="10" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="640" y="284" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#7d8794" text-anchor="middle" font-weight="bold">write-ahead journal</text>
+<text x="640" y="304" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">BEGIN(K) → COMMIT</text>
+<text x="640" y="322" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#1b2430" text-anchor="middle" font-weight="normal">redo on restart</text>
+<rect x="545" y="380" width="190" height="180" rx="10" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="640" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#8a4b9e" text-anchor="middle" font-weight="bold">active pool  |A| ≤ K_max</text>
+<circle cx="575" cy="432" r="11" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.3"/>
+<circle cx="575" cy="432" r="3.52" fill="#8a4b9e" stroke="#8a4b9e" stroke-width="0.8"/>
+<ellipse cx="575" cy="432" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 575 432)"/>
+<circle cx="618" cy="432" r="11" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.3" stroke-dasharray="3 2"/>
+<ellipse cx="618" cy="432" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 618 432)"/>
+<circle cx="661" cy="432" r="11" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.3"/>
+<circle cx="661" cy="432" r="3.52" fill="#2c8a6a" stroke="#2c8a6a" stroke-width="0.8"/>
+<ellipse cx="661" cy="432" rx="14.850000000000001" ry="4.95" fill="none" stroke="#2c8a6a" stroke-width="0.7" opacity="0.6" transform="rotate(-25 661 432)"/>
+<circle cx="704" cy="432" r="11" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.3" stroke-dasharray="3 2"/>
+<ellipse cx="704" cy="432" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 704 432)"/>
+<circle cx="575" cy="474" r="11" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.3"/>
+<circle cx="575" cy="474" r="3.52" fill="#8a4b9e" stroke="#8a4b9e" stroke-width="0.8"/>
+<ellipse cx="575" cy="474" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 575 474)"/>
+<circle cx="618" cy="474" r="11" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.3"/>
+<circle cx="618" cy="474" r="3.52" fill="#2c8a6a" stroke="#2c8a6a" stroke-width="0.8"/>
+<ellipse cx="618" cy="474" rx="14.850000000000001" ry="4.95" fill="none" stroke="#2c8a6a" stroke-width="0.7" opacity="0.6" transform="rotate(-25 618 474)"/>
+<circle cx="661" cy="474" r="11" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.3" stroke-dasharray="3 2"/>
+<ellipse cx="661" cy="474" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 661 474)"/>
+<circle cx="704" cy="474" r="11" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.3" stroke-dasharray="3 2"/>
+<ellipse cx="704" cy="474" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 704 474)"/>
+<circle cx="575" cy="516" r="11" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.3"/>
+<circle cx="575" cy="516" r="3.52" fill="#2c8a6a" stroke="#2c8a6a" stroke-width="0.8"/>
+<ellipse cx="575" cy="516" rx="14.850000000000001" ry="4.95" fill="none" stroke="#2c8a6a" stroke-width="0.7" opacity="0.6" transform="rotate(-25 575 516)"/>
+<circle cx="618" cy="516" r="11" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.3" stroke-dasharray="3 2"/>
+<ellipse cx="618" cy="516" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 618 516)"/>
+<circle cx="661" cy="516" r="11" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.3" stroke-dasharray="3 2"/>
+<ellipse cx="661" cy="516" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 661 516)"/>
+<circle cx="704" cy="516" r="11" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.3"/>
+<circle cx="704" cy="516" r="3.52" fill="#8a4b9e" stroke="#8a4b9e" stroke-width="0.8"/>
+<ellipse cx="704" cy="516" rx="14.850000000000001" ry="4.95" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 704 516)"/>
+<text x="640" y="553" font-family="Segoe UI, Arial, sans-serif" font-size="9.2" fill="#5b6676" text-anchor="middle" font-weight="normal">A⁺ learning · A⁰ empty · A⁰* recalled copy</text>
+<polygon points="1049.9,405.0 920.0,480.0 790.1,405.0 790.1,255.0 920.0,180.0 1049.9,255.0" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.5"/>
+<text x="920" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a4b9e" text-anchor="middle" font-weight="bold">Empty Computational Cell (DCW)</text>
+<text x="920" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">S₀ = {X}  (no stored knowledge)</text>
+<text x="920" y="287" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">frozen reasoner θ  (Δθ = 0)</text>
+<text x="920" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">route → address → recall</text>
+<text x="920" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">follow atom relations</text>
+<text x="920" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">answer Y with trace τ</text>
+<text x="920" y="363" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">release A⁰ after task</text>
+<rect x="850" y="420" width="140" height="40" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+<text x="920" y="445" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#2e7d32" text-anchor="middle" font-weight="bold">τ = {(addr, ver)}</text>
+<path d="M296,200 Q329.18463815259355,200.17259977239658 343,170" stroke="#2c8a6a" stroke-width="1.6" fill="none" marker-end="url(#ah_fil)"/>
+<path d="M296,450 Q326.5479929537508,443.4372165586856 343,470" stroke="#2c8a6a" stroke-width="1.6" fill="none" marker-end="url(#ah_fil)"/>
+<path d="M485,160 Q513.3646491159858,135.24728943071074 548,150" stroke="#2c8a6a" stroke-width="1.6" fill="none" marker-end="url(#ah_fil)"/>
+<path d="M500,500 Q531.6923076923077,508.46153846153845 548,480" stroke="#2c8a6a" stroke-width="1.6" fill="none" marker-end="url(#ah_fil)" stroke-dasharray="5 3"/>
+<path d="M735,470 Q786.0895501646727,453.5346465579571 790,400" stroke="#2c8a6a" stroke-width="1.6" fill="none" marker-end="url(#ah_fil)"/>
+<path d="M790,260 Q788.0984550095587,199.35649971638077 735,170" stroke="#2c8a6a" stroke-width="1.6" fill="none" marker-end="url(#ah_fil)"/>
+<path d="M640,240 Q640.0,251.0 640,262" stroke="#7d8794" stroke-width="1.6" fill="none" marker-end="url(#ah_grey)"/>
+<text x="760" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#2c8a6a" text-anchor="middle" font-weight="normal" font-style="italic">recall</text>
+<text x="530" y="545" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#2c8a6a" text-anchor="middle" font-weight="normal" font-style="italic">migrate</text>
+<text x="550" y="620" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5b6676" text-anchor="middle" font-weight="normal">capillaries (green) carry K-DNA, addresses and signals; they store nothing</text></svg>

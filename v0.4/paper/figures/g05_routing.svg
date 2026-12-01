@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<text x="550" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1b2430" text-anchor="middle" font-weight="bold">Hierarchical semantic routing — sum instead of product</text>
+<circle cx="550" cy="80" r="22" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.4"/>
+<text x="550" y="85" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#8a4b9e" text-anchor="middle" font-weight="bold">X</text>
+<line x1="550" y1="102" x2="150" y2="168" stroke="#7d8794" stroke-width="0.9"/>
+<circle cx="150" cy="180" r="14" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="150" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#7d8794" text-anchor="middle" font-weight="bold">B1</text>
+<line x1="550" y1="102" x2="310" y2="168" stroke="#7d8794" stroke-width="0.9"/>
+<circle cx="310" cy="180" r="14" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="310" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#7d8794" text-anchor="middle" font-weight="bold">B2</text>
+<line x1="550" y1="102" x2="470" y2="168" stroke="#7d8794" stroke-width="0.9"/>
+<circle cx="470" cy="180" r="14" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="470" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#7d8794" text-anchor="middle" font-weight="bold">B3</text>
+<line x1="550" y1="102" x2="630" y2="168" stroke="#7d8794" stroke-width="0.9"/>
+<circle cx="630" cy="180" r="14" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="630" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#7d8794" text-anchor="middle" font-weight="bold">B4</text>
+<line x1="550" y1="102" x2="790" y2="168" stroke="#2c8a6a" stroke-width="2.2"/>
+<circle cx="790" cy="180" r="14" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.4"/>
+<text x="790" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#2c8a6a" text-anchor="middle" font-weight="bold">B5</text>
+<line x1="790" y1="194" x2="730" y2="266" stroke="#7d8794" stroke-width="0.9"/>
+<circle cx="730" cy="278" r="12" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="730" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#7d8794" text-anchor="middle" font-weight="bold">C1</text>
+<line x1="790" y1="194" x2="790" y2="266" stroke="#2c8a6a" stroke-width="2.2"/>
+<circle cx="790" cy="278" r="12" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.4"/>
+<text x="790" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#2c8a6a" text-anchor="middle" font-weight="bold">C2</text>
+<line x1="790" y1="290" x2="760" y2="350" stroke="#2c8a6a" stroke-width="2.2"/>
+<circle cx="760" cy="362" r="11" fill="#ffffff" stroke="#6a3fb5" stroke-width="1.4" stroke-dasharray="2 2"/>
+<circle cx="736" cy="410" r="7" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="736" cy="410" rx="9.450000000000001" ry="3.15" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 736 410)"/>
+<line x1="760" y1="373" x2="736" y2="402" stroke="#2c8a6a" stroke-width="1.2"/>
+<circle cx="760" cy="410" r="7" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="760" cy="410" rx="9.450000000000001" ry="3.15" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 760 410)"/>
+<line x1="760" y1="373" x2="760" y2="402" stroke="#2c8a6a" stroke-width="1.2"/>
+<circle cx="784" cy="410" r="7" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="784" cy="410" rx="9.450000000000001" ry="3.15" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 784 410)"/>
+<line x1="760" y1="373" x2="784" y2="402" stroke="#2c8a6a" stroke-width="1.2"/>
+<line x1="790" y1="290" x2="820" y2="350" stroke="#7d8794" stroke-width="0.9"/>
+<circle cx="820" cy="362" r="11" fill="#ffffff" stroke="#6a3fb5" stroke-width="1.4" stroke-dasharray="2 2"/>
+<line x1="790" y1="194" x2="850" y2="266" stroke="#7d8794" stroke-width="0.9"/>
+<circle cx="850" cy="278" r="12" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="850" y="282" font-family="Segoe UI, Arial, sans-serif" font-size="8.5" fill="#7d8794" text-anchor="middle" font-weight="bold">C3</text>
+<line x1="550" y1="102" x2="950" y2="168" stroke="#7d8794" stroke-width="0.9"/>
+<circle cx="950" cy="180" r="14" fill="#f1f3f5" stroke="#7d8794" stroke-width="1.4"/>
+<text x="950" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#7d8794" text-anchor="middle" font-weight="bold">B6</text>
+<rect x="40" y="230" width="330" height="150" rx="8" fill="#ffffff" stroke="#7d8794" stroke-width="1.4"/>
+<text x="55" y="255" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">flat:  score all stems</text>
+<text x="55" y="276" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">  cost = B·C·S</text>
+<text x="55" y="297" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">hierarchical (beam w):</text>
+<text x="55" y="318" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">  cost ≈ B + w·C + w²·S</text>
+<text x="55" y="339" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">errors compound: P = p_B · p_C · p_S</text>
+<text x="55" y="360" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">beam w = 2 recovers top-1 accuracy</text>
+<text x="550" y="455" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#5b6676" text-anchor="middle" font-weight="normal">then the stem&#x27;s address table resolves the entity → atom addresses (exact lookup, O(1))</text></svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<text x="550" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1b2430" text-anchor="middle" font-weight="bold">Atomic knowledge lifecycle — state machine of one slot and one knowledge item</text>
+<circle cx="226.79491924311228" cy="199.99999999999997" r="22" fill="#ffffff" stroke="#8a4b9e" stroke-width="1.3" stroke-dasharray="3 2"/>
+<ellipse cx="226.79491924311228" cy="199.99999999999997" rx="29.700000000000003" ry="9.9" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 226.79491924311228 199.99999999999997)"/>
+<text x="226.79491924311228" y="243.99999999999997" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a4b9e" text-anchor="middle" font-weight="bold">A⁰ empty slot</text>
+<circle cx="399.99999999999994" cy="100.0" r="22" fill="#f3eaf6" stroke="#8a4b9e" stroke-width="1.3"/>
+<circle cx="399.99999999999994" cy="100.0" r="7.04" fill="#8a4b9e" stroke="#8a4b9e" stroke-width="0.8"/>
+<ellipse cx="399.99999999999994" cy="100.0" rx="29.700000000000003" ry="9.9" fill="none" stroke="#8a4b9e" stroke-width="0.7" opacity="0.6" transform="rotate(-25 399.99999999999994 100.0)"/>
+<text x="399.99999999999994" y="144.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#8a4b9e" text-anchor="middle" font-weight="bold">A⁺ mother/positive</text>
+<circle cx="573.2050807568877" cy="199.99999999999991" r="22" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3"/>
+<circle cx="573.2050807568877" cy="199.99999999999991" r="7.04" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.8"/>
+<ellipse cx="573.2050807568877" cy="199.99999999999991" rx="29.700000000000003" ry="9.9" fill="none" stroke="#2e7d32" stroke-width="0.7" opacity="0.6" transform="rotate(-25 573.2050807568877 199.99999999999991)"/>
+<text x="573.2050807568877" y="243.99999999999991" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2e7d32" text-anchor="middle" font-weight="bold">verify ✓</text>
+<circle cx="593.1851652578137" cy="351.76380902050414" r="22" fill="#fbf0e4" stroke="#b5651d" stroke-width="1.3"/>
+<circle cx="593.1851652578137" cy="351.76380902050414" r="7.04" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<ellipse cx="593.1851652578137" cy="351.76380902050414" rx="29.700000000000003" ry="9.9" fill="none" stroke="#b5651d" stroke-width="0.7" opacity="0.6" transform="rotate(-25 593.1851652578137 351.76380902050414)"/>
+<text x="593.1851652578137" y="395.76380902050414" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#b5651d" text-anchor="middle" font-weight="bold">AADC  dup?</text>
+<circle cx="500.0" cy="473.2050807568877" r="22" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.3"/>
+<circle cx="500.0" cy="473.2050807568877" r="7.04" fill="#2c8a6a" stroke="#2c8a6a" stroke-width="0.8"/>
+<ellipse cx="500.0" cy="473.2050807568877" rx="29.700000000000003" ry="9.9" fill="none" stroke="#2c8a6a" stroke-width="0.7" opacity="0.6" transform="rotate(-25 500.0 473.2050807568877)"/>
+<text x="500.0" y="517.2050807568877" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2c8a6a" text-anchor="middle" font-weight="bold">encode K-DNA</text>
+<circle cx="331.59597133486625" cy="487.9385241571817" r="22" fill="url(#hatch)" stroke="#2f6f9f" stroke-width="1.3"/>
+<ellipse cx="331.59597133486625" cy="487.9385241571817" rx="29.700000000000003" ry="9.9" fill="none" stroke="#2f6f9f" stroke-width="0.7" opacity="0.6" transform="rotate(-25 331.59597133486625 487.9385241571817)"/>
+<text x="331.59597133486625" y="531.9385241571817" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2f6f9f" text-anchor="middle" font-weight="bold">A⁻ dormant + KDAC</text>
+<circle cx="212.06147584281834" cy="368.40402866513375" r="22" fill="#e6f4ee" stroke="#2c8a6a" stroke-width="1.3"/>
+<circle cx="212.06147584281834" cy="368.40402866513375" r="7.04" fill="#2c8a6a" stroke="#2c8a6a" stroke-width="0.8"/>
+<ellipse cx="212.06147584281834" cy="368.40402866513375" rx="29.700000000000003" ry="9.9" fill="none" stroke="#2c8a6a" stroke-width="0.7" opacity="0.6" transform="rotate(-25 212.06147584281834 368.40402866513375)"/>
+<text x="212.06147584281834" y="412.40402866513375" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#2c8a6a" text-anchor="middle" font-weight="bold">A⁰* recalled copy</text>
+<path d="M252.77568135664544,184.99999999999997 Q302.3974596215561,130.94744111674234 374.0192378864668,115.0" stroke="#8a4b9e" stroke-width="1.6" fill="none" marker-end="url(#ah_core)"/>
+<path d="M425.9807621135331,114.99999999999999 Q497.6025403784438,130.94744111674228 547.2243186433545,184.99999999999991" stroke="#8a4b9e" stroke-width="1.6" fill="none" marker-end="url(#ah_core)"/>
+<path d="M577.1208665234892,229.74334584121422 Q605.0069099575745,273.01032828141086 589.2693794912121,322.02046317928983" stroke="#8a4b9e" stroke-width="1.6" fill="none" marker-end="url(#ah_core)"/>
+<path d="M574.9223223875521,375.5644092292412 Q564.046356115314,425.87719632688777 518.2628428702616,449.4044805481506" stroke="#8a4b9e" stroke-width="1.6" fill="none" marker-end="url(#ah_core)"/>
+<path d="M470.11415905724766,475.81975303931745 Q417.7154120078816,502.48808581505307 361.4818122776186,485.32385187475194" stroke="#2c8a6a" stroke-width="1.6" fill="none" marker-end="url(#ah_fil)"/>
+<path d="M310.3827678992698,466.72532072158526 Q256.27237440273825,443.72762559726175 233.27467927841477,389.6172321007302" stroke="#2c8a6a" stroke-width="1.6" fill="none" marker-end="url(#ah_fil)"/>
+<path d="M214.6761481252481,338.5181877223814 Q197.5119141849469,282.2845879921184 224.18024696068252,229.88584094275234" stroke="#8a4b9e" stroke-width="1.6" fill="none" marker-end="url(#ah_core)"/>
+<text x="400" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="bold">evict payload only</text>
+<text x="400" y="310" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1b2430" text-anchor="middle" font-weight="bold">after COMMIT</text>
+<text x="400" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#5b6676" text-anchor="middle" font-weight="normal">structure of the slot is kept</text>
+<rect x="700" y="80" width="380" height="410" rx="10" fill="#ffffff" stroke="#7d8794" stroke-width="1.4"/>
+<text x="890" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#1b2430" text-anchor="middle" font-weight="bold">Invariants enforced by code</text>
+<rect x="716" y="130" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="149" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I1</text>
+<text x="768" y="149" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">occupied(t) ≤ K_max for all t</text>
+<rect x="716" y="169" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I2</text>
+<text x="768" y="188" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">K is durable from BEGIN onward</text>
+<rect x="716" y="208" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I3</text>
+<text x="768" y="227" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">evict(A⁺) ⇒ COMMIT(K) logged</text>
+<rect x="716" y="247" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I4</text>
+<text x="768" y="266" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">Decode(Encode(K)) = K, else error</text>
+<rect x="716" y="286" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="305" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I5</text>
+<text x="768" y="305" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">one canonical atom per semantic key</text>
+<rect x="716" y="325" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I6</text>
+<text x="768" y="344" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">conflict ⇒ red, never silent merge</text>
+<rect x="716" y="364" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="383" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I7</text>
+<text x="768" y="383" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">correction = new version, old bytes kept</text>
+<rect x="716" y="403" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="422" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I8</text>
+<text x="768" y="422" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">rollback restores previous version</text>
+<rect x="716" y="442" width="40" height="28" rx="5" fill="#b5651d" stroke="#b5651d" stroke-width="0.8"/>
+<text x="736" y="461" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">I9</text>
+<text x="768" y="461" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#1b2430" text-anchor="start" font-weight="normal">recall never mutates A⁻</text>
+<text x="550" y="566" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#1b2430" text-anchor="middle" font-weight="normal">N_total = N_active + N_dormant ,   N_active(t) ≤ K_max   while   N_dormant grows without bound in θ</text></svg>

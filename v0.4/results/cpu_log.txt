@@ -1,0 +1,5 @@
+E12 done 212.1 s
+E13 done 15.3 s
+E14 done 4.3 s
+E15 done 36.1 s
+E16 done 5.6 s

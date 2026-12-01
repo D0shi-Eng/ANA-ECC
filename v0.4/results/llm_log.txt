@@ -1,0 +1,18 @@
+   E17 1B {'1B_closed': 0.0, '1B_flatRAG': 0.323, '1B_flatRAG1': 0.297, '1B_flatRAGverify': 0.323, '1B_ANAatom': 0.297, '1B_ANA': 0.68, '1B_ANAverify': 0.993}
+   E17 3B {'3B_closed': 0.0, '3B_flatRAG': 0.9, '3B_flatRAG1': 0.683, '3B_flatRAGverify': 0.9, '3B_ANAatom': 0.683, '3B_ANA': 0.94, '3B_ANAverify': 1.0}
+   E18 {'update_ms_mean': 5.043348999752197, 'updates': 100, 'ANA_updated': 0.62, 'ANA_untouched': 0.72, 'RAG_updated': 0.26, 'ANA_after_rollback': 0.7}
+   E19 {'injected': 60, 'wrong_answers': 133, 'flagged': 60, 'loc_precision': 1.0, 'loc_recall': 1.0, 'atoms_checked': 512, 'atoms_total': 2280, 'acc_before': 0.5566666666666666, 'acc_after': 0.6866666666666666}
+   E20 {'1B_flatRAG': 0.01, '1B_flatRAGverify': 0.03, '1B_ANAatom': 0.57, '1B_ANA': 0.83, '1B_ANAverify': 0.99, '3B_flatRAG': 0.03, '3B_flatRAGverify': 0.03, '3B_ANAatom': 0.91, '3B_ANA': 0.87, '3B_ANAverify': 0.98}
+seed 1 done 324 s
+   E17 1B {'1B_closed': 0.0, '1B_flatRAG': 0.34, '1B_flatRAG1': 0.263, '1B_flatRAGverify': 0.33, '1B_ANAatom': 0.263, '1B_ANA': 0.707, '1B_ANAverify': 0.997}
+   E17 3B {'3B_closed': 0.0, '3B_flatRAG': 0.91, '3B_flatRAG1': 0.677, '3B_flatRAGverify': 0.907, '3B_ANAatom': 0.673, '3B_ANA': 0.92, '3B_ANAverify': 1.0}
+   E18 {'update_ms_mean': 4.412036999856355, 'updates': 100, 'ANA_updated': 0.67, 'ANA_untouched': 0.7, 'RAG_updated': 0.32, 'ANA_after_rollback': 0.74}
+   E19 {'injected': 60, 'wrong_answers': 130, 'flagged': 60, 'loc_precision': 1.0, 'loc_recall': 1.0, 'atoms_checked': 497, 'atoms_total': 2280, 'acc_before': 0.5666666666666667, 'acc_after': 0.69}
+   E20 {'1B_flatRAG': 0.03, '1B_flatRAGverify': 0.04, '1B_ANAatom': 0.57, '1B_ANA': 0.93, '1B_ANAverify': 1.0, '3B_flatRAG': 0.05, '3B_flatRAGverify': 0.07, '3B_ANAatom': 0.97, '3B_ANA': 0.81, '3B_ANAverify': 1.0}
+seed 2 done 353 s
+   E17 1B {'1B_closed': 0.0, '1B_flatRAG': 0.293, '1B_flatRAG1': 0.29, '1B_flatRAGverify': 0.293, '1B_ANAatom': 0.293, '1B_ANA': 0.72, '1B_ANAverify': 0.997}
+   E17 3B {'3B_closed': 0.0, '3B_flatRAG': 0.923, '3B_flatRAG1': 0.697, '3B_flatRAGverify': 0.93, '3B_ANAatom': 0.697, '3B_ANA': 0.95, '3B_ANAverify': 1.0}
+   E18 {'update_ms_mean': 4.03826100002334, 'updates': 100, 'ANA_updated': 0.74, 'ANA_untouched': 0.735, 'RAG_updated': 0.29, 'ANA_after_rollback': 0.7}
+   E19 {'injected': 60, 'wrong_answers': 127, 'flagged': 60, 'loc_precision': 1.0, 'loc_recall': 1.0, 'atoms_checked': 521, 'atoms_total': 2280, 'acc_before': 0.5766666666666667, 'acc_after': 0.74}
+   E20 {'1B_flatRAG': 0.01, '1B_flatRAGverify': 0.01, '1B_ANAatom': 0.69, '1B_ANA': 0.85, '1B_ANAverify': 1.0, '3B_flatRAG': 0.0, '3B_flatRAGverify': 0.0, '3B_ANAatom': 0.93, '3B_ANA': 0.85, '3B_ANAverify': 0.98}
+seed 3 done 353 s

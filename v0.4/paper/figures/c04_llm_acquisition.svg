@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b2430"/></marker><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6676"/></marker><marker id="ah_store" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6f9f"/></marker><marker id="ah_core" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a4b9e"/></marker><marker id="ah_fil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c8a6a"/></marker><marker id="ah_ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker><marker id="ah_tool" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6b2a"/></marker><marker id="ah_bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker><marker id="ah_warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a000"/></marker><marker id="ah_ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="ah_grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8794"/></marker><marker id="ah_blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker><marker id="ah_violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6a3fb5"/></marker><marker id="ah_orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9731a"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#c9ced6" stroke-width="1.2"/></pattern></defs>
+<text x="550" y="24" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1b2430" text-anchor="middle" font-weight="bold">E17 · Frozen Llama-3.2 on unseen knowledge (3 seeds × 300 questions, Δθ = 0)</text>
+<line x1="90" y1="300.0" x2="650" y2="300.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="304.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">0%</text>
+<line x1="90" y1="240.0" x2="650" y2="240.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="244.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">25%</text>
+<line x1="90" y1="180.0" x2="650" y2="180.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="184.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">50%</text>
+<line x1="90" y1="120.0" x2="650" y2="120.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="124.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">75%</text>
+<line x1="90" y1="60.0" x2="650" y2="60.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="82" y="64.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">100%</text>
+<line x1="90" y1="60" x2="90" y2="300" stroke="#1b2430" stroke-width="1"/>
+<line x1="90" y1="300" x2="650" y2="300" stroke="#1b2430" stroke-width="1"/>
+<text x="35" y="180.0" font-family="Segoe UI" font-size="11" fill="#1b2430" text-anchor="middle" transform="rotate(-90 35 180.0)">exact-value accuracy</text>
+<rect x="109.5" y="300.0" width="31.0" height="0.0" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<text x="125.0" y="294.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.0%</text>
+<rect x="144.5" y="232.0" width="31.0" height="68.0" rx="1" fill="#e9b37a" stroke="#e9b37a" stroke-width="0.5"/>
+<line x1="160.0" y1="227.76679790229664" x2="160.0" y2="236.23320209770336" stroke="#1b2430" stroke-width="1"/>
+<text x="160.0" y="221.76679790229664" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">28.3%</text>
+<rect x="179.5" y="223.46666666666667" width="31.0" height="76.53333333333333" rx="1" fill="#d9731a" stroke="#d9731a" stroke-width="0.5"/>
+<line x1="195.0" y1="217.7909875589886" x2="195.0" y2="229.14234577434473" stroke="#1b2430" stroke-width="1"/>
+<text x="195.0" y="211.7909875589886" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">31.9%</text>
+<rect x="214.5" y="224.26666666666665" width="31.0" height="75.73333333333333" rx="1" fill="#a0522d" stroke="#a0522d" stroke-width="0.5"/>
+<line x1="230.0" y1="219.5790944450008" x2="230.0" y2="228.9542388883325" stroke="#1b2430" stroke-width="1"/>
+<text x="230.0" y="213.5790944450008" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">31.6%</text>
+<rect x="249.5" y="231.73333333333335" width="31.0" height="68.26666666666667" rx="1" fill="#b7dcb9" stroke="#b7dcb9" stroke-width="0.5"/>
+<line x1="265.0" y1="227.32727689550447" x2="265.0" y2="236.13938977116223" stroke="#1b2430" stroke-width="1"/>
+<text x="265.0" y="221.32727689550447" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">28.4%</text>
+<rect x="284.5" y="131.46666666666667" width="31.0" height="168.53333333333333" rx="1" fill="#5fae67" stroke="#5fae67" stroke-width="0.5"/>
+<line x1="300.0" y1="126.57858592538045" x2="300.0" y2="136.35474740795289" stroke="#1b2430" stroke-width="1"/>
+<text x="300.0" y="120.57858592538045" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">70.2%</text>
+<rect x="319.5" y="61.066666666666634" width="31.0" height="238.93333333333337" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<line x1="335.0" y1="60.60478645131492" x2="335.0" y2="61.52854688201835" stroke="#1b2430" stroke-width="1"/>
+<text x="335.0" y="54.60478645131492" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">99.6%</text>
+<text x="230.0" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">1B</text>
+<rect x="389.5" y="300.0" width="31.0" height="0.0" rx="1" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<text x="405.0" y="294.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">0.0%</text>
+<rect x="424.5" y="135.46666666666667" width="31.0" height="164.53333333333333" rx="1" fill="#e9b37a" stroke="#e9b37a" stroke-width="0.5"/>
+<line x1="440.0" y1="133.02262629602356" x2="440.0" y2="137.91070703730978" stroke="#1b2430" stroke-width="1"/>
+<text x="440.0" y="127.02262629602356" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">68.6%</text>
+<rect x="459.5" y="81.33333333333334" width="31.0" height="218.66666666666666" rx="1" fill="#d9731a" stroke="#d9731a" stroke-width="0.5"/>
+<line x1="475.0" y1="78.52382566590595" x2="475.0" y2="84.14284100076074" stroke="#1b2430" stroke-width="1"/>
+<text x="475.0" y="72.52382566590595" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">91.1%</text>
+<rect x="494.5" y="81.06666666666666" width="31.0" height="218.93333333333334" rx="1" fill="#a0522d" stroke="#a0522d" stroke-width="0.5"/>
+<line x1="510.0" y1="77.28601416566457" x2="510.0" y2="84.84731916766876" stroke="#1b2430" stroke-width="1"/>
+<text x="510.0" y="71.28601416566457" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">91.2%</text>
+<rect x="529.5" y="135.73333333333335" width="31.0" height="164.26666666666665" rx="1" fill="#b7dcb9" stroke="#b7dcb9" stroke-width="0.5"/>
+<line x1="545.0" y1="132.92382566590595" x2="545.0" y2="138.54284100076075" stroke="#1b2430" stroke-width="1"/>
+<text x="545.0" y="126.92382566590595" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">68.4%</text>
+<rect x="564.5" y="75.20000000000002" width="31.0" height="224.79999999999998" rx="1" fill="#5fae67" stroke="#5fae67" stroke-width="0.5"/>
+<line x1="580.0" y1="71.53393944403535" x2="580.0" y2="78.86606055596468" stroke="#1b2430" stroke-width="1"/>
+<text x="580.0" y="65.53393944403535" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">93.7%</text>
+<rect x="599.5" y="60.0" width="31.0" height="240.0" rx="1" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<text x="615.0" y="54.0" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">100.0%</text>
+<text x="510.0" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">3B</text>
+<rect x="70" y="334" width="12" height="12" rx="2" fill="#7d8794" stroke="#7d8794" stroke-width="0.5"/>
+<text x="88" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">closed book</text>
+<rect x="220" y="334" width="12" height="12" rx="2" fill="#e9b37a" stroke="#e9b37a" stroke-width="0.5"/>
+<text x="238" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">RAG k=1</text>
+<rect x="370" y="334" width="12" height="12" rx="2" fill="#d9731a" stroke="#d9731a" stroke-width="0.5"/>
+<text x="388" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">RAG k=7</text>
+<rect x="520" y="334" width="12" height="12" rx="2" fill="#a0522d" stroke="#a0522d" stroke-width="0.5"/>
+<text x="538" y="344" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">RAG k=7 + verify</text>
+<rect x="70" y="352" width="12" height="12" rx="2" fill="#b7dcb9" stroke="#b7dcb9" stroke-width="0.5"/>
+<text x="88" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">ANA 1 atom</text>
+<rect x="220" y="352" width="12" height="12" rx="2" fill="#5fae67" stroke="#5fae67" stroke-width="0.5"/>
+<text x="238" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">ANA entity</text>
+<rect x="370" y="352" width="12" height="12" rx="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="0.5"/>
+<text x="388" y="362" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="start" font-weight="normal">ANA + verify cell</text>
+<line x1="760" y1="300.0" x2="1060" y2="300.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="752" y="304.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">0</text>
+<line x1="760" y1="240.0" x2="1060" y2="240.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="752" y="244.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">51</text>
+<line x1="760" y1="180.0" x2="1060" y2="180.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="752" y="184.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">102</text>
+<line x1="760" y1="120.0" x2="1060" y2="120.0" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="752" y="124.0" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">153</text>
+<line x1="760" y1="60.00000000000003" x2="1060" y2="60.00000000000003" stroke="#e3e6ea" stroke-width="0.8"/>
+<text x="752" y="64.00000000000003" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6676" text-anchor="end" font-weight="normal">203</text>
+<line x1="760" y1="60" x2="760" y2="300" stroke="#1b2430" stroke-width="1"/>
+<line x1="760" y1="300" x2="1060" y2="300" stroke="#1b2430" stroke-width="1"/>
+<text x="705" y="180.0" font-family="Segoe UI" font-size="11" fill="#1b2430" text-anchor="middle" transform="rotate(-90 705 180.0)">1B prompt tokens / question</text>
+<rect x="772.7142857142857" y="239.98196731165405" width="17.428571428571427" height="60.01803268834596" rx="1" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.5"/>
+<line x1="781.4285714285713" y1="239.59446672653232" x2="781.4285714285713" y2="240.36946789677577" stroke="#1b2430" stroke-width="1"/>
+<text x="781.4285714285713" y="233.59446672653232" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">51</text>
+<text x="781.4285714285714" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">closed</text>
+<rect x="815.5714285714286" y="216.11324528281267" width="17.428571428571427" height="83.88675471718732" rx="1" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.5"/>
+<line x1="824.2857142857142" y1="215.72260162053044" x2="824.2857142857142" y2="216.5038889450949" stroke="#1b2430" stroke-width="1"/>
+<text x="824.2857142857142" y="209.72260162053044" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">71</text>
+<text x="824.2857142857143" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">R1</text>
+<rect x="858.4285714285713" y="115.38461538461539" width="17.428571428571427" height="184.6153846153846" rx="1" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.5"/>
+<line x1="867.142857142857" y1="115.03129941401492" x2="867.142857142857" y2="115.73793135521585" stroke="#1b2430" stroke-width="1"/>
+<text x="867.142857142857" y="109.03129941401492" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">156</text>
+<text x="867.1428571428571" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">R7</text>
+<rect x="901.2857142857142" y="115.38461538461539" width="17.428571428571427" height="184.6153846153846" rx="1" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.5"/>
+<line x1="909.9999999999999" y1="115.03129941401492" x2="909.9999999999999" y2="115.73793135521585" stroke="#1b2430" stroke-width="1"/>
+<text x="909.9999999999999" y="109.03129941401492" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">156</text>
+<text x="910.0" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">R7v</text>
+<rect x="944.1428571428571" y="216.11324528281267" width="17.428571428571427" height="83.88675471718732" rx="1" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.5"/>
+<line x1="952.8571428571428" y1="215.72260162053044" x2="952.8571428571428" y2="216.5038889450949" stroke="#1b2430" stroke-width="1"/>
+<text x="952.8571428571428" y="209.72260162053044" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">71</text>
+<text x="952.8571428571429" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">A1</text>
+<rect x="986.9999999999999" y="169.93251402997802" width="17.428571428571427" height="130.06748597002198" rx="1" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.5"/>
+<line x1="995.7142857142856" y1="168.26577926072113" x2="995.7142857142856" y2="171.5992487992349" stroke="#1b2430" stroke-width="1"/>
+<text x="995.7142857142856" y="162.26577926072113" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">110</text>
+<text x="995.7142857142857" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">A</text>
+<rect x="1029.857142857143" y="169.93251402997802" width="17.428571428571427" height="130.06748597002198" rx="1" fill="#6a3fb5" stroke="#6a3fb5" stroke-width="0.5"/>
+<line x1="1038.5714285714287" y1="168.26577926072113" x2="1038.5714285714287" y2="171.5992487992349" stroke="#1b2430" stroke-width="1"/>
+<text x="1038.5714285714287" y="162.26577926072113" font-family="Segoe UI, Arial, sans-serif" font-size="9" fill="#1b2430" text-anchor="middle" font-weight="normal">110</text>
+<text x="1038.5714285714284" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1b2430" text-anchor="middle" font-weight="normal">Av</text>
+<text x="781" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="normal">—</text>
+<text x="824" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="normal">12</text>
+<text x="867" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="normal">13</text>
+<text x="910" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="normal">11</text>
+<text x="953" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="normal">11</text>
+<text x="996" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="normal">5</text>
+<text x="1039" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="normal">3</text>
+<text x="910" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#c0392b" text-anchor="middle" font-weight="normal">GPU joules per correct answer (1B)</text></svg>
