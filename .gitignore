@@ -6,3 +6,4 @@ ana-ecc-position.pdf
 .venv-lora/
 models/
 v0.4/results/lora_train.jsonl
+zenodo_v0.4/
