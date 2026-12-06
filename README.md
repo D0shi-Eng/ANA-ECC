@@ -1,216 +1,221 @@
-# ANA-ECC — Atomic Neural Architecture with Empty Cognitive Cores
+<div align="center">
 
-**Knowledge-Empty Reasoners over Addressable, Repairable Knowledge Atoms**
-Architecture, a formal account of fault localization, and a first experimental test — **version 0.3 (November 2026)**
+# ANA-ECC
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24635573.svg)](https://doi.org/10.5281/zenodo.24635573)
+### Atomic Neural Architecture with Empty Cognitive Cores
+
+**v0.4 — Bipolar Atomic Memory: learning without growing the active model**
+
+[![DOI v0.3](https://zenodo.org/badge/DOI/10.5281/zenodo.24635573.svg)](https://doi.org/10.5281/zenodo.24635573)
+![version](https://img.shields.io/badge/version-0.4-1f6feb)
+![tests](https://img.shields.io/badge/invariant%20tests-17%2F17%20pass-2ea44f)
+![license](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey)
+![python](https://img.shields.io/badge/python-3.11%2B-3776ab)
 
 **Abdulrahman AL-Doshi** · Independent Researcher, Saudi Arabia · ORCID [0009-0005-2211-9517](https://orcid.org/0009-0005-2211-9517)
 
-| | English | العربية |
-|---|---|---|
-| Paper (PDF) | [ANA-ECC_v0.3_EN.pdf](paper/ANA-ECC_v0.3_EN.pdf) | [ANA-ECC_v0.3_AR.pdf](paper/ANA-ECC_v0.3_AR.pdf) |
-| Zenodo record | [10.5281/zenodo.24635574](https://doi.org/10.5281/zenodo.24635574) | [10.5281/zenodo.24635574](https://doi.org/10.5281/zenodo.24635574) |
-| Source (HTML) | [ANA-ECC_v0.3_EN.html](paper/ANA-ECC_v0.3_EN.html) | [ANA-ECC_v0.3_AR.html](paper/ANA-ECC_v0.3_AR.html) |
+[English](#english) · [العربية](#arabic) · [Paper EN](v0.4/paper/ANA-ECC_v0.4_EN.pdf) · [الورقة AR](v0.4/paper/ANA-ECC_v0.4_AR.pdf) · [Previous version v0.3](README_v0.3.md)
 
-The two papers have the same content in two languages: the English version runs to 21 pages and the Arabic version to 23. Both include 11 engineering diagrams and 6 result charts.
-
----
-
-## English
-
-### What is ANA-ECC?
-
-Dense neural networks keep most of what they know inside shared weights. A single wrong fact is hard to find, and fixing it tends to disturb other facts. ANA-ECC takes the opposite starting point:
-
-- **Knowledge atoms.** Explicit knowledge is stored as small records that can be addressed, versioned, verified and repaired: `a = (ID, K, V, E, D, Q, P, H)`.
-- **Organization.** Atoms are grouped into **knowledge cores** (sub-fields), and cores into **knowledge blocks** (disciplines).
-- **Empty cognitive core.** A trainable reasoner starts every task with an empty workspace (`S₀ = {X}`) and retrieves the atoms it needs through **filaments**. Filaments carry logged packets, so every answer has a trace `τ` of the atom versions that produced it.
-- **Supervisory rings.** Answers are checked by a verification gate and by these rings before they are accepted.
-- **Repair.** Faults are fixed by **transactional atom repair**, which ends in commit or roll-back and never changes the reasoner parameters (`Δθ = 0`).
-
-![ANA-ECC architecture](paper/figures/f01_architecture.svg)
-
-![Dense model vs. ANA-ECC](paper/figures/f02_dense_vs_ana.svg)
-
-### Anatomy of a knowledge atom and the filament protocol
-
-![Knowledge atom](paper/figures/f03_atom.svg)
-
-![Filament packet protocol](paper/figures/f04_filament.svg)
-
-### The empty cognitive core and its supervisory rings
-
-![Core inference loop](paper/figures/f05_loop.svg)
-
-![Supervisory rings and diagnostic states](paper/figures/f08_rings.svg)
-
-### Contributions of version 0.3
-
-1. **A critical review of concept 0.1.** It covers 12 items, each with a correction. For example, `ΔP = 0` is true by definition and proves nothing, and `S₀ = ∅` mixes two different claims. The causal formula `Δⱼ` is circular, and a weighted check score lets a failed critical check be outvoted.
-2. **Knowledge parity checks and syndrome decoding.** Redundant relations between atoms act as parity checks, so a fault can be located without knowing the fix. A single fault per entity is uniquely identifiable **iff** the columns of the atom–relation incidence matrix `H` are distinct and non-zero (Proposition 2).
-3. **A faithfulness–robustness identity** (Proposition 3). No reasoner can, using its weights alone, both follow edited atoms and resist retrieval errors. Robustness therefore has to come from verification outside the reasoner.
-4. **A runnable prototype and eleven experiments** (ten scripted functions; E4 and E6 are measured inside E3), with five seeds except the density sweep (three) and the scaling timing run E10 (one).
-
-![Syndrome decoding](paper/figures/f06_syndrome.svg)
-
-![Repair transaction](paper/figures/f07_transaction.svg)
-
-![Counterfactual atom training and the KEI probe](paper/figures/f10_counterfactual.svg)
-
-![Two learning paths](paper/figures/f09_learning.svg)
-
-### Main results
-
-| Measure | Result |
-|---|---|
-| Routing accuracy on unseen phrasings (top-1) | 98.1 ± 2.0% |
-| Exact localization, 1,000 faults among 16,007 atoms | 85.1 ± 2.6% |
-| Precision: syndrome decoding vs. participation blame | 93.5% vs. 29.5% |
-| Faulty atoms restored | 86.2 ± 2.7% |
-| Wrong repairs committed (any atom with a committed repair that differs from its true value, all runs and densities) | 0 |
-| Answers of untouched entities unchanged (implementation sanity check) | 100% |
-| Silent wrong answers: no ring → reasoning ring | 9.5% → 0% |
-| Two-hop KEI: noisy-trained → counterfactual training | 0.34 → 1.00 |
-| Noisy-trained Bn: follows wrong retrieval / follows edits / robustness | 0.351 / 0.344 / 0.179 |
-| Redundancy × density (E11): single-fault decoder error on identifiable atoms | 0 in all 250 measured cells |
-| E11 at 1,000 faults: exact localization, all six relations vs. without R3 | 84.5% vs. 86.6% |
-| Decoding 400,007 atoms | 0.76–1.54 s (linear; timing varies between runs) |
-
-![KEI results](paper/figures/c01_kei.svg)
-![Localization](paper/figures/c02_localization.svg)
-![Ring ablation and repair](paper/figures/c03_ring_repair.svg)
-![Fault density sweep](paper/figures/c04_density.svg)
-![Parametric edit collateral](paper/figures/c05_parametric.svg)
-![Continual updates and scaling](paper/figures/c06_continual_scaling.svg)
-
-### Changes since the Zenodo v0.3 release (2026-11-29)
-
-The repository now contains corrections that are **not yet in the Zenodo record** (DOI 10.5281/zenodo.24635574). They came from a self-review of the published version:
-
-- **New measurement, E3/E3b:** `wrong_commits_any` counts every atom (faulty or not) carrying a committed repair whose value differs from the truth. The old metric only checked non-faulty atoms. Result: 0 in all runs and densities, so the "no wrong commits" claim is now actually measured.
-- **New measurement, E2:** robustness probe (wrong retrieved atom, unchanged truth). Bn follows the wrong atom 0.351 ± 0.025 of the time, matching its KEI of 0.344, and returns the truth 0.179 ± 0.016 of the time. Every faithful setting has robustness 0.0. Proposition 3 was previously stated as "observed" without this measurement.
-- **Changed number:** the new probe draws from the same random generator before the two-hop probe, so Bn two-hop KEI moved from 0.352 ± 0.023 to 0.345 ± 0.027.
-- **Softened claims:** the "100% unchanged" result is now described as a sanity check, not independent evidence for Proposition 1. E8 now states that the projected editor applied 0% of edits at N ≥ 512 (its perfect retention there comes from refusing edits), and the isolation limit is N − edits ≥ d (N ≥ 356), not "N ≈ 2d". The seed counts per experiment are stated exactly. Timings are given as ranges because they vary between runs.
-- **New experiment, E11 (Section 7.7):** all 63 relation subsets × 5 fault densities × 3 seeds, separating structural coverage (zero, shared or distinct column of H) from decoder error. Proposition 2 holds in every measured cell. Unexpectedly, the five relations without R3 are still fully identifiable and localize better than all six (86.6 ± 0.3% vs. 84.5 ± 0.7% at 1,000 faults), so redundancy beyond identifiability is not free.
-- **Editorial:** Definition 2 renumbered to Definition 1. Concept 0.2 is now defined. References are sorted alphabetically, with every citation renumbered.
-- **References:** all 50 were rechecked: 40 arXiv IDs against the arXiv API (title, first author, year), 7 journal articles by DOI against Crossref (volume, issue, pages), and 3 standard books.
-- A full independent rerun reproduced every non-timing value exactly (0 differences). Timings vary between runs (ring latency 13.5 → 24.9 µs; ratio 6.4–6.9), so the paper gives timing ranges.
-- `paper/build/verify_numbers.py` now also asserts the new metrics and no longer checks run-dependent timings. PDFs rebuilt.
-
-### Limitations, stated plainly
-
-- **Synthetic, small-scale experiments.** They test whether the mechanisms work as specified. They do not test performance against large language models.
-- **High fault density.** Localization falls to 43.5% when 25% of atoms are corrupted.
-- **Consistent poisoning.** Poison that keeps every relation consistent passes the consistency gate 100% of the time.
-- **No large-model validation yet.** The decisive next test is KEI on a 1B-parameter model.
-
-### Reproduce
-
-The prototype requires Python 3.11 or later and NumPy. It runs on a CPU in about six minutes.
-
-```bash
-pip install numpy
-cd experiments
-python run_all.py                  # writes results/results.json
-cd ../paper/build
-python figures.py                  # engineering diagrams  -> paper/figures/f*.svg
-python charts.py                   # result charts         -> paper/figures/c*.svg
-python verify_numbers.py           # checks every number quoted in both papers
-```
-
-### Repository layout
-
-```
-experiments/anaecc/   atoms · relations · world · engine · diagnosis · repair · reasoner · router · parametric
-experiments/run_all.py, results/results.json
-paper/                EN + AR papers (HTML, PDF), figures/
-paper/build/          figure, chart and number-verification scripts
-```
-
----
-
-<div dir="rtl">
-
-## العربية
-
-### ما هي ANA-ECC؟
-
-تحتفظ الشبكات العصبية الكثيفة بمعظم ما تعرفه داخل أوزان مشتركة. لذلك يصعب العثور على معلومة خاطئة واحدة، وإصلاحها كثيراً ما يربك معلومات أخرى. تنطلق ANA-ECC من الاتجاه المعاكس:
-
-- **الذرات المعرفية.** تُخزَّن المعرفة الصريحة في سجلات صغيرة قابلة للعنونة والإصدار والتحقق والإصلاح.
-- **التنظيم.** تُجمع الذرات في **أنوية معرفية** (فروع التخصص)، وتُجمع الأنوية في **بلوكات معرفية** (التخصصات).
-- **النواة الإدراكية الفارغة.** مستدِل قابل للتدريب يبدأ كل مهمة بمساحة عمل فارغة، ويستدعي الذرات عبر **الشعيرات**. تنقل الشعيرات حزماً مسجَّلة، فتحمل كل إجابة أثراً بإصدارات الذرات التي أنتجتها.
-- **الحلقات الرقابية.** تمر الإجابات ببوابة تحقق وبهذه الحلقات قبل قبولها.
-- **الإصلاح.** تُصلَح الأخطاء **بمعاملة ذرية** تنتهي باعتماد أو تراجع، ولا تغيّر معاملات المستدِل.
-
-### إسهامات الإصدار 0.3
-
-1. **مراجعة نقدية للتصور 0.1** في 12 بنداً، لكل بند تصحيحه.
-2. **فحوص التكافؤ المعرفية وفك المتلازمة.** يمكن تمييز الخطأ المفرد في كل كيان إذا وفقط إذا كانت أعمدة مصفوفة الوقوع متمايزة وغير صفرية.
-3. **متطابقة الوفاء والمتانة.** المستدِل لا يستطيع بأوزانه وحدها أن يتبع التعديلات وأن يقاوم أخطاء الاسترجاع معاً، فيجب أن تأتي المتانة من التحقق.
-4. **نموذج أولي قابل للتشغيل وإحدى عشرة تجربة** (عشر دوال؛ E4 وE6 تُقاسان داخل E3)، بخمس بذور عدا مسح الكثافة (ثلاث) وتجربة التوقيت E10 (بذرة واحدة).
-
-### أبرز النتائج
-
-| المقياس | النتيجة |
-|---|---|
-| دقة التوجيه على صياغات غير مرئية | 98.1 ± 2.0% |
-| التحديد الدقيق لألف خطأ بين 16,007 ذرة | 85.1 ± 2.6% |
-| دقة الاتهام: فك المتلازمة مقابل اتهام المشاركين | 93.5% مقابل 29.5% |
-| ذرات أُعيدت إلى قيمتها الصحيحة | 86.2 ± 2.7% |
-| إصلاحات خاطئة معتمدة (أي ذرة عليها إصلاح معتمد تختلف عن قيمتها الحقيقية، في كل التشغيلات والكثافات) | 0 |
-| الإجابات الخاطئة الصامتة: بلا حلقة ← مع الحلقة | 9.5% ← 0% |
-| مؤشر KEI ثنائي القفزة: تدريب مشوَّش ← تدريب معاكس | 0.34 ← 1.00 |
-| Bn المشوَّش: يتبع الاسترجاع الخاطئ / يتبع التعديل / المتانة | 0.351 / 0.344 / 0.179 |
-| التكرار × الكثافة (E11): خطأ المفكك للخطأ الواحد على الذرات القابلة للتمييز | 0 في كل الخلايا المقيسة (250) |
-| E11 عند 1,000 خطأ: التحديد الدقيق، العلاقات الست مقابل بدون R3 | 84.5% مقابل 86.6% |
-| فك 400,007 ذرة | 0.76–1.54 ثانية (خطي؛ يتفاوت التوقيت بين التشغيلات) |
-
-### التغييرات منذ إصدار Zenodo 0.3 (2026-11-29)
-
-يحتوي المستودع الآن على تصحيحات **غير موجودة بعد في سجل Zenodo** (DOI 10.5281/zenodo.24635574)، جاءت من مراجعة ذاتية للنسخة المنشورة:
-
-- **قياس جديد في E3/E3b:** المقياس `wrong_commits_any` يعدّ كل ذرة، معطوبة أو سليمة، عليها إصلاح معتمد وقيمتها تختلف عن الحقيقة. المقياس القديم كان يفحص الذرات السليمة فقط. النتيجة 0 في كل التشغيلات والكثافات.
-- **قياس جديد في E2:** اختبار المتانة (ذرة مسترجعة خاطئة والحقيقة ثابتة). يتبع Bn الذرة الخاطئة بنسبة 0.351 ± 0.025، وهي تطابق مؤشره KEI البالغ 0.344، ويعيد الحقيقة بنسبة 0.179 ± 0.016. والإعدادات الوفية كلها متانتها 0.0.
-- **رقم تغيّر:** يسحب الاختبار الجديد أرقاماً من مولّد الأرقام العشوائية نفسه قبل اختبار القفزتين، فتغيّر KEI ثنائي القفزة لـ Bn من 0.352 ± 0.023 إلى 0.345 ± 0.027.
-- **ادعاءات خُففت:** نتيجة «100% بلا تغيير» صارت فحص سلامة لا دليلاً مستقلاً. وفي E8 طبّق المحرر المسقَط 0% من التعديلات عند N ≥ 512، وحد العزل هو N − edits ≥ d. وعدد البذور مذكور بدقة، والتوقيت كمدى.
-- **تجربة جديدة E11 (القسم 7.7):** كل المجموعات الفرعية للعلاقات (63) × 5 كثافات × 3 بذور، تفصل التغطية البنيوية (عمود صفري أو مشترك أو متمايز في H) عن خطأ المفكك. القضية 2 تصمد في كل خلية مقيسة. وبشكل غير متوقع تبقى العلاقات الخمس بدون R3 قابلة للتمييز كلها، وتحدد أفضل من الست (86.6 ± 0.3% مقابل 84.5 ± 0.7% عند 1,000 خطأ).
-- **تحرير:** صار «التعريف 2» هو «التعريف 1»، وعُرّف التصور 0.2، ورُتبت المراجع أبجدياً مع إعادة ترقيم كل الإحالات.
-- **المراجع:** أُعيد فحص الخمسين كلها: 40 عبر arXiv API، و7 مقالات بالـ DOI عبر Crossref، و3 كتب معروفة.
-- أعيد بناء ملفات PDF.
-
-### الحدود
-
-- **تجارب اصطناعية وصغيرة.** تختبر هل تعمل الآليات كما وُصفت، ولا تقارن الأداء بنماذج اللغة الكبيرة.
-- **كثافة الأخطاء العالية.** ينخفض التحديد إلى 43.5% حين يفسد ربع الذرات.
-- **التسميم المتسق.** التسميم الذي يحافظ على اتساق كل العلاقات يعبر بوابة الاتساق دائماً.
-- **لا تحقق على نموذج كبير بعد.** الاختبار الحاسم التالي هو قياس KEI على نموذج بمليار معامل.
-
-الرسومات الهندسية والمخططات في القسم الإنجليزي أعلاه مشتركة بين الورقتين. التسميات داخل الرسوم إنجليزية تقنية، والشروح مترجمة في الورقة العربية.
+![ANA-ECC v0.4 overview](v0.4/paper/figures/g01_overview.svg)
 
 </div>
 
 ---
 
-## License · الترخيص
+<a id="english"></a>
 
-Copyright © 2026 Abdulrahman AL-Doshi.
+## English
 
-Everything in this repository (papers, figures, code and data) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+### In one paragraph
 
-جميع محتويات المستودع (الورقتان والرسومات والكود والبيانات) مرخّصة بترخيص المشاع الإبداعي، نَسب المصنَّف 4.0 دولي (CC BY 4.0).
+ANA-ECC separates **what a system knows** from **the part that reasons**. Knowledge lives as small, addressable, versioned and repairable **knowledge atoms**; the reasoner is an **empty cognitive core** that holds no stored facts and fetches only what each request needs. Version 0.4 asks the next question: *how can such a system keep learning while the part that computes stays the same size?* The answer is a **Dynamic Bipolar Atomic Memory (DBAM)** — a fixed budget of active slots, a compressed and fingerprinted **Knowledge DNA (K-DNA)**, and crash-safe **migration → eviction → reactivation** loops — tested end-to-end with a **frozen Llama-3.2 1B/3B (Δθ = 0)**.
 
-## Citation · الاستشهاد
+### Papers
+
+| | English | العربية |
+|---|---|---|
+| **v0.4** paper (PDF) | [ANA-ECC_v0.4_EN.pdf](v0.4/paper/ANA-ECC_v0.4_EN.pdf) · 16 pp. | [ANA-ECC_v0.4_AR.pdf](v0.4/paper/ANA-ECC_v0.4_AR.pdf) · 17 pp. |
+| v0.4 source (HTML) | [EN](v0.4/paper/ANA-ECC_v0.4_EN.html) | [AR](v0.4/paper/ANA-ECC_v0.4_AR.html) |
+| v0.3 paper (PDF) | [ANA-ECC_v0.3_EN.pdf](paper/ANA-ECC_v0.3_EN.pdf) | [ANA-ECC_v0.3_AR.pdf](paper/ANA-ECC_v0.3_AR.pdf) |
+| v0.3 Zenodo record | [10.5281/zenodo.24635574](https://doi.org/10.5281/zenodo.24635574) | |
+
+### What v0.4 adds
+
+| Component | Role |
+|---|---|
+| **Bipolar active pool** | At most `K_max` slots in three states: `A⁺` (learning), `A⁰` (empty), `A⁰*` (temporary recalled copy). The computing part never grows. |
+| **K-DNA** | Deterministic, compressed encoding of an accepted knowledge item with a SHA-256 fingerprint; `Decode(Encode(K)) = K`. |
+| **Dormant segment `A⁻`** | Append-only store of K-DNA records; knowledge is kept here, not in the active model. |
+| **KDAC index + write-ahead journal** | Maps every address to offset, fingerprint, version and status; makes migration crash-safe. |
+| **Hierarchical routing** | Block → cell → stem cell → atom; reactivates only the addressed atoms and follows typed links. |
+| **Empty computational cell** | Routes, reactivates, answers with a trace `τ`, then releases the slots. |
+| **Nine invariants (I1–I9)** | Stated in the paper, no-loss under crashes proven by case analysis, checked by 17 tests. |
+
+#### Lifecycle of a knowledge item
+
+![Lifecycle](v0.4/paper/figures/g02_lifecycle.svg)
+
+#### Knowledge DNA and crash-safe migration
+
+![K-DNA](v0.4/paper/figures/g03_kdna.svg)
+
+![Migration](v0.4/paper/figures/g04_migration.svg)
+
+#### Hierarchical routing and fault localization through traces
+
+![Routing](v0.4/paper/figures/g05_routing.svg)
+
+![Localization](v0.4/paper/figures/g06_localization.svg)
+
+### Experiments and measured results
+
+All numbers below are measured and come from `v0.4/results/*.json` (CPU experiments: 5 seeds; language-model experiments: 3 seeds).
+
+| # | Question | Result |
+|---|---|---|
+| **E12** | Does the active model stay fixed while knowledge grows? | Peak active slots **64 = K_max** while dormant knowledge grew to **100,000 atoms** (20.4 MB); recall latency 14 µs → 17 µs |
+| E12 | Does the cache behave as theory predicts? | `A⁰` hit rate under Zipf **25.0 %** vs Che approximation **24.9 %** (K = 64) |
+| **E13** | Is K-DNA lossless and tamper-evident? | `Decode(Encode(K)) = K` for **100 %** of 100,000 atoms, 3.0× compression; **0** silent corruptions under 25,000 bit flips |
+| **E14** | Does anti-duplication avoid false merges? | **0** false merges (AADC) vs **400** for a subject+relation baseline |
+| **E15** | Is knowledge lost when migration crashes? | **0** items lost across **2,000** injected crashes |
+| **E16** | Hierarchical vs flat routing | **100 %** top-1 with **20** comparisons vs **36** for flat |
+| **E17** | Can a frozen 1B model use new knowledge? (2,280 invented facts) | closed-book **0.0 %** · flat RAG **31.9 %** · ANA **70.2 %** · ANA + verification cell **99.6 %** — a closed-book 3B scores 0.0 % |
+| **E18** | Cost of an edit | **4.5 ms** per edit, no training; rollback restores previous answers |
+| **E19** | Can wrong atoms be found from answer traces? | precision **100 %**, recall **100 %**, checking ~510 of 2,280 atoms |
+| **E20** | Two-hop questions, frozen 1B | flat RAG **1.7 %** · ANA **87.0 %** · ANA + verification cell **99.7 %** |
+| **E21** | Atom-trained 1B reader (LoRA, 0.91 % params), no verification cell | single-hop **100.0 %** · two-hop **99.3 %** · later-edited facts **100.0 %**; general closed-book knowledge **96.7 % → 90.0 %** (30 questions) |
+
+#### Fixed active budget while knowledge grows (E12)
+
+![Budget](v0.4/paper/figures/c01_budget.svg)
+
+#### K-DNA integrity and compression (E13)
+
+![K-DNA results](v0.4/paper/figures/c02_kdna.svg)
+
+#### Anti-duplication and routing (E14, E16)
+
+![Dedup and routing](v0.4/paper/figures/c03_dedup_routing.svg)
+
+#### Knowledge acquisition by a frozen 1B/3B model (E17)
+
+![LLM acquisition](v0.4/paper/figures/c04_llm_acquisition.svg)
+
+#### Edits, localization and two-hop reasoning (E18–E20)
+
+![Update, localization, hops](v0.4/paper/figures/c05_llm_update_loc_hops.svg)
+
+#### Atom-trained reader with LoRA (E21)
+
+![LoRA](v0.4/paper/figures/c06_lora.svg)
+
+### Limitations, stated plainly
+
+- Knowledge is **synthetic and relational**; synonym deduplication recall is **0 %**.
+- Routing and entity matching are **lexical**.
+- The verification cell's gain belongs to the **system**, not to the 1B reader alone; the trained reader also lifts flat RAG on single-hop lookup.
+- Two negative results: a single-atom context lowers the frozen 1B to **28.4 %**, and the LoRA adapter costs some general knowledge.
+- Agents, tools and the **10B target were not tested**.
+
+### Reproduce
+
+Requires Python 3.11+, NumPy, pytest; LLM experiments need [Ollama](https://ollama.com); E21 needs torch (CUDA) + transformers + peft.
+
+```bash
+cd v0.4/code
+python -m pytest -q tests                      # 17 invariant tests
+python experiments/cpu_experiments.py          # E12–E16
+ollama pull llama3.2:1b && ollama pull llama3.2:3b
+python experiments/llm_experiments.py          # E17–E20
+python experiments/theory.py                   # Che / MDL / Landauer
+python experiments/lora_data.py && python experiments/lora_train.py && python experiments/lora_eval.py   # E21
+cd ../paper/build && python figures.py && python charts.py && python build_paper.py
+```
+
+### Repository layout
+
+```
+v0.4/code/dbam/          address · knowledge · kdna · dormant · journal · kdac · active · memory · routing · workspace · world
+v0.4/code/tests/         17 invariant tests
+v0.4/code/experiments/   E12–E21 scripts
+v0.4/results/            raw JSON results (source of every number in the paper)
+v0.4/paper/              EN + AR papers (PDF, HTML), figures/, build/
+v0.4/Zenodo_Release/     code, results and LoRA adapter bundles
+experiments/, paper/     v0.3 prototype, E1–E11 and papers (see README_v0.3.md)
+```
+
+### Version history
+
+- **v0.4 (Dec 2026)** — Bipolar atomic memory, K-DNA, lifecycle loops, frozen 1B/3B and LoRA experiments (E12–E21).
+- **v0.3 (Nov 2026)** — Knowledge parity checks and syndrome decoding, faithfulness–robustness identity, prototype and E1–E11. Full description: [README_v0.3.md](README_v0.3.md) · DOI [10.5281/zenodo.24635574](https://doi.org/10.5281/zenodo.24635574).
+
+### Citation
 
 ```bibtex
 @misc{aldoshi2026anaecc,
   author = {AL-Doshi, Abdulrahman},
-  title  = {ANA-ECC: Knowledge-Empty Reasoners over Addressable, Repairable Knowledge Atoms},
+  title  = {ANA-ECC v0.4: Bipolar Atomic Memory -- Learning Without Growing the Active Model},
   year   = {2026},
-  note   = {Version 0.3, preprint},
-  publisher = {Zenodo},
-  doi    = {10.5281/zenodo.24635574},
-  url    = {https://doi.org/10.5281/zenodo.24635574}
+  note   = {Research preprint. Code: https://github.com/D0shi-Eng/ANA-ECC},
 }
 ```
+
+---
+
+<a id="arabic"></a>
+
+<div dir="rtl">
+
+## العربية
+
+### الفكرة باختصار
+
+تفصل ANA-ECC بين **ما يعرفه النظام** و**الجزء الذي يفكّر**. تُخزَّن المعرفة في **ذرّات معرفية** صغيرة قابلة للعنونة والإصدار والتحقق والإصلاح، بينما المُستدِلّ **نواة إدراكية فارغة** لا تحمل حقائق مخزّنة وتجلب ما يحتاجه كل طلب فقط. يطرح الإصدار 0.4 السؤال التالي: *كيف يواصل النظام التعلّم بينما يبقى الجزء الحسابي بالحجم نفسه؟* والجواب **ذاكرة ذرية ثنائية القطب ديناميكية (DBAM)**: ميزانية ثابتة من الخانات النشطة، و**حمض نووي معرفي (K-DNA)** مضغوط ومبصوم، وحلقات **ترحيل ← إخلاء ← إعادة تنشيط** آمنة من الانهيار، مع اختبار كامل على **Llama-3.2 1B/3B مجمّد (Δθ = 0)**.
+
+### ما الجديد في v0.4
+
+- **مجمّع نشط ثنائي القطب:** حدّ أقصى `K_max` من الخانات بثلاث حالات `A⁺` (تعلّم) و`A⁰` (فارغة) و`A⁰*` (نسخة مُستدعاة مؤقتاً).
+- **K-DNA:** ترميز حتمي مضغوط مع بصمة SHA-256، ويتحقق `Decode(Encode(K)) = K`.
+- **قطاع خامد `A⁻`** للإلحاق فقط، و**فهرس KDAC** مع **سجل كتابة مسبقة** يجعل الترحيل آمناً من الانهيار.
+- **توجيه هرمي:** كتلة ← خلية ← خلية جذعية ← ذرّة، مع تتبّع الروابط المصنّفة بين الذرّات.
+- **تسعة ثوابت (I1–I9)** مع برهان عدم الفقد عند الانهيار، و17 اختباراً كلها ناجحة.
+
+### النتائج المقاسة
+
+| التجربة | النتيجة |
+|---|---|
+| E12 — ثبات النموذج النشط | ذروة الخانات النشطة **64 = K_max** بينما نمت المعرفة إلى **100,000 ذرّة** |
+| E12 — مطابقة النظرية | معدل الإصابة **25.0%** مقابل تقريب Che **24.9%** |
+| E13 — سلامة K-DNA | استرجاع تام **100%**، وضغط 3.0×، و**0** فساد صامت تحت 25,000 قلب بت |
+| E14 — منع التكرار | **0** دمج خاطئ مقابل **400** للخط الأساسي |
+| E15 — الانهيارات | **0** فقد عبر **2,000** انهيار مُحقَن |
+| E16 — التوجيه الهرمي | **100%** بـ **20** مقارنة مقابل **36** للتوجيه المسطّح |
+| E17 — نموذج 1B مجمّد على 2,280 حقيقة مخترعة | مغلق **0.0%** · RAG مسطّح **31.9%** · ANA **70.2%** · ANA + خلية التحقق **99.6%** |
+| E18 — كلفة التعديل | **4.5 ms** لكل تعديل بلا تدريب، مع تراجع يعيد الإجابات السابقة |
+| E19 — تحديد الذرّات الخاطئة عبر الأثر | دقة **100%** واستدعاء **100%** |
+| E20 — أسئلة القفزتين | RAG مسطّح **1.7%** · ANA **87.0%** · مع خلية التحقق **99.7%** |
+| E21 — قارئ 1B مدرَّب على الذرّات (LoRA بنسبة 0.91%) | قفزة واحدة **100.0%** · قفزتان **99.3%** · حقائق معدّلة **100.0%**؛ المعرفة العامة **96.7% ← 90.0%** |
+
+الرسوم البيانية لكل تجربة معروضة في القسم الإنجليزي أعلاه.
+
+### الحدود بصراحة
+
+- المعرفة **اصطناعية وعلائقية**، واستدعاء دمج المترادفات **0%**.
+- التوجيه ومطابقة الكيانات **معجمية**.
+- مكسب خلية التحقق يُنسب إلى **النظام** لا إلى قارئ 1B وحده.
+- نتيجتان سلبيتان: سياق الذرّة الواحدة يخفض النموذج المجمّد إلى **28.4%**، ومحوّل LoRA يكلّف بعض المعرفة العامة.
+- لم تُختبر الوكلاء ولا الأدوات ولا **هدف 10B**.
+
+### الإصدارات السابقة
+
+وصف الإصدار 0.3 الكامل (فحوص التكافؤ المعرفي، فكّ المتلازمة، التجارب E1–E11): [README_v0.3.md](README_v0.3.md).
+
+</div>
+
+---
+
+<div align="center">
+
+License: **CC BY 4.0** · © 2026 Abdulrahman AL-Doshi
+
+</div>
