@@ -6,7 +6,8 @@
 
 **v0.4 — Bipolar Atomic Memory: learning without growing the active model**
 
-[![DOI v0.3](https://zenodo.org/badge/DOI/10.5281/zenodo.24635573.svg)](https://doi.org/10.5281/zenodo.24635573)
+[![DOI v0.4](https://zenodo.org/badge/DOI/10.5281/zenodo.24737292.svg)](https://doi.org/10.5281/zenodo.24737292)
+[![DOI all versions](https://img.shields.io/badge/DOI%20%28all%20versions%29-10.5281%2Fzenodo.24635573-1f6feb)](https://doi.org/10.5281/zenodo.24635573)
 ![version](https://img.shields.io/badge/version-0.4-1f6feb)
 ![tests](https://img.shields.io/badge/invariant%20tests-17%2F17%20pass-2ea44f)
 ![license](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey)
@@ -37,7 +38,9 @@ ANA-ECC separates **what a system knows** from **the part that reasons**. Knowle
 | **v0.4** paper (PDF) | [ANA-ECC_v0.4_EN.pdf](v0.4/paper/ANA-ECC_v0.4_EN.pdf) · 16 pp. | [ANA-ECC_v0.4_AR.pdf](v0.4/paper/ANA-ECC_v0.4_AR.pdf) · 17 pp. |
 | v0.4 source (HTML) | [EN](v0.4/paper/ANA-ECC_v0.4_EN.html) | [AR](v0.4/paper/ANA-ECC_v0.4_AR.html) |
 | v0.3 paper (PDF) | [ANA-ECC_v0.3_EN.pdf](paper/ANA-ECC_v0.3_EN.pdf) | [ANA-ECC_v0.3_AR.pdf](paper/ANA-ECC_v0.3_AR.pdf) |
+| v0.4 Zenodo record | [10.5281/zenodo.24737292](https://doi.org/10.5281/zenodo.24737292) | |
 | v0.3 Zenodo record | [10.5281/zenodo.24635574](https://doi.org/10.5281/zenodo.24635574) | |
+| All versions (concept DOI) | [10.5281/zenodo.24635573](https://doi.org/10.5281/zenodo.24635573) | |
 
 ### What v0.4 adds
 
@@ -156,6 +159,8 @@ experiments/, paper/     v0.3 prototype, E1–E11 and papers (see README_v0.3.md
   author = {AL-Doshi, Abdulrahman},
   title  = {ANA-ECC v0.4: Bipolar Atomic Memory -- Learning Without Growing the Active Model},
   year   = {2026},
+  doi    = {10.5281/zenodo.24737292},
+  url    = {https://doi.org/10.5281/zenodo.24737292},
   note   = {Research preprint. Code: https://github.com/D0shi-Eng/ANA-ECC},
 }
 ```
@@ -216,6 +221,6 @@ experiments/, paper/     v0.3 prototype, E1–E11 and papers (see README_v0.3.md
 
 <div align="center">
 
-License: **CC BY 4.0** · © 2026 Abdulrahman AL-Doshi
+License: **CC BY 4.0** ([LICENSE](LICENSE), [NOTICE](NOTICE)) · © 2026 Abdulrahman AL-Doshi
 
 </div>

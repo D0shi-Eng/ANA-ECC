@@ -3,7 +3,7 @@
 **Knowledge-Empty Reasoners over Addressable, Repairable Knowledge Atoms**
 Architecture, a formal account of fault localization, and a first experimental test — **version 0.3 (November 2026)**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24635573.svg)](https://doi.org/10.5281/zenodo.24635573)
+[![DOI v0.3](https://zenodo.org/badge/DOI/10.5281/zenodo.24635574.svg)](https://doi.org/10.5281/zenodo.24635574)
 
 **Abdulrahman AL-Doshi** · Independent Researcher, Saudi Arabia · ORCID [0009-0005-2211-9517](https://orcid.org/0009-0005-2211-9517)
 
